@@ -111,3 +111,15 @@ Personal access tokens). If a component conflicts with an existing Code Connect 
 
 Token paths mirror the Figma names: `surface/color/brand/solid` → `t.color.surface.brand.solid`,
 `border/dimension/radius/md` → `t.radius.md`, `semantic/margin/screen` → `t.dimension.margin.screen`.
+
+## Rhea's AI chat (`apps/api`)
+
+A Vercel function, `POST /api/chat`, live at https://rhea-api.vercel.app (Vercel project `rhea-api`, root
+`apps/api`). It sends the conversation and today's cycle context to Claude and returns Rhea's reply,
+quick replies and new memories. The Anthropic key stays on the server.
+
+- **Key**: add `ANTHROPIC_API_KEY` in Vercel → rhea-api → Settings → Environment Variables, then redeploy.
+  Optional: `RHEA_APP_KEY` (any string) to block other callers; set the same value as
+  `EXPO_PUBLIC_RHEA_APP_KEY` in the app.
+- **App**: `apps/example/.env` sets `EXPO_PUBLIC_RHEA_API_URL`. Without it the app uses demo replies.
+- **Tests**: `npm test -w @wanderly/api` (no network, uses a stand-in for Claude).

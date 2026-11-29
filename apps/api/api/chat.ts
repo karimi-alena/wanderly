@@ -20,6 +20,8 @@ export function OPTIONS() {
 }
 
 export async function POST(request: Request) {
+  if (!process.env.ANTHROPIC_API_KEY) return json(503, { error: 'Rhea is not set up yet: add ANTHROPIC_API_KEY on Vercel.' });
+
   // A light gate so random visitors can't spend the AI budget. The value ships inside the app, so
   // it is not a real secret: replace it with user accounts before a public launch.
   const appKey = process.env.RHEA_APP_KEY;
