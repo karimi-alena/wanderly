@@ -181,3 +181,34 @@ Sad–Happy. Today's dots form the glowing line; over time, averages per phase f
   pressed `#B8273B` → `#A93565` → `#8F4196` → `#7642A6`). Tokens:
   `button/color/primary/gradient/stop-1…4` and `gradient-pressed/stop-1…4`. Phase colours
   elsewhere stay bright.
+
+## Product direction (supersedes the tracker-first sections above)
+
+Rhea is **your bestie who knows your cycle**: a life planner aligned with your phases, with an
+AI chat companion. Period tracking is only the input that powers the forecast.
+
+- **Core loop**: tell Rhea how you feel (from "I want to cry" to "I feel like a warrior") → she
+  answers in the context of your phase, your history and what's coming up → she remembers
+  important events and helps you plan around your energy (big days on peak days, rest before
+  your period).
+- **Tabs**: Today · Rhea (chat) · Plan · You. Main action: "How do you feel?".
+- **Onboarding**: meet Rhea, cycle basics, goals and name, upcoming important dates, privacy and
+  AI consent, reminders.
+- **Today**: aura in the phase colour, Day N and phase tag, Rhea's line for today, feeling chips
+  (Teary, Drained, Soft, Calm, Glowing, Warrior), today's levels (energy, confidence, social,
+  focus), next important event with Rhea's plan, the week ahead.
+- **Rhea chat**: free chat, feeling replies, saved memories ("Anna's wedding, 19 Dec"), proactive
+  check-ins, quick-reply chips, safety (no diagnosis, doctor suggestions, distress resources).
+- **Voice (v1)**: voice messages. Hold the mic, speech is transcribed, Rhea replies in text and
+  optionally out loud in her own voice. Recordings deleted after transcription by default. Live
+  "Call Rhea" is v2.
+- **Plan**: calendar with the forecast (phase colours, energy curve, peak and rest windows),
+  important events (from chat, manual, phone calendar), "Plan something" with best days and why,
+  event plans (before, on the day, after), conflict checks.
+- **You**: things Rhea remembers (editable), your patterns, your cycle, Rhea's style and voice,
+  reminders, calendar connection, life stage pause, privacy (on-device data, Face ID, export,
+  delete, chat history).
+- **Technical**: a small server holds the AI key; memory is structured and stored on the phone,
+  only relevant items are sent per message; voice needs a development build (not Expo Go).
+- **Later**: live call, sharing a "be gentle" status with a partner or friend, group plans,
+  Apple Health and wearables.
