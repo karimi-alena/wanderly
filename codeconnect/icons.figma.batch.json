@@ -11,6 +11,14 @@
     {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=20-180", "id": "icon-placeholder", "iconName": "placeholder", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
     {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=49-139", "id": "icon-plus", "iconName": "plus", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
     {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=49-142", "id": "icon-minus", "iconName": "minus", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
-    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=88-168", "id": "icon-cycle", "iconName": "cycle", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"}
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=88-168", "id": "icon-cycle", "iconName": "cycle", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=94-213", "id": "icon-mic", "iconName": "mic", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=94-217", "id": "icon-play", "iconName": "play", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=94-221", "id": "icon-check", "iconName": "check", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=94-225", "id": "icon-chevron-right", "iconName": "chevron-right", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=94-229", "id": "icon-send", "iconName": "send", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=94-234", "id": "icon-calendar", "iconName": "calendar", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=94-238", "id": "icon-chat", "iconName": "chat", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=94-242", "id": "icon-more", "iconName": "more", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"}
   ]
 }

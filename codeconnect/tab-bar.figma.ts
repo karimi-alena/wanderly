@@ -4,15 +4,19 @@
 import figma from 'figma'
 
 const active = figma.selectedInstance.getEnum('Active', {
-  Explore: 'Explore',
-  Trips: 'Trips',
-  Saved: 'Saved',
-  Inbox: 'Inbox',
-  Profile: 'Profile',
+  Today: 'Today',
+  Rhea: 'Rhea',
+  Plan: 'Plan',
+  You: 'You',
 })
-const tabs = ['Explore', 'Trips', 'Saved', 'Inbox', 'Profile']
+const tabs = [
+  ['Today', 'cycle'],
+  ['Rhea', 'chat'],
+  ['Plan', 'calendar'],
+  ['You', 'profile'],
+]
 const items = tabs
-  .map((label) => `<TabBarItem label="${label}" icon="${label.toLowerCase()}"${label === active ? ' active' : ''} onPress={() => {}} />`)
+  .map(([label, icon]) => `<TabBarItem label="${label}" icon="${icon}"${label === active ? ' active' : ''} onPress={() => {}} />`)
   .join('\n  ')
 
 export default {
