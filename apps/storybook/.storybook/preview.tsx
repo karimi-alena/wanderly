@@ -1,5 +1,5 @@
 import type { Preview } from '@storybook/react-native-web-vite';
-import { brandNames, ThemeProvider, useBrandFonts, useTheme, type BrandName } from '@wanderly/ui';
+import { brandNames, defaultBrand, ThemeProvider, useBrandFonts, useTheme, type BrandName } from '@wanderly/ui';
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -48,7 +48,7 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { brand: 'aurora' },
+  initialGlobals: { brand: defaultBrand },
   decorators: [
     (Story, context) => (
       <SafeAreaProvider>

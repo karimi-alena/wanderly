@@ -70,7 +70,8 @@ const dimTree = {};
 for (const v of dim.variables) set(dimTree, pathFor('dimension', v.name), tokenFor(v, v.values[dim.modes[0]]));
 written.push(write('dimension.json', dimTree));
 
-// semantic-brand: one file per mode (= brand)
+// semantic-brand: one file per mode (= brand). Clear old brand files so a removed mode disappears.
+rmSync(join(root, 'tokens/brands'), { recursive: true, force: true });
 const brand = exp.collections.find((c) => c.name === BRAND);
 for (const mode of brand.modes) {
   const tree = {};

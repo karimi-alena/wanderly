@@ -1,7 +1,7 @@
 export { ThemeProvider, useTheme, type Theme } from './theme';
 export { useBrandFonts, fontSources } from './fonts';
 export { shadow, useFocusRing, type ElevationLevel } from './effects';
-export { brandNames, type BrandName } from '@wanderly/tokens';
+export { brandNames, defaultBrand, type BrandName } from '@wanderly/tokens';
 
 export { Icon, iconNames, type IconName, type IconProps, type IconTone } from './components/Icon';
 export { IconButton, type IconButtonProps } from './components/IconButton';

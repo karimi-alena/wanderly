@@ -13,6 +13,7 @@
     "@expo-google-fonts/ibm-plex-mono": "*",
     "@expo-google-fonts/ibm-plex-sans": "*",
     "@expo-google-fonts/inter": "*",
+    "@expo-google-fonts/instrument-sans": "*",
     "@expo-google-fonts/jetbrains-mono": "*",
     "@expo-google-fonts/nunito-sans": "*",
     "expo-font": "*",

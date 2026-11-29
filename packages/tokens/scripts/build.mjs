@@ -1,11 +1,13 @@
 // Builds tokens/*.json into typed React Native theme objects in src/generated/.
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import StyleDictionary from 'style-dictionary';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const brands = readdirSync(join(root, 'tokens/brands')).map((f) => f.replace('.json', ''));
+const brands = readdirSync(join(root, 'tokens/brands')).map((f) => f.replace('.json', '')).sort();
+// Start clean so themes for removed Figma modes don't linger.
+rmSync(join(root, 'src/generated'), { recursive: true, force: true });
 
 const WEIGHT_NAMES = { 400: 'Regular', 500: 'Medium', 600: 'SemiBold', 700: 'Bold' };
 // Font names as exported by @expo-google-fonts/* packages, e.g. "IBMPlexSans_600SemiBold".
@@ -87,4 +89,15 @@ for (const brand of brands) {
   });
   await sd.buildAllPlatforms();
 }
+// One entry point listing every brand, so code never hard-codes brand names.
+const ident = (b) => b.replace(/[^a-zA-Z0-9]/g, '_');
+writeFileSync(
+  join(root, 'src/generated/brands.ts'),
+  header +
+    brands.map((b) => `import { ${ident(b)} } from './${b}';`).join('\n') +
+    `\n\nexport type BrandTokens = typeof ${ident(brands[0])};\n` +
+    `// \`satisfies\` makes the build fail if a brand drifts from the shared token shape.\n` +
+    `export const brands = { ${brands.map((b) => (ident(b) === b ? b : `'${b}': ${ident(b)}`)).join(', ')} } satisfies Record<string, BrandTokens>;\n` +
+    `export const defaultBrand = '${brands[0]}' as const;\n`,
+);
 console.log(`Built themes: ${brands.join(', ')} + dimension → src/generated/`);
