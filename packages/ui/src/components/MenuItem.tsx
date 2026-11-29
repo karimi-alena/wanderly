@@ -1,4 +1,5 @@
 import { Pressable, Text } from 'react-native';
+import { useFocusRing } from '../effects';
 import { useTheme } from '../theme';
 import { Icon, type IconName } from './Icon';
 
@@ -19,6 +20,7 @@ export function MenuItem({ label, onPress, icon, trailing, selected = false, dis
   const { spacer, container, margin } = t.dimension;
   const textColor = disabled ? color.text.neutral.disabled : selected ? color.text.brand.active : color.text.neutral.body;
   const iconTone = disabled ? 'disabled' : selected ? 'brand' : 'muted';
+  const { focusProps, ringStyle } = useFocusRing(t, { inset: true });
 
   return (
     <Pressable
@@ -28,7 +30,9 @@ export function MenuItem({ label, onPress, icon, trailing, selected = false, dis
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
+      {...focusProps}
       style={({ pressed }) => ({
+        ...ringStyle,
         flexDirection: 'row',
         alignItems: 'center',
         alignSelf: 'stretch',

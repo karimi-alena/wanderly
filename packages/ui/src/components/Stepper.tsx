@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 import { useTheme, type Theme } from '../theme';
 import { Icon } from './Icon';
+import { useFocusRing } from '../effects';
 
 export type StepperSize = 'small' | 'medium';
 export const stepperSizes: StepperSize[] = ['small', 'medium'];
@@ -45,6 +46,7 @@ function StepButton({
   const { button, border, text } = t.color;
   // Grow the touch area to the 44pt minimum without changing the drawn size.
   const slop = Math.max(0, (t.dimension.container.touchTarget.min - size.button) / 2);
+  const { focusProps, ringStyle } = useFocusRing(t);
   return (
     <Pressable
       role="button"
@@ -53,7 +55,9 @@ function StepButton({
       disabled={!enabled}
       onPress={onPress}
       hitSlop={slop}
+      {...focusProps}
       style={({ pressed }) => ({
+        ...ringStyle,
         width: size.button,
         height: size.button,
         alignItems: 'center',

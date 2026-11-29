@@ -1,6 +1,7 @@
 import { Pressable, Text } from 'react-native';
 import { useTheme, type Theme } from '../theme';
 import { Icon, type IconName } from './Icon';
+import { useFocusRing } from '../effects';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'small' | 'medium' | 'large';
@@ -64,6 +65,7 @@ export function Button({
 }: ButtonProps) {
   const t = useTheme();
   const s = sizeTokens(t, size);
+  const { focusProps, ringStyle } = useFocusRing(t);
   return (
     <Pressable
       role="button"
@@ -71,6 +73,7 @@ export function Button({
       aria-label={label}
       disabled={disabled}
       onPress={onPress}
+      {...focusProps}
       style={({ pressed }) => {
         const v = variantTokens(t, variant, disabled, pressed);
         return {
@@ -86,6 +89,7 @@ export function Button({
           backgroundColor: v.bg,
           borderWidth: v.border ? t.borderWidth.thin : 0,
           borderColor: v.border,
+          ...ringStyle,
         };
       }}
     >

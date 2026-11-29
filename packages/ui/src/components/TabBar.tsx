@@ -1,5 +1,6 @@
 import { Pressable, Text, View, type ViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { shadow, useFocusRing } from '../effects';
 import { useTheme } from '../theme';
 import { Icon, type IconName } from './Icon';
 
@@ -28,6 +29,7 @@ export function TabBar({ style, children, ...rest }: TabBarProps) {
           backgroundColor: t.color.surface.neutral.base,
           borderTopWidth: t.borderWidth.thin,
           borderTopColor: t.color.border.neutral.base,
+          ...shadow(t, 'sm', 'up'),
         },
         style,
       ]}
@@ -50,13 +52,17 @@ export function TabBarItem({ label, icon, active, isFocused, onPress }: TabBarIt
   const t = useTheme();
   const { spacer, container } = t.dimension;
   const selected = active ?? isFocused ?? false;
+  const { focusProps, ringStyle } = useFocusRing(t);
   return (
     <Pressable
       role="tab"
       aria-label={label}
       aria-selected={selected}
       onPress={onPress}
+      {...focusProps}
       style={{
+        ...ringStyle,
+        borderRadius: t.radius.md,
         flex: 1,
         alignItems: 'center',
         gap: spacer.sp2,

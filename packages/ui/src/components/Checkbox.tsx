@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from 'react-native';
 import { useTheme } from '../theme';
 import { Icon } from './Icon';
+import { useFocusRing } from '../effects';
 
 export type CheckboxProps = {
   label: string;
@@ -13,6 +14,7 @@ export function Checkbox({ label, checked, onChange, disabled = false }: Checkbo
   const t = useTheme();
   const { color } = t;
   const box = t.dimension.widthHeight.wh22;
+  const { focusProps, ringStyle } = useFocusRing(t);
 
   const fill = checked
     ? disabled ? color.surface.neutral.dim : color.surface.brand.solid
@@ -29,7 +31,10 @@ export function Checkbox({ label, checked, onChange, disabled = false }: Checkbo
       aria-label={label}
       disabled={disabled}
       onPress={() => onChange?.(!checked)}
+      {...focusProps}
       style={{
+        ...ringStyle,
+        borderRadius: t.radius.sm,
         flexDirection: 'row',
         alignItems: 'center',
         gap: t.dimension.spacer.sp12,

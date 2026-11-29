@@ -1,6 +1,7 @@
 import { Pressable } from 'react-native';
 import { useTheme } from '../theme';
 import { Icon, type IconName, type IconTone } from './Icon';
+import { useFocusRing } from '../effects';
 
 export type IconButtonProps = {
   icon: IconName;
@@ -13,12 +14,15 @@ export type IconButtonProps = {
 export function IconButton({ icon, label, onPress, tone = 'body' }: IconButtonProps) {
   const t = useTheme();
   const size = t.dimension.container.touchTarget.min;
+  const { focusProps, ringStyle } = useFocusRing(t);
   return (
     <Pressable
       role="button"
       aria-label={label}
       onPress={onPress}
+      {...focusProps}
       style={({ pressed }) => ({
+        ...ringStyle,
         width: size,
         height: size,
         alignItems: 'center',

@@ -1,4 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
+import { useFocusRing } from '../effects';
 import { useTheme } from '../theme';
 import { Icon } from './Icon';
 
@@ -26,6 +27,7 @@ export function Alert({ type = 'info', title, message, onClose }: AlertProps) {
   const { spacer, container, widthHeight } = t.dimension;
   // Extends the 24pt close icon to the 44pt minimum touch target.
   const slop = (container.touchTarget.min - widthHeight.wh24) / 2;
+  const { focusProps, ringStyle } = useFocusRing(t);
 
   return (
     <View
@@ -48,7 +50,7 @@ export function Alert({ type = 'info', title, message, onClose }: AlertProps) {
         <Text style={[t.typography.body.sm, { color: t.color.text.neutral.body }]}>{message}</Text>
       </View>
       {onClose && (
-        <Pressable role="button" aria-label="Dismiss" onPress={onClose} hitSlop={slop}>
+        <Pressable role="button" aria-label="Dismiss" onPress={onClose} hitSlop={slop} {...focusProps} style={{ ...ringStyle, borderRadius: t.radius.sm }}>
           <Icon name="close" tone="muted" />
         </Pressable>
       )}
