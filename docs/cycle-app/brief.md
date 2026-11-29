@@ -176,3 +176,8 @@ Sad–Happy. Today's dots form the glowing line; over time, averages per phase f
 5. **Screens**: onboarding, Today, Day/phase, Check-in, Month, Settings (cycle settings, export,
    delete, about predictions).
 6. **Figma screens and Code Connect** for the new components.
+- **Primary buttons**: gradient with **white** text, using a deeper version of the phase gradient
+  so every stop passes 4.5:1 with white (`#D92D45` → `#C9407A` → `#A94DB0` → `#8E4FC2`;
+  pressed `#B8273B` → `#A93565` → `#8F4196` → `#7642A6`). Tokens:
+  `button/color/primary/gradient/stop-1…4` and `gradient-pressed/stop-1…4`. Phase colours
+  elsewhere stay bright.
