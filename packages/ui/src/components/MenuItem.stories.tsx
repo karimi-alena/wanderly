@@ -58,7 +58,7 @@ export const InboxList: Story = {
   render: () => (
     <Group>
       <MenuItem icon="inbox" label="Ana · Casa Alfama" trailing="2m" selected />
-      <MenuItem icon="inbox" label="Wanderly Support" trailing="1h" />
+      <MenuItem icon="inbox" label="Rhea Support" trailing="1h" />
       <MenuItem icon="inbox" label="Ryokan Hana, Kyoto" trailing="Yesterday" />
       <MenuItem icon="inbox" label="Price drop: Lisbon flights" trailing="Mon" />
     </Group>

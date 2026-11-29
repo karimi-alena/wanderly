@@ -9,7 +9,7 @@ const meta = {
   title: 'Navigation/TopBar',
   component: TopBar,
   args: {
-    logoName: 'Wanderly',
+    logoName: 'Rhea',
     actions: [
       { icon: 'search', label: 'Search' },
       { icon: 'notifications', label: 'Notifications' },

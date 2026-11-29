@@ -10,6 +10,7 @@
     {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=25-53", "id": "icon-notifications", "iconName": "notifications", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
     {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=20-180", "id": "icon-placeholder", "iconName": "placeholder", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
     {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=49-139", "id": "icon-plus", "iconName": "plus", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
-    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=49-142", "id": "icon-minus", "iconName": "minus", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"}
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=49-142", "id": "icon-minus", "iconName": "minus", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"},
+    {"url": "https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh/Test-Figma2Code?node-id=88-168", "id": "icon-cycle", "iconName": "cycle", "source": "packages/ui/src/components/Icon.tsx", "component": "Icon"}
   ]
 }

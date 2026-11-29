@@ -8,7 +8,7 @@ export type LogoProps = {
 };
 
 /** Brand mark + wordmark. Replace the mark with the real logo asset when there is one. */
-export function Logo({ name = 'Wanderly' }: LogoProps) {
+export function Logo({ name = 'Rhea' }: LogoProps) {
   const t = useTheme();
   const { spacer, widthHeight } = t.dimension;
   return (
@@ -23,7 +23,7 @@ export function Logo({ name = 'Wanderly' }: LogoProps) {
           backgroundColor: t.color.surface.brand.solid,
         }}
       >
-        <Icon name="explore" tone="inverse" size={widthHeight.wh20} />
+        <Icon name="cycle" tone="inverse" size={widthHeight.wh20} />
       </View>
       <Text style={[t.typography.heading.md, { color: t.color.text.neutral.body }]}>{name}</Text>
     </View>

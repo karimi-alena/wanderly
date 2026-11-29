@@ -3,7 +3,7 @@ import { ListGroup, TagRow, topBarActions } from '../../components/layout';
 
 const messages = [
   { from: 'Ana · Casa Alfama', time: '2m', unread: true },
-  { from: 'Wanderly Support', time: '1h' },
+  { from: 'Rhea Support', time: '1h' },
   { from: 'Ryokan Hana, Kyoto', time: 'Yesterday' },
   { from: 'Price drop: Lisbon flights', time: 'Mon' },
   { from: 'TAP Air Portugal', time: 'Apr 28' },

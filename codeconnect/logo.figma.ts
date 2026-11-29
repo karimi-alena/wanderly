@@ -6,7 +6,7 @@ import figma from 'figma'
 const name = figma.selectedInstance.getString('Name')
 
 export default {
-  example: figma.tsx`<Logo${figma.helpers.react.renderProp('name', name === 'Wanderly' ? undefined : name)} />`,
+  example: figma.tsx`<Logo${figma.helpers.react.renderProp('name', name === 'Rhea' ? undefined : name)} />`,
   imports: ["import { Logo } from '@wanderly/ui'"],
   id: 'logo',
   metadata: { nestable: true },

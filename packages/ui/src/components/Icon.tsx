@@ -41,6 +41,13 @@ const glyphs = {
   check: <Path d="M5 12.5 10 17 19 7" />,
   close: <Path d="M6 6l12 12M18 6 6 18" />,
   plus: <Path d="M12 5v14M5 12h14" />,
+  // Rhea mark: the cycle ring with today's dot.
+  cycle: (
+    <>
+      <Circle cx={12} cy={12} r={8} />
+      <Circle cx={12} cy={4} r={1.5} />
+    </>
+  ),
   minus: <Path d="M5 12h14" />,
   'chevron-right': <Path d="m9 5 7 7-7 7" />,
   'chevron-left': <Path d="m15 5-7 7 7 7" />,

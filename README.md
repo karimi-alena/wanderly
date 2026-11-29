@@ -1,8 +1,9 @@
-# Wanderly design system
+# Rhea design system
 
-React Native (Expo) design system for the Wanderly travel app, generated from the
-[Figma file](https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh). Three brands share one
-token shape: **aurora** (default), **ember** and **slate**.
+React Native (Expo) design system for **Rhea**, an app that follows the four phases of the
+menstrual cycle (it started as the Wanderly travel demo, hence the `@wanderly/*` package names), generated from the
+[Figma file](https://www.figma.com/design/f2tSOfcWCn8dS1ePHl1uHh). One dark brand, **cycle**;
+the token build lists whatever brand modes Figma has, so more can be added later.
 
 **Storybook:** https://wanderly-storybook.vercel.app — rebuilt by Vercel on every push to `main`
 (settings in `vercel.json`; pull requests get their own preview link).
@@ -13,7 +14,7 @@ token shape: **aurora** (default), **ember** and **slate**.
 |---|---|
 | `packages/tokens` | Design tokens. Figma export → W3C token JSON → typed TS themes (Style Dictionary). |
 | `packages/ui` | React Native runtime (`ThemeProvider`, `useTheme`, `useBrandFonts`), components and templates. |
-| `apps/example` | The Wanderly app: Expo Router with 5 tabs (Explore, Trips, Saved, Inbox, Profile) and a pushed Personal details page. Switch brands from Profile → Brand theme. |
+| `apps/example` | The Rhea app (Expo Router). Being rebuilt from the travel demo screens; see `docs/cycle-app/brief.md`. |
 | `apps/storybook` | Storybook (react-native-web + Vite) with a Brand switcher in the toolbar. Stories live next to components in `packages/ui`. |
 
 ## Components
