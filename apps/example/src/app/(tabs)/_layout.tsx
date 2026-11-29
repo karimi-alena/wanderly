@@ -1,12 +1,11 @@
 import { TabBar, TabBarItem, type IconName } from '@wanderly/ui';
 import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
 
-const tabs: { name: string; href: '/' | '/trips' | '/saved' | '/inbox' | '/profile'; label: string; icon: IconName }[] = [
-  { name: 'index', href: '/', label: 'Explore', icon: 'explore' },
-  { name: 'trips', href: '/trips', label: 'Trips', icon: 'trips' },
-  { name: 'saved', href: '/saved', label: 'Saved', icon: 'saved' },
-  { name: 'inbox', href: '/inbox', label: 'Inbox', icon: 'inbox' },
-  { name: 'profile', href: '/profile', label: 'Profile', icon: 'profile' },
+const tabs: { name: string; href: '/' | '/rhea' | '/plan' | '/you'; label: string; icon: IconName }[] = [
+  { name: 'index', href: '/', label: 'Today', icon: 'cycle' },
+  { name: 'rhea', href: '/rhea', label: 'Rhea', icon: 'chat' },
+  { name: 'plan', href: '/plan', label: 'Plan', icon: 'calendar' },
+  { name: 'you', href: '/you', label: 'You', icon: 'profile' },
 ];
 
 export default function TabsLayout() {

@@ -49,6 +49,22 @@ const glyphs = {
     </>
   ),
   minus: <Path d="M5 12h14" />,
+  calendar: (
+    <>
+      <Rect x={4} y={5} width={16} height={15} rx={2} />
+      <Path d="M4 10h16M9 3v4M15 3v4" />
+    </>
+  ),
+  chat: <Path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H10l-5 4V6a1 1 0 0 1 1-1Z" />,
+  mic: (
+    <>
+      <Rect x={9} y={3} width={6} height={12} rx={3} />
+      <Path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+    </>
+  ),
+  play: <Path d="M8 5v14l11-7Z" />,
+  send: <Path d="M12 19V5M6 11l6-6 6 6" />,
+  more: <Path d="M5 12h.01M12 12h.01M19 12h.01" />,
   'chevron-right': <Path d="m9 5 7 7-7 7" />,
   'chevron-left': <Path d="m15 5-7 7 7 7" />,
   info: (

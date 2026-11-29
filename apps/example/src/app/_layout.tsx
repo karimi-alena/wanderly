@@ -3,6 +3,8 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { BrandStateProvider, useBrandState } from '../brand';
+import { ChatProvider } from '../chat';
+import { ProfileProvider } from '../profile';
 
 function ThemedStack() {
   const { brand } = useBrandState();
@@ -10,9 +12,8 @@ function ThemedStack() {
     <ThemeProvider brand={brand}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="details" />
       </Stack>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
     </ThemeProvider>
   );
 }
@@ -23,7 +24,11 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <BrandStateProvider>
-        <ThemedStack />
+        <ProfileProvider>
+          <ChatProvider>
+            <ThemedStack />
+          </ChatProvider>
+        </ProfileProvider>
       </BrandStateProvider>
     </SafeAreaProvider>
   );

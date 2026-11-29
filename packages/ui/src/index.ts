@@ -28,3 +28,7 @@ export { TabBar, TabBarItem, type TabBarItemProps, type TabBarProps } from './co
 
 export { PageTemplate, type PageTemplateProps } from './templates/PageTemplate';
 export { TabTemplate, type TabTemplateProps } from './templates/TabTemplate';
+
+export * from './companion';
+export * from './cycle';
+export { brandGradient } from './effects';

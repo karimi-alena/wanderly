@@ -1,0 +1,72 @@
+import { ChatBubble, Chip, Composer, cycleDay, IconButton, MemoryPill, RheaAvatar, useTheme } from '@wanderly/ui';
+import { useEffect, useRef, useState } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useChat } from '../../chat';
+import { useProfile } from '../../profile';
+
+export default function RheaScreen() {
+  const t = useTheme();
+  const insets = useSafeAreaInsets();
+  const { cycle } = useProfile();
+  const { messages, thinking, send, sendVoice } = useChat();
+  const [draft, setDraft] = useState('');
+  const [recording, setRecording] = useState(false);
+  const scroll = useRef<ScrollViewInstance>(null);
+  const { spacer, margin } = t.dimension;
+  const day = cycleDay(new Date(), cycle);
+  const last = messages[messages.length - 1];
+
+  useEffect(() => {
+    scroll.current?.scrollToEnd({ animated: true });
+  }, [messages.length, thinking]);
+
+  return (
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: t.color.surface.neutral.muted }}>
+      <View style={{ paddingTop: insets.top + spacer.sp8, paddingHorizontal: margin.screen, paddingBottom: spacer.sp12, flexDirection: 'row', alignItems: 'center', gap: spacer.sp12 }}>
+        <RheaAvatar />
+        <View style={{ flex: 1 }}>
+          <Text style={[t.typography.heading.sm, { color: t.color.text.neutral.body }]}>Rhea</Text>
+          <Text style={[t.typography.caption, { color: t.color.text.neutral.subtext }]}>
+            {thinking ? 'Typing…' : `Knows you're on day ${day}`}
+          </Text>
+        </View>
+        <IconButton glass icon="more" label="Chat options" />
+      </View>
+
+      <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: margin.screen, paddingVertical: spacer.sp8, gap: spacer.sp12 }}>
+        {messages.map((m) =>
+          m.from === 'system' ? (
+            <MemoryPill key={m.id} label={m.text ?? ''} />
+          ) : (
+            <ChatBubble key={m.id} from={m.from} text={m.text} voice={m.voice} />
+          ),
+        )}
+        {last?.from === 'rhea' && last.replies && !thinking && (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacer.sp8 }}>
+            {last.replies.map((r) => (
+              <Chip key={r} label={r} onPress={() => send(r)} />
+            ))}
+          </View>
+        )}
+      </ScrollView>
+
+      <View style={{ paddingHorizontal: margin.screen, paddingTop: spacer.sp8 }}>
+        <Composer
+          value={draft}
+          onChangeText={setDraft}
+          recording={recording}
+          onSend={() => {
+            send(draft);
+            setDraft('');
+          }}
+          onMicPressIn={() => setRecording(true)}
+          onMicPressOut={() => {
+            setRecording(false);
+            sendVoice();
+          }}
+        />
+      </View>
+    </KeyboardAvoidingView>
+  );
+}

@@ -31,7 +31,8 @@ export function TabBar({ style, children, ...rest }: TabBarProps) {
     >
       <Glass
         role="tablist"
-        style={{ flexDirection: 'row', alignItems: 'flex-start', padding: spacer.sp4, borderRadius: t.radius.full, ...shadow(t, 'md') }}
+        // flexGrow: the router's TabList may lay the outer view out as a row; the pill still fills it.
+        style={{ flexGrow: 1, alignSelf: 'stretch', flexDirection: 'row', alignItems: 'flex-start', padding: spacer.sp4, borderRadius: t.radius.full, ...shadow(t, 'md') }}
       >
         {children}
       </Glass>

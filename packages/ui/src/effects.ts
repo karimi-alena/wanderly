@@ -2,6 +2,12 @@ import { useState } from 'react';
 import { Platform, type NativeSyntheticEvent, type ViewStyle } from 'react-native';
 import type { Theme } from './theme';
 
+/** The four stops of the button gradient (Figma: button/color/primary/gradient). */
+export function brandGradient(t: Theme, pressed = false): [string, string, string, string] {
+  const g = pressed ? t.color.button.primary.gradientPressed : t.color.button.primary.gradient;
+  return [g.stop1, g.stop2, g.stop3, g.stop4];
+}
+
 export type ElevationLevel = 'sm' | 'md' | 'lg';
 
 /**
