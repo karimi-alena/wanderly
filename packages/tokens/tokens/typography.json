@@ -7,7 +7,7 @@
         "fontWeight": "{font.weight.medium}",
         "fontSize": "{dimension.text.fontSize.fs12}",
         "lineHeight": 1.25,
-        "letterSpacing": 0.02
+        "letterSpacing": 0.01
       },
       "$extensions": {
         "figma": {
@@ -20,10 +20,10 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.display}",
-          "fontWeight": "{font.weight.bold}",
-          "fontSize": "{dimension.text.fontSize.fs32}",
-          "lineHeight": 1.1,
-          "letterSpacing": -0.01
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "{dimension.text.fontSize.fs56}",
+          "lineHeight": 0.95,
+          "letterSpacing": -0.04
         },
         "$extensions": {
           "figma": {
@@ -35,10 +35,10 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.display}",
-          "fontWeight": "{font.weight.bold}",
-          "fontSize": "{dimension.text.fontSize.fs28}",
-          "lineHeight": 1.1,
-          "letterSpacing": -0.01
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "{dimension.text.fontSize.fs44}",
+          "lineHeight": 1,
+          "letterSpacing": -0.04
         },
         "$extensions": {
           "figma": {
@@ -52,10 +52,10 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.display}",
-          "fontWeight": "{font.weight.semibold}",
-          "fontSize": "{dimension.text.fontSize.fs24}",
-          "lineHeight": 1.25,
-          "letterSpacing": 0
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "{dimension.text.fontSize.fs32}",
+          "lineHeight": 1.05,
+          "letterSpacing": -0.03
         },
         "$extensions": {
           "figma": {
@@ -67,10 +67,10 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.display}",
-          "fontWeight": "{font.weight.semibold}",
-          "fontSize": "{dimension.text.fontSize.fs20}",
-          "lineHeight": 1.25,
-          "letterSpacing": 0
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "{dimension.text.fontSize.fs24}",
+          "lineHeight": 1.15,
+          "letterSpacing": -0.02
         },
         "$extensions": {
           "figma": {
@@ -82,10 +82,10 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.display}",
-          "fontWeight": "{font.weight.semibold}",
-          "fontSize": "{dimension.text.fontSize.fs18}",
-          "lineHeight": 1.25,
-          "letterSpacing": 0
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "{dimension.text.fontSize.fs20}",
+          "lineHeight": 1.2,
+          "letterSpacing": -0.01
         },
         "$extensions": {
           "figma": {
@@ -149,7 +149,7 @@
           "fontWeight": "{font.weight.medium}",
           "fontSize": "{dimension.text.fontSize.fs14}",
           "lineHeight": 1.25,
-          "letterSpacing": 0.02
+          "letterSpacing": 0
         },
         "$extensions": {
           "figma": {
@@ -163,7 +163,7 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.body}",
-          "fontWeight": "{font.weight.semibold}",
+          "fontWeight": "{font.weight.medium}",
           "fontSize": "{dimension.text.fontSize.fs14}",
           "lineHeight": 1.25,
           "letterSpacing": 0
@@ -178,7 +178,7 @@
         "$type": "typography",
         "$value": {
           "fontFamily": "{font.family.body}",
-          "fontWeight": "{font.weight.semibold}",
+          "fontWeight": "{font.weight.medium}",
           "fontSize": "{dimension.text.fontSize.fs16}",
           "lineHeight": 1.25,
           "letterSpacing": 0

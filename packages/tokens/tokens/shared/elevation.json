@@ -4,7 +4,7 @@
       "sm": {
         "color": {
           "$type": "color",
-          "$value": "#0F172A0D",
+          "$value": "#00000040",
           "$extensions": {
             "figma": {
               "name": "shadow/sm/color"
@@ -33,7 +33,7 @@
       "md": {
         "color": {
           "$type": "color",
-          "$value": "#0F172A14",
+          "$value": "#00000059",
           "$extensions": {
             "figma": {
               "name": "shadow/md/color"
@@ -62,7 +62,7 @@
       "lg": {
         "color": {
           "$type": "color",
-          "$value": "#0F172A1F",
+          "$value": "#00000073",
           "$extensions": {
             "figma": {
               "name": "shadow/lg/color"

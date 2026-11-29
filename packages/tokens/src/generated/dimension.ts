@@ -49,7 +49,9 @@ export const dimension = {
       "fs36": 36,
       "fs48": 48,
       "fs28": 28,
-      "fs32": 32
+      "fs32": 32,
+      "fs44": 44,
+      "fs56": 56
     }
   },
   "container": {
