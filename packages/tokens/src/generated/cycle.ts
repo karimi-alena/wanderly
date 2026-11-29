@@ -206,6 +206,9 @@ export const cycle = {
           "surface": "#0EA5E91F",
           "solid": "#0EA5E9"
         }
+      },
+      "glass": {
+        "fill": "#FFFFFF14"
       }
     },
     "border": {
@@ -224,6 +227,9 @@ export const cycle = {
         "warning": "#EAB308",
         "error": "#F87171",
         "info": "#0EA5E9"
+      },
+      "glass": {
+        "edge": "#FFFFFF33"
       }
     },
     "text": {
@@ -264,9 +270,21 @@ export const cycle = {
     },
     "button": {
       "primary": {
-        "background": "#EE7D9E",
+        "background": "#C9407A",
         "backgroundPressed": "#E0628A",
-        "content": "#121214"
+        "content": "#FFFFFF",
+        "gradient": {
+          "stop1": "#D92D45",
+          "stop2": "#C9407A",
+          "stop3": "#A94DB0",
+          "stop4": "#8E4FC2"
+        },
+        "gradientPressed": {
+          "stop1": "#B8273B",
+          "stop2": "#A93565",
+          "stop3": "#8F4196",
+          "stop4": "#7642A6"
+        }
       },
       "secondary": {
         "border": "#FFFFFF2E",

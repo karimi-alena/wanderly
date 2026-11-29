@@ -4,6 +4,7 @@ export { shadow, useFocusRing, type ElevationLevel } from './effects';
 export { brandNames, defaultBrand, type BrandName } from '@wanderly/tokens';
 
 export { Icon, iconNames, type IconName, type IconProps, type IconTone } from './components/Icon';
+export { Glass, type GlassProps } from './components/Glass';
 export { IconButton, type IconButtonProps } from './components/IconButton';
 export { Tag, tagVariants, type TagProps, type TagVariant } from './components/Tag';
 export { Checkbox, type CheckboxProps } from './components/Checkbox';

@@ -1848,7 +1848,7 @@
           "web": "var(--button-primary-bg)",
           "values": {
             "Cycle": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
+              "alias": "semantic-brand/button/color/primary/gradient/stop-2"
             }
           }
         },
@@ -1877,7 +1877,7 @@
           "web": "var(--button-primary-content)",
           "values": {
             "Cycle": {
-              "alias": "semantic-brand/palette/solid/ink/900"
+              "alias": "semantic-brand/palette/solid/grayscale/0"
             }
           }
         },
@@ -2316,6 +2316,125 @@
           "web": null,
           "values": {
             "Cycle": "Medium"
+          }
+        },
+        {
+          "name": "button/color/primary/gradient/stop-1",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--button-gradient-1)",
+          "values": {
+            "Cycle": "#D92D45"
+          }
+        },
+        {
+          "name": "button/color/primary/gradient/stop-2",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--button-gradient-2)",
+          "values": {
+            "Cycle": "#C9407A"
+          }
+        },
+        {
+          "name": "button/color/primary/gradient/stop-3",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--button-gradient-3)",
+          "values": {
+            "Cycle": "#A94DB0"
+          }
+        },
+        {
+          "name": "button/color/primary/gradient/stop-4",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--button-gradient-4)",
+          "values": {
+            "Cycle": "#8E4FC2"
+          }
+        },
+        {
+          "name": "button/color/primary/gradient-pressed/stop-1",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--button-gradient-pressed-1)",
+          "values": {
+            "Cycle": "#B8273B"
+          }
+        },
+        {
+          "name": "button/color/primary/gradient-pressed/stop-2",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--button-gradient-pressed-2)",
+          "values": {
+            "Cycle": "#A93565"
+          }
+        },
+        {
+          "name": "button/color/primary/gradient-pressed/stop-3",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--button-gradient-pressed-3)",
+          "values": {
+            "Cycle": "#8F4196"
+          }
+        },
+        {
+          "name": "button/color/primary/gradient-pressed/stop-4",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--button-gradient-pressed-4)",
+          "values": {
+            "Cycle": "#7642A6"
+          }
+        },
+        {
+          "name": "surface/color/glass/fill",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--glass-fill)",
+          "values": {
+            "Cycle": "#FFFFFF14"
+          }
+        },
+        {
+          "name": "border/color/glass/edge",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "web": "var(--glass-edge)",
+          "values": {
+            "Cycle": "#FFFFFF33"
           }
         }
       ]

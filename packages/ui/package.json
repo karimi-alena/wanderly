@@ -16,6 +16,8 @@
     "@expo-google-fonts/instrument-sans": "*",
     "@expo-google-fonts/jetbrains-mono": "*",
     "@expo-google-fonts/nunito-sans": "*",
+    "expo-glass-effect": "*",
+    "expo-linear-gradient": "*",
     "expo-font": "*",
     "react": "*",
     "react-native": "*",

@@ -2,39 +2,39 @@ import { Pressable, Text, View, type ViewProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { shadow, useFocusRing } from '../effects';
 import { useTheme } from '../theme';
+import { Glass } from './Glass';
 import { Icon, type IconName } from './Icon';
 
 export type TabBarProps = ViewProps;
 
 /**
- * Bottom tab bar container. Put <TabBarItem>s inside. Works on its own, or as
- * `<TabList asChild><TabBar>…</TabBar></TabList>` with expo-router/ui.
+ * Bottom tab bar: a floating liquid-glass pill inset from the screen edges. Put <TabBarItem>s
+ * inside. Works on its own, or as `<TabList asChild><TabBar>…</TabBar></TabList>` with expo-router/ui.
  */
 export function TabBar({ style, children, ...rest }: TabBarProps) {
   const t = useTheme();
   const insets = useSafeAreaInsets();
-  const { spacer } = t.dimension;
+  const { spacer, margin } = t.dimension;
   return (
     <View
-      role="tablist"
       {...rest}
       style={[
         {
-          flexDirection: 'row',
-          alignItems: 'flex-start',
-          paddingHorizontal: spacer.sp8,
-          paddingTop: spacer.sp2,
+          paddingHorizontal: margin.screen,
+          paddingTop: spacer.sp8,
           // Device home-indicator inset on phones; a small gap where there is none (web).
           paddingBottom: Math.max(insets.bottom, spacer.sp8),
-          backgroundColor: t.color.surface.neutral.base,
-          borderTopWidth: t.borderWidth.thin,
-          borderTopColor: t.color.border.neutral.base,
-          ...shadow(t, 'sm', 'up'),
+          backgroundColor: t.color.surface.neutral.muted,
         },
         style,
       ]}
     >
-      {children}
+      <Glass
+        role="tablist"
+        style={{ flexDirection: 'row', alignItems: 'flex-start', padding: spacer.sp4, borderRadius: t.radius.full, ...shadow(t, 'md') }}
+      >
+        {children}
+      </Glass>
     </View>
   );
 }
@@ -62,7 +62,7 @@ export function TabBarItem({ label, icon, active, isFocused, onPress }: TabBarIt
       {...focusProps}
       style={{
         ...ringStyle,
-        borderRadius: t.radius.md,
+        borderRadius: t.radius.full,
         flex: 1,
         alignItems: 'center',
         gap: spacer.sp2,

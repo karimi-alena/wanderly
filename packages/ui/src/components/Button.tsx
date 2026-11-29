@@ -1,7 +1,9 @@
-import { Pressable, Text } from 'react-native';
-import { useTheme, type Theme } from '../theme';
-import { Icon, type IconName } from './Icon';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Pressable, StyleSheet, Text } from 'react-native';
 import { useFocusRing } from '../effects';
+import { useTheme, type Theme } from '../theme';
+import { Glass } from './Glass';
+import { Icon, type IconName } from './Icon';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 export type ButtonSize = 'small' | 'medium' | 'large';
@@ -25,21 +27,24 @@ function sizeTokens(t: Theme, size: ButtonSize) {
   }
 }
 
-// Buttons use their own color tokens so a brand can style them apart from other brand accents
-// (Slate's buttons are green). Disabled stays neutral in every brand.
+// Primary: the button gradient (darker while pressed) with white text.
+// Secondary: liquid glass. Ghost: text only. Disabled is flat and neutral for every variant.
 function variantTokens(t: Theme, variant: ButtonVariant, disabled: boolean, pressed: boolean) {
   const { surface, text, border, button } = t.color;
-  if (variant === 'primary') {
+  const fg = disabled ? text.neutral.disabled : variant === 'primary' ? button.primary.content : button.secondary.content;
+  if (disabled) {
     return {
-      bg: disabled ? surface.neutral.dim : pressed ? button.primary.backgroundPressed : button.primary.background,
-      fg: disabled ? text.neutral.disabled : button.primary.content,
+      fg,
+      bg: variant === 'primary' ? surface.neutral.dim : 'transparent',
+      border: variant === 'secondary' ? border.neutral.base : undefined,
     };
   }
-  return {
-    bg: pressed && !disabled ? button.secondary.backgroundPressed : variant === 'secondary' ? surface.neutral.base : 'transparent',
-    fg: disabled ? text.neutral.disabled : button.secondary.content,
-    border: variant === 'secondary' ? (disabled ? border.neutral.base : button.secondary.border) : undefined,
-  };
+  if (variant === 'primary') {
+    const g = pressed ? button.primary.gradientPressed : button.primary.gradient;
+    return { fg, gradient: [g.stop1, g.stop2, g.stop3, g.stop4] as const };
+  }
+  if (variant === 'secondary') return { fg, glass: true, pressedBg: pressed ? button.secondary.backgroundPressed : undefined };
+  return { fg, bg: pressed ? button.secondary.backgroundPressed : 'transparent' };
 }
 
 export type ButtonProps = {
@@ -85,7 +90,8 @@ export function Button({
           minHeight: s.minHeight,
           paddingHorizontal: s.px,
           paddingVertical: s.py,
-          borderRadius: t.radius.md,
+          borderRadius: t.radius.full,
+          overflow: 'hidden',
           backgroundColor: v.bg,
           borderWidth: v.border ? t.borderWidth.thin : 0,
           borderColor: v.border,
@@ -97,6 +103,16 @@ export function Button({
         const v = variantTokens(t, variant, disabled, pressed);
         return (
           <>
+            {v.gradient && (
+              <LinearGradient colors={v.gradient} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }} style={StyleSheet.absoluteFill} />
+            )}
+            {v.glass && (
+              <Glass
+                interactive
+                pointerEvents="none"
+                style={[StyleSheet.absoluteFill, { borderRadius: t.radius.full }, v.pressedBg ? { backgroundColor: v.pressedBg } : null]}
+              />
+            )}
             {icon && <Icon name={icon} color={v.fg} />}
             <Text style={[s.text, { color: v.fg }]}>{label}</Text>
           </>

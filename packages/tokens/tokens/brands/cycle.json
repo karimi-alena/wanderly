@@ -678,6 +678,18 @@
             }
           }
         }
+      },
+      "glass": {
+        "fill": {
+          "$type": "color",
+          "$value": "#FFFFFF14",
+          "$extensions": {
+            "figma": {
+              "name": "surface/color/glass/fill",
+              "web": "var(--glass-fill)"
+            }
+          }
+        }
       }
     },
     "border": {
@@ -782,6 +794,18 @@
             "figma": {
               "name": "border/color/feedback/info",
               "web": "var(--border-info)"
+            }
+          }
+        }
+      },
+      "glass": {
+        "edge": {
+          "$type": "color",
+          "$value": "#FFFFFF33",
+          "$extensions": {
+            "figma": {
+              "name": "border/color/glass/edge",
+              "web": "var(--glass-edge)"
             }
           }
         }
@@ -1007,7 +1031,7 @@
       "primary": {
         "background": {
           "$type": "color",
-          "$value": "{color.palette.dominant.500}",
+          "$value": "{color.button.primary.gradient.stop2}",
           "$extensions": {
             "figma": {
               "name": "button/color/primary/background",
@@ -1027,11 +1051,95 @@
         },
         "content": {
           "$type": "color",
-          "$value": "{color.palette.ink.900}",
+          "$value": "{color.palette.grayscale.0}",
           "$extensions": {
             "figma": {
               "name": "button/color/primary/content",
               "web": "var(--button-primary-content)"
+            }
+          }
+        },
+        "gradient": {
+          "stop1": {
+            "$type": "color",
+            "$value": "#D92D45",
+            "$extensions": {
+              "figma": {
+                "name": "button/color/primary/gradient/stop-1",
+                "web": "var(--button-gradient-1)"
+              }
+            }
+          },
+          "stop2": {
+            "$type": "color",
+            "$value": "#C9407A",
+            "$extensions": {
+              "figma": {
+                "name": "button/color/primary/gradient/stop-2",
+                "web": "var(--button-gradient-2)"
+              }
+            }
+          },
+          "stop3": {
+            "$type": "color",
+            "$value": "#A94DB0",
+            "$extensions": {
+              "figma": {
+                "name": "button/color/primary/gradient/stop-3",
+                "web": "var(--button-gradient-3)"
+              }
+            }
+          },
+          "stop4": {
+            "$type": "color",
+            "$value": "#8E4FC2",
+            "$extensions": {
+              "figma": {
+                "name": "button/color/primary/gradient/stop-4",
+                "web": "var(--button-gradient-4)"
+              }
+            }
+          }
+        },
+        "gradientPressed": {
+          "stop1": {
+            "$type": "color",
+            "$value": "#B8273B",
+            "$extensions": {
+              "figma": {
+                "name": "button/color/primary/gradient-pressed/stop-1",
+                "web": "var(--button-gradient-pressed-1)"
+              }
+            }
+          },
+          "stop2": {
+            "$type": "color",
+            "$value": "#A93565",
+            "$extensions": {
+              "figma": {
+                "name": "button/color/primary/gradient-pressed/stop-2",
+                "web": "var(--button-gradient-pressed-2)"
+              }
+            }
+          },
+          "stop3": {
+            "$type": "color",
+            "$value": "#8F4196",
+            "$extensions": {
+              "figma": {
+                "name": "button/color/primary/gradient-pressed/stop-3",
+                "web": "var(--button-gradient-pressed-3)"
+              }
+            }
+          },
+          "stop4": {
+            "$type": "color",
+            "$value": "#7642A6",
+            "$extensions": {
+              "figma": {
+                "name": "button/color/primary/gradient-pressed/stop-4",
+                "web": "var(--button-gradient-pressed-4)"
+              }
             }
           }
         }

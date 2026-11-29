@@ -32,7 +32,7 @@ export function TopBar({ actions = [], logoName }: TopBarProps) {
         <Logo name={logoName} />
       </View>
       {actions.map((a) => (
-        <IconButton key={a.label} icon={a.icon} label={a.label} onPress={a.onPress} />
+        <IconButton key={a.label} glass icon={a.icon} label={a.label} onPress={a.onPress} />
       ))}
     </View>
   );
