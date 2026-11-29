@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-11-13T21:01:40.311Z",
+  "exportedAt": "2026-11-29T22:40:54.444Z",
   "fileKey": "f2tSOfcWCn8dS1ePHl1uHh",
   "collections": [
     {
@@ -665,15 +665,31 @@
           "values": {
             "mobile": 72
           }
+        },
+        {
+          "name": "primitive/text/font-size/fs44",
+          "type": "FLOAT",
+          "scopes": [],
+          "web": "var(--fs44)",
+          "values": {
+            "mobile": 44
+          }
+        },
+        {
+          "name": "primitive/text/font-size/fs56",
+          "type": "FLOAT",
+          "scopes": [],
+          "web": "var(--fs56)",
+          "values": {
+            "mobile": 56
+          }
         }
       ]
     },
     {
       "name": "semantic-brand",
       "modes": [
-        "Aurora",
-        "Ember",
-        "Slate"
+        "Cycle"
       ],
       "variables": [
         {
@@ -682,9 +698,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#EEF2FF",
-            "Ember": "#FFF7ED",
-            "Slate": "#F8FAFC"
+            "Cycle": "#FDF2F6"
           }
         },
         {
@@ -693,9 +707,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#E0E7FF",
-            "Ember": "#FFEDD5",
-            "Slate": "#F1F5F9"
+            "Cycle": "#FCE4EC"
           }
         },
         {
@@ -704,9 +716,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#C7D2FE",
-            "Ember": "#FED7AA",
-            "Slate": "#E2E8F0"
+            "Cycle": "#F9C9DA"
           }
         },
         {
@@ -715,9 +725,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#A5B4FC",
-            "Ember": "#FDBA74",
-            "Slate": "#CBD5E1"
+            "Cycle": "#F6A3BF"
           }
         },
         {
@@ -726,9 +734,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#818CF8",
-            "Ember": "#FB923C",
-            "Slate": "#94A3B8"
+            "Cycle": "#F28AAE"
           }
         },
         {
@@ -737,9 +743,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#6366F1",
-            "Ember": "#F97316",
-            "Slate": "#475569"
+            "Cycle": "#EE7D9E"
           }
         },
         {
@@ -748,9 +752,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#4F46E5",
-            "Ember": "#EA580C",
-            "Slate": "#334155"
+            "Cycle": "#E0628A"
           }
         },
         {
@@ -759,9 +761,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#4338CA",
-            "Ember": "#C2410C",
-            "Slate": "#1E293B"
+            "Cycle": "#C44A73"
           }
         },
         {
@@ -770,9 +770,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#3730A3",
-            "Ember": "#9A3412",
-            "Slate": "#0F172A"
+            "Cycle": "#9E3A5D"
           }
         },
         {
@@ -781,9 +779,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#312E81",
-            "Ember": "#7C2D12",
-            "Slate": "#020617"
+            "Cycle": "#6E2942"
           }
         },
         {
@@ -792,9 +788,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#FFFFFF",
-            "Ember": "#FFFBF7",
-            "Slate": "#FFFFFF"
+            "Cycle": "#FFFFFF"
           }
         },
         {
@@ -803,9 +797,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#F8FAFC",
-            "Ember": "#FAF4EE",
-            "Slate": "#FAFAFA"
+            "Cycle": "#F8FAFC"
           }
         },
         {
@@ -814,9 +806,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#F1F5F9",
-            "Ember": "#F3EAE1",
-            "Slate": "#F4F4F5"
+            "Cycle": "#F1F5F9"
           }
         },
         {
@@ -825,9 +815,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#E2E8F0",
-            "Ember": "#E4D4C3",
-            "Slate": "#E4E4E7"
+            "Cycle": "#E2E8F0"
           }
         },
         {
@@ -836,9 +824,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#CBD5E1",
-            "Ember": "#C9B29B",
-            "Slate": "#D4D4D8"
+            "Cycle": "#CBD5E1"
           }
         },
         {
@@ -847,9 +833,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#94A3B8",
-            "Ember": "#9A8471",
-            "Slate": "#A1A1AA"
+            "Cycle": "#94A3B8"
           }
         },
         {
@@ -858,9 +842,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#64748B",
-            "Ember": "#6E5E4F",
-            "Slate": "#71717A"
+            "Cycle": "#64748B"
           }
         },
         {
@@ -869,9 +851,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#475569",
-            "Ember": "#4F4338",
-            "Slate": "#52525B"
+            "Cycle": "#475569"
           }
         },
         {
@@ -880,9 +860,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#334155",
-            "Ember": "#3A3128",
-            "Slate": "#3F3F46"
+            "Cycle": "#334155"
           }
         },
         {
@@ -891,9 +869,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#1E293B",
-            "Ember": "#262019",
-            "Slate": "#27272A"
+            "Cycle": "#1E293B"
           }
         },
         {
@@ -902,9 +878,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#0F172A",
-            "Ember": "#17120D",
-            "Slate": "#18181B"
+            "Cycle": "#0F172A"
           }
         },
         {
@@ -913,9 +887,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#DCFCE7",
-            "Ember": "#D9F7D1",
-            "Slate": "#E7F5EC"
+            "Cycle": "#DCFCE7"
           }
         },
         {
@@ -924,9 +896,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#16A34A",
-            "Ember": "#2E8F3F",
-            "Slate": "#22863A"
+            "Cycle": "#16A34A"
           }
         },
         {
@@ -935,9 +905,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#15803D",
-            "Ember": "#1F6B2E",
-            "Slate": "#176328"
+            "Cycle": "#15803D"
           }
         },
         {
@@ -946,9 +914,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#FEF9C3",
-            "Ember": "#FFF1C2",
-            "Slate": "#FFF4CC"
+            "Cycle": "#FEF9C3"
           }
         },
         {
@@ -957,9 +923,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#EAB308",
-            "Ember": "#D4961F",
-            "Slate": "#B88900"
+            "Cycle": "#EAB308"
           }
         },
         {
@@ -968,9 +932,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#A16207",
-            "Ember": "#92650F",
-            "Slate": "#7A5B00"
+            "Cycle": "#A16207"
           }
         },
         {
@@ -979,9 +941,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#FEE2E2",
-            "Ember": "#FBDCD4",
-            "Slate": "#FBE3E3"
+            "Cycle": "#FEE2E2"
           }
         },
         {
@@ -990,9 +950,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#DC2626",
-            "Ember": "#C13A1F",
-            "Slate": "#B91C1C"
+            "Cycle": "#DC2626"
           }
         },
         {
@@ -1001,9 +959,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#991B1B",
-            "Ember": "#8E2412",
-            "Slate": "#7F1313"
+            "Cycle": "#991B1B"
           }
         },
         {
@@ -1012,9 +968,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#E0F2FE",
-            "Ember": "#D6ECF2",
-            "Slate": "#E8EEF5"
+            "Cycle": "#E0F2FE"
           }
         },
         {
@@ -1023,9 +977,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#0EA5E9",
-            "Ember": "#2A7A99",
-            "Slate": "#1D4ED8"
+            "Cycle": "#0EA5E9"
           }
         },
         {
@@ -1034,9 +986,7 @@
           "scopes": [],
           "web": null,
           "values": {
-            "Aurora": "#0369A1",
-            "Ember": "#1A4C66",
-            "Slate": "#1E3A8A"
+            "Cycle": "#0369A1"
           }
         },
         {
@@ -1048,14 +998,8 @@
           ],
           "web": "var(--surface-base)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/850"
             }
           }
         },
@@ -1068,14 +1012,8 @@
           ],
           "web": "var(--surface-muted)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/50"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/50"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/50"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/900"
             }
           }
         },
@@ -1088,14 +1026,8 @@
           ],
           "web": "var(--surface-subtle)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/100"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/100"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/100"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/800"
             }
           }
         },
@@ -1108,14 +1040,8 @@
           ],
           "web": "var(--surface-dim)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/200"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/200"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/200"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/700"
             }
           }
         },
@@ -1128,14 +1054,8 @@
           ],
           "web": "var(--surface-inverse)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/50"
             }
           }
         },
@@ -1148,13 +1068,7 @@
           ],
           "web": "var(--surface-brand)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/dominant/500"
             }
           }
@@ -1168,13 +1082,7 @@
           ],
           "web": "var(--surface-brand-hover)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/dominant/600"
             }
           }
@@ -1188,15 +1096,7 @@
           ],
           "web": "var(--surface-brand-subtle)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/50"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/50"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/dominant/50"
-            }
+            "Cycle": "#EE7D9E26"
           }
         },
         {
@@ -1208,15 +1108,7 @@
           ],
           "web": "var(--surface-success-subtle)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/positive/100"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/positive/100"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/positive/100"
-            }
+            "Cycle": "#22C55E1F"
           }
         },
         {
@@ -1228,13 +1120,7 @@
           ],
           "web": "var(--surface-success)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/positive/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/positive/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/positive/500"
             }
           }
@@ -1248,15 +1134,7 @@
           ],
           "web": "var(--surface-warning-subtle)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/caution/100"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/caution/100"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/caution/100"
-            }
+            "Cycle": "#EAB3081F"
           }
         },
         {
@@ -1268,13 +1146,7 @@
           ],
           "web": "var(--surface-warning)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/caution/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/caution/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/caution/500"
             }
           }
@@ -1288,15 +1160,7 @@
           ],
           "web": "var(--surface-error-subtle)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/negative/100"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/negative/100"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/negative/100"
-            }
+            "Cycle": "#F871711F"
           }
         },
         {
@@ -1308,13 +1172,7 @@
           ],
           "web": "var(--surface-error)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/negative/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/negative/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/negative/500"
             }
           }
@@ -1328,15 +1186,7 @@
           ],
           "web": "var(--surface-info-subtle)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/info/100"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/info/100"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/info/100"
-            }
+            "Cycle": "#0EA5E91F"
           }
         },
         {
@@ -1348,13 +1198,7 @@
           ],
           "web": "var(--surface-info)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/info/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/info/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/info/500"
             }
           }
@@ -1367,15 +1211,7 @@
           ],
           "web": "var(--border-base)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/200"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/200"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/200"
-            }
+            "Cycle": "#FFFFFF1A"
           }
         },
         {
@@ -1386,15 +1222,7 @@
           ],
           "web": "var(--border-strong)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/300"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/300"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/300"
-            }
+            "Cycle": "#FFFFFF2E"
           }
         },
         {
@@ -1405,14 +1233,8 @@
           ],
           "web": "var(--border-inverse)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/50"
             }
           }
         },
@@ -1424,13 +1246,7 @@
           ],
           "web": "var(--border-brand)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/dominant/500"
             }
           }
@@ -1443,13 +1259,7 @@
           ],
           "web": "var(--border-focus)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/dominant/500"
             }
           }
@@ -1462,13 +1272,7 @@
           ],
           "web": "var(--border-success)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/positive/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/positive/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/positive/500"
             }
           }
@@ -1481,13 +1285,7 @@
           ],
           "web": "var(--border-warning)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/caution/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/caution/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/caution/500"
             }
           }
@@ -1500,14 +1298,8 @@
           ],
           "web": "var(--border-error)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/negative/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/negative/500"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/negative/500"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/negative/300"
             }
           }
         },
@@ -1519,13 +1311,7 @@
           ],
           "web": "var(--border-info)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/info/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/info/500"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/info/500"
             }
           }
@@ -1538,9 +1324,7 @@
           ],
           "web": "var(--border-thin)",
           "values": {
-            "Aurora": 1,
-            "Ember": 1,
-            "Slate": 1
+            "Cycle": 1
           }
         },
         {
@@ -1551,9 +1335,7 @@
           ],
           "web": "var(--border-thick)",
           "values": {
-            "Aurora": 2,
-            "Ember": 2,
-            "Slate": 2
+            "Cycle": 2
           }
         },
         {
@@ -1564,9 +1346,7 @@
           ],
           "web": "var(--border-heavy)",
           "values": {
-            "Aurora": 4,
-            "Ember": 4,
-            "Slate": 4
+            "Cycle": 4
           }
         },
         {
@@ -1577,9 +1357,7 @@
           ],
           "web": "var(--radius-none)",
           "values": {
-            "Aurora": 0,
-            "Ember": 0,
-            "Slate": 0
+            "Cycle": 0
           }
         },
         {
@@ -1590,9 +1368,7 @@
           ],
           "web": "var(--radius-sm)",
           "values": {
-            "Aurora": 4,
-            "Ember": 6,
-            "Slate": 2
+            "Cycle": 8
           }
         },
         {
@@ -1603,9 +1379,7 @@
           ],
           "web": "var(--radius-md)",
           "values": {
-            "Aurora": 8,
-            "Ember": 12,
-            "Slate": 4
+            "Cycle": 12
           }
         },
         {
@@ -1616,9 +1390,7 @@
           ],
           "web": "var(--radius-lg)",
           "values": {
-            "Aurora": 12,
-            "Ember": 20,
-            "Slate": 6
+            "Cycle": 20
           }
         },
         {
@@ -1629,9 +1401,7 @@
           ],
           "web": "var(--radius-xl)",
           "values": {
-            "Aurora": 16,
-            "Ember": 28,
-            "Slate": 8
+            "Cycle": 28
           }
         },
         {
@@ -1642,9 +1412,7 @@
           ],
           "web": "var(--radius-full)",
           "values": {
-            "Aurora": 9999,
-            "Ember": 9999,
-            "Slate": 9999
+            "Cycle": 9999
           }
         },
         {
@@ -1655,14 +1423,8 @@
           ],
           "web": "var(--text-body)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/50"
             }
           }
         },
@@ -1674,14 +1436,8 @@
           ],
           "web": "var(--text-subtext)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/600"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/600"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/600"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/300"
             }
           }
         },
@@ -1693,14 +1449,8 @@
           ],
           "web": "var(--text-muted)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/500"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/500"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/400"
             }
           }
         },
@@ -1712,14 +1462,8 @@
           ],
           "web": "var(--text-disabled)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/400"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/400"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/400"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/600"
             }
           }
         },
@@ -1731,14 +1475,8 @@
           ],
           "web": "var(--text-inverse)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/900"
             }
           }
         },
@@ -1750,14 +1488,8 @@
           ],
           "web": "var(--text-brand)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/dominant/500"
             }
           }
         },
@@ -1769,14 +1501,8 @@
           ],
           "web": "var(--text-on-brand)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/900"
             }
           }
         },
@@ -1788,14 +1514,8 @@
           ],
           "web": "var(--text-success)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/positive/700"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/positive/700"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/positive/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/positive/300"
             }
           }
         },
@@ -1807,14 +1527,8 @@
           ],
           "web": "var(--text-warning)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/caution/700"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/caution/700"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/caution/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/caution/300"
             }
           }
         },
@@ -1826,14 +1540,8 @@
           ],
           "web": "var(--text-error)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/negative/700"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/negative/700"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/negative/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/negative/300"
             }
           }
         },
@@ -1845,14 +1553,8 @@
           ],
           "web": "var(--text-info)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/info/700"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/info/700"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/info/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/info/300"
             }
           }
         },
@@ -1864,9 +1566,7 @@
           ],
           "web": "var(--font-display)",
           "values": {
-            "Aurora": "Inter",
-            "Ember": "Fraunces",
-            "Slate": "IBM Plex Sans"
+            "Cycle": "Instrument Sans"
           }
         },
         {
@@ -1877,9 +1577,7 @@
           ],
           "web": "var(--font-body)",
           "values": {
-            "Aurora": "Inter",
-            "Ember": "Nunito Sans",
-            "Slate": "IBM Plex Sans"
+            "Cycle": "Instrument Sans"
           }
         },
         {
@@ -1890,9 +1588,7 @@
           ],
           "web": "var(--font-mono)",
           "values": {
-            "Aurora": "JetBrains Mono",
-            "Ember": "JetBrains Mono",
-            "Slate": "IBM Plex Mono"
+            "Cycle": "JetBrains Mono"
           }
         },
         {
@@ -1903,9 +1599,7 @@
           ],
           "web": "var(--weight-regular)",
           "values": {
-            "Aurora": 400,
-            "Ember": 400,
-            "Slate": 400
+            "Cycle": 400
           }
         },
         {
@@ -1916,9 +1610,7 @@
           ],
           "web": "var(--weight-medium)",
           "values": {
-            "Aurora": 500,
-            "Ember": 500,
-            "Slate": 500
+            "Cycle": 500
           }
         },
         {
@@ -1929,9 +1621,7 @@
           ],
           "web": "var(--weight-semibold)",
           "values": {
-            "Aurora": 600,
-            "Ember": 600,
-            "Slate": 600
+            "Cycle": 600
           }
         },
         {
@@ -1942,9 +1632,7 @@
           ],
           "web": "var(--weight-bold)",
           "values": {
-            "Aurora": 700,
-            "Ember": 700,
-            "Slate": 700
+            "Cycle": 700
           }
         },
         {
@@ -1956,14 +1644,8 @@
           ],
           "web": "var(--icon-body)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/900"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/50"
             }
           }
         },
@@ -1976,14 +1658,8 @@
           ],
           "web": "var(--icon-muted)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/500"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/500"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/400"
             }
           }
         },
@@ -1996,14 +1672,8 @@
           ],
           "web": "var(--icon-disabled)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/400"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/400"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/400"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/600"
             }
           }
         },
@@ -2016,14 +1686,8 @@
           ],
           "web": "var(--icon-inverse)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/900"
             }
           }
         },
@@ -2036,14 +1700,8 @@
           ],
           "web": "var(--icon-brand)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/dominant/500"
             }
           }
         },
@@ -2056,14 +1714,8 @@
           ],
           "web": "var(--icon-success)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/positive/700"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/positive/700"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/positive/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/positive/300"
             }
           }
         },
@@ -2076,14 +1728,8 @@
           ],
           "web": "var(--icon-warning)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/caution/700"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/caution/700"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/caution/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/caution/300"
             }
           }
         },
@@ -2096,14 +1742,8 @@
           ],
           "web": "var(--icon-error)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/negative/700"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/negative/700"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/negative/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/negative/300"
             }
           }
         },
@@ -2116,14 +1756,8 @@
           ],
           "web": "var(--icon-info)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/info/700"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/info/700"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/info/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/info/300"
             }
           }
         },
@@ -2135,9 +1769,7 @@
           ],
           "web": "var(--font-style-display-regular)",
           "values": {
-            "Aurora": "Regular",
-            "Ember": "Regular",
-            "Slate": "Regular"
+            "Cycle": "Regular"
           }
         },
         {
@@ -2148,9 +1780,7 @@
           ],
           "web": "var(--font-style-display-semibold)",
           "values": {
-            "Aurora": "Semi Bold",
-            "Ember": "SemiBold",
-            "Slate": "SemiBold"
+            "Cycle": "SemiBold"
           }
         },
         {
@@ -2161,9 +1791,7 @@
           ],
           "web": "var(--font-style-display-bold)",
           "values": {
-            "Aurora": "Bold",
-            "Ember": "Bold",
-            "Slate": "Bold"
+            "Cycle": "Bold"
           }
         },
         {
@@ -2174,9 +1802,7 @@
           ],
           "web": "var(--font-style-body-regular)",
           "values": {
-            "Aurora": "Regular",
-            "Ember": "Regular",
-            "Slate": "Regular"
+            "Cycle": "Regular"
           }
         },
         {
@@ -2187,9 +1813,7 @@
           ],
           "web": "var(--font-style-body-medium)",
           "values": {
-            "Aurora": "Medium",
-            "Ember": "Medium",
-            "Slate": "Medium"
+            "Cycle": "Medium"
           }
         },
         {
@@ -2200,9 +1824,7 @@
           ],
           "web": "var(--font-style-body-semibold)",
           "values": {
-            "Aurora": "Semi Bold",
-            "Ember": "SemiBold",
-            "Slate": "SemiBold"
+            "Cycle": "SemiBold"
           }
         },
         {
@@ -2213,9 +1835,7 @@
           ],
           "web": "var(--font-style-body-bold)",
           "values": {
-            "Aurora": "Bold",
-            "Ember": "Bold",
-            "Slate": "Bold"
+            "Cycle": "Bold"
           }
         },
         {
@@ -2227,14 +1847,8 @@
           ],
           "web": "var(--button-primary-bg)",
           "values": {
-            "Aurora": {
+            "Cycle": {
               "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/positive/500"
             }
           }
         },
@@ -2247,14 +1861,8 @@
           ],
           "web": "var(--button-primary-bg-pressed)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/700"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/700"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/positive/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/dominant/600"
             }
           }
         },
@@ -2268,14 +1876,8 @@
           ],
           "web": "var(--button-primary-content)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/grayscale/0"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/900"
             }
           }
         },
@@ -2287,15 +1889,7 @@
           ],
           "web": "var(--button-secondary-border)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/500"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/positive/500"
-            }
+            "Cycle": "#FFFFFF2E"
           }
         },
         {
@@ -2308,14 +1902,8 @@
           ],
           "web": "var(--button-secondary-content)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/600"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/positive/700"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/50"
             }
           }
         },
@@ -2328,14 +1916,8 @@
           ],
           "web": "var(--button-secondary-bg-pressed)",
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/palette/solid/dominant/50"
-            },
-            "Ember": {
-              "alias": "semantic-brand/palette/solid/dominant/50"
-            },
-            "Slate": {
-              "alias": "semantic-brand/palette/solid/positive/100"
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/ink/800"
             }
           }
         },
@@ -2347,13 +1929,7 @@
           ],
           "web": null,
           "values": {
-            "Aurora": {
-              "alias": "semantic-brand/border/color/brand/focus"
-            },
-            "Ember": {
-              "alias": "semantic-brand/border/color/brand/focus"
-            },
-            "Slate": {
+            "Cycle": {
               "alias": "semantic-brand/border/color/brand/focus"
             }
           }
@@ -2367,9 +1943,379 @@
           ],
           "web": null,
           "values": {
-            "Aurora": 2,
-            "Ember": 2,
-            "Slate": 2
+            "Cycle": 2
+          }
+        },
+        {
+          "name": "palette/solid/ink/50",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#F4F4F6"
+          }
+        },
+        {
+          "name": "palette/solid/ink/300",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#B4B3BC"
+          }
+        },
+        {
+          "name": "palette/solid/ink/400",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#8E8E98"
+          }
+        },
+        {
+          "name": "palette/solid/ink/600",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#5C5B63"
+          }
+        },
+        {
+          "name": "palette/solid/ink/700",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#33333A"
+          }
+        },
+        {
+          "name": "palette/solid/ink/800",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#26262B"
+          }
+        },
+        {
+          "name": "palette/solid/ink/850",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#1D1D21"
+          }
+        },
+        {
+          "name": "palette/solid/ink/900",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#121214"
+          }
+        },
+        {
+          "name": "palette/solid/ink/950",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#0D0C0F"
+          }
+        },
+        {
+          "name": "palette/solid/phase/menstrual",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#FC3F4F"
+          }
+        },
+        {
+          "name": "palette/solid/phase/menstrual-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#FF8A94"
+          }
+        },
+        {
+          "name": "palette/solid/phase/follicular",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#EE7D9E"
+          }
+        },
+        {
+          "name": "palette/solid/phase/follicular-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#F6B3C7"
+          }
+        },
+        {
+          "name": "palette/solid/phase/ovulatory",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#E38FC7"
+          }
+        },
+        {
+          "name": "palette/solid/phase/ovulatory-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#F0BCE0"
+          }
+        },
+        {
+          "name": "palette/solid/phase/luteal",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#CB76D7"
+          }
+        },
+        {
+          "name": "palette/solid/phase/luteal-soft",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#EBB8F2"
+          }
+        },
+        {
+          "name": "palette/solid/positive/300",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#4ADE80"
+          }
+        },
+        {
+          "name": "palette/solid/caution/300",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#FACC15"
+          }
+        },
+        {
+          "name": "palette/solid/negative/300",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#F87171"
+          }
+        },
+        {
+          "name": "palette/solid/info/300",
+          "type": "COLOR",
+          "scopes": [],
+          "web": null,
+          "values": {
+            "Cycle": "#7DD3FC"
+          }
+        },
+        {
+          "name": "phase/color/menstrual/solid",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "web": "var(--phase-menstrual)",
+          "values": {
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/phase/menstrual"
+            }
+          }
+        },
+        {
+          "name": "phase/color/menstrual/soft",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "web": "var(--phase-menstrual-soft)",
+          "values": {
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/phase/menstrual-soft"
+            }
+          }
+        },
+        {
+          "name": "phase/color/menstrual/tint",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--phase-menstrual-tint)",
+          "values": {
+            "Cycle": "#FC3F4F33"
+          }
+        },
+        {
+          "name": "phase/color/follicular/solid",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "web": "var(--phase-follicular)",
+          "values": {
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/phase/follicular"
+            }
+          }
+        },
+        {
+          "name": "phase/color/follicular/soft",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "web": "var(--phase-follicular-soft)",
+          "values": {
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/phase/follicular-soft"
+            }
+          }
+        },
+        {
+          "name": "phase/color/follicular/tint",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--phase-follicular-tint)",
+          "values": {
+            "Cycle": "#EE7D9E33"
+          }
+        },
+        {
+          "name": "phase/color/ovulatory/solid",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "web": "var(--phase-ovulatory)",
+          "values": {
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/phase/ovulatory"
+            }
+          }
+        },
+        {
+          "name": "phase/color/ovulatory/soft",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "web": "var(--phase-ovulatory-soft)",
+          "values": {
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/phase/ovulatory-soft"
+            }
+          }
+        },
+        {
+          "name": "phase/color/ovulatory/tint",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--phase-ovulatory-tint)",
+          "values": {
+            "Cycle": "#E38FC733"
+          }
+        },
+        {
+          "name": "phase/color/luteal/solid",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR",
+            "EFFECT_COLOR"
+          ],
+          "web": "var(--phase-luteal)",
+          "values": {
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/phase/luteal"
+            }
+          }
+        },
+        {
+          "name": "phase/color/luteal/soft",
+          "type": "COLOR",
+          "scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "web": "var(--phase-luteal-soft)",
+          "values": {
+            "Cycle": {
+              "alias": "semantic-brand/palette/solid/phase/luteal-soft"
+            }
+          }
+        },
+        {
+          "name": "phase/color/luteal/tint",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ],
+          "web": "var(--phase-luteal-tint)",
+          "values": {
+            "Cycle": "#CB76D733"
+          }
+        },
+        {
+          "name": "text/style/font-style/display/medium",
+          "type": "STRING",
+          "scopes": [
+            "FONT_STYLE"
+          ],
+          "web": null,
+          "values": {
+            "Cycle": "Medium"
           }
         }
       ]
@@ -2388,7 +2334,7 @@
           ],
           "web": null,
           "values": {
-            "Mode 1": "#0F172A0D"
+            "Mode 1": "#00000040"
           }
         },
         {
@@ -2399,7 +2345,7 @@
           ],
           "web": null,
           "values": {
-            "Mode 1": "#0F172A14"
+            "Mode 1": "#00000059"
           }
         },
         {
@@ -2410,7 +2356,7 @@
           ],
           "web": null,
           "values": {
-            "Mode 1": "#0F172A1F"
+            "Mode 1": "#00000073"
           }
         },
         {
@@ -2494,77 +2440,77 @@
       },
       "letterSpacing": {
         "unit": "PERCENT",
-        "value": 2
+        "value": 1
       }
     },
     {
       "name": "display/lg",
       "fontFamily": "semantic-brand/text/style/font/display",
-      "fontStyle": "semantic-brand/text/style/font-style/display/bold",
-      "fontSize": "dimension/primitive/text/font-size/fs32",
+      "fontStyle": "semantic-brand/text/style/font-style/display/medium",
+      "fontSize": "dimension/primitive/text/font-size/fs56",
       "lineHeight": {
         "unit": "PERCENT",
-        "value": 110.00000238418579
+        "value": 94.9999988079071
       },
       "letterSpacing": {
         "unit": "PERCENT",
-        "value": -1
+        "value": -4.5
       }
     },
     {
       "name": "display/md",
       "fontFamily": "semantic-brand/text/style/font/display",
-      "fontStyle": "semantic-brand/text/style/font-style/display/bold",
-      "fontSize": "dimension/primitive/text/font-size/fs28",
+      "fontStyle": "semantic-brand/text/style/font-style/display/medium",
+      "fontSize": "dimension/primitive/text/font-size/fs44",
       "lineHeight": {
         "unit": "PERCENT",
-        "value": 110.00000238418579
+        "value": 100
       },
       "letterSpacing": {
         "unit": "PERCENT",
-        "value": -1
+        "value": -4
       }
     },
     {
       "name": "heading/lg",
       "fontFamily": "semantic-brand/text/style/font/display",
-      "fontStyle": "semantic-brand/text/style/font-style/display/semibold",
-      "fontSize": "dimension/primitive/text/font-size/fs24",
+      "fontStyle": "semantic-brand/text/style/font-style/display/medium",
+      "fontSize": "dimension/primitive/text/font-size/fs32",
       "lineHeight": {
         "unit": "PERCENT",
-        "value": 125
+        "value": 104.99999523162842
       },
       "letterSpacing": {
         "unit": "PERCENT",
-        "value": 0
+        "value": -3
       }
     },
     {
       "name": "heading/md",
       "fontFamily": "semantic-brand/text/style/font/display",
-      "fontStyle": "semantic-brand/text/style/font-style/display/semibold",
-      "fontSize": "dimension/primitive/text/font-size/fs20",
+      "fontStyle": "semantic-brand/text/style/font-style/display/medium",
+      "fontSize": "dimension/primitive/text/font-size/fs24",
       "lineHeight": {
         "unit": "PERCENT",
-        "value": 125
+        "value": 114.99999761581421
       },
       "letterSpacing": {
         "unit": "PERCENT",
-        "value": 0
+        "value": -2
       }
     },
     {
       "name": "heading/sm",
       "fontFamily": "semantic-brand/text/style/font/display",
-      "fontStyle": "semantic-brand/text/style/font-style/display/semibold",
-      "fontSize": "dimension/primitive/text/font-size/fs18",
+      "fontStyle": "semantic-brand/text/style/font-style/display/medium",
+      "fontSize": "dimension/primitive/text/font-size/fs20",
       "lineHeight": {
         "unit": "PERCENT",
-        "value": 125
+        "value": 120.00000476837158
       },
       "letterSpacing": {
         "unit": "PERCENT",
-        "value": 0
+        "value": -1
       }
     },
     {
@@ -2620,13 +2566,13 @@
       },
       "letterSpacing": {
         "unit": "PERCENT",
-        "value": 2
+        "value": 0
       }
     },
     {
       "name": "button/sm",
       "fontFamily": "semantic-brand/text/style/font/body",
-      "fontStyle": "semantic-brand/text/style/font-style/body/semibold",
+      "fontStyle": "semantic-brand/text/style/font-style/body/medium",
       "fontSize": "dimension/primitive/text/font-size/fs14",
       "lineHeight": {
         "unit": "PERCENT",
@@ -2640,7 +2586,7 @@
     {
       "name": "button/md",
       "fontFamily": "semantic-brand/text/style/font/body",
-      "fontStyle": "semantic-brand/text/style/font-style/body/semibold",
+      "fontStyle": "semantic-brand/text/style/font-style/body/medium",
       "fontSize": "dimension/primitive/text/font-size/fs16",
       "lineHeight": {
         "unit": "PERCENT",
