@@ -1,0 +1,37 @@
+// Talks to Rhea's chat backend (apps/api). Configure with EXPO_PUBLIC_RHEA_API_URL in apps/example/.env;
+// without it the app keeps using the demo replies in rhea.ts.
+import { cycleDay, daysUntilNextPeriod, forecast, phaseFor } from '@wanderly/ui';
+import { isoDate, type Profile } from './profile';
+
+export const apiUrl = process.env.EXPO_PUBLIC_RHEA_API_URL;
+const appKey = process.env.EXPO_PUBLIC_RHEA_APP_KEY;
+
+export type ApiTurn = { from: 'me' | 'rhea'; text: string };
+export type ApiAnswer = { reply: string; quickReplies: string[]; memories: { label: string; date: string | null }[] };
+
+export async function askRheaApi(messages: ApiTurn[], profile: Profile): Promise<ApiAnswer> {
+  const today = new Date();
+  const { cycle } = profile;
+  const day = cycleDay(today, cycle);
+  const context = {
+    name: profile.name,
+    today: isoDate(today),
+    cycleDay: day,
+    cycleLength: cycle.cycleLength,
+    phase: phaseFor(day, cycle),
+    daysUntilNextPeriod: daysUntilNextPeriod(today, cycle),
+    levels: forecast(day, cycle),
+    events: profile.events
+      .filter((e) => e.date >= new Date(today.getFullYear(), today.getMonth(), today.getDate()))
+      .map((e) => ({ title: e.title, date: isoDate(e.date), cycleDay: cycleDay(e.date, cycle) })),
+    memories: profile.memories.map((m) => m.label),
+  };
+  const res = await fetch(`${apiUrl}/api/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(appKey ? { 'X-Rhea-App': appKey } : {}) },
+    body: JSON.stringify({ messages, context }),
+  });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body?.error ?? `Rhea API ${res.status}`);
+  return body as ApiAnswer;
+}

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
-import { useProfile } from './profile';
+import { apiUrl, askRheaApi, type ApiTurn } from './api';
+import { formatShort, parseIsoDate, useProfile } from './profile';
 import { replyTo, type RheaReply } from './rhea';
 
 export type Message = {
@@ -25,25 +26,52 @@ const id = () => `m${++seq}`;
 const ordinal = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
 
 export function ChatProvider({ children }: { children: ReactNode }) {
-  const { name, cycle, events } = useProfile();
+  const profile = useProfile();
+  const { name, cycle, events } = profile;
   const [messages, setMessages] = useState<Message[]>([
     { id: id(), from: 'rhea', text: `Hi ${name} 💗 I'm here whenever you need me. How are you feeling today?` },
   ]);
   const [thinking, setThinking] = useState(false);
   const [voiceCount, setVoiceCount] = useState(0);
 
-  const answer = useCallback(
-    (said: string) => {
-      setThinking(true);
-      setTimeout(() => {
-        const out: Message[] = replyTo(said, cycle, events).map((r: RheaReply) =>
-          r.memory ? { id: id(), from: 'system', text: r.memory } : { id: id(), from: 'rhea', text: r.text, voice: r.voice, replies: r.replies },
-        );
-        setMessages((m) => [...m, ...out]);
-        setThinking(false);
-      }, 900);
-    },
+  const demoAnswer = useCallback(
+    (said: string) =>
+      replyTo(said, cycle, events).map((r: RheaReply): Message =>
+        r.memory ? { id: id(), from: 'system', text: r.memory } : { id: id(), from: 'rhea', text: r.text, voice: r.voice, replies: r.replies },
+      ),
     [cycle, events],
+  );
+
+  /** Asks the real Rhea when the API is configured, otherwise uses the demo lines. */
+  const answer = useCallback(
+    async (said: string, history: Message[]) => {
+      setThinking(true);
+      let out: Message[];
+      if (apiUrl) {
+        try {
+          const turns: ApiTurn[] = history
+            .filter((m) => m.from !== 'system')
+            .map((m) => ({ from: m.from as 'me' | 'rhea', text: m.text ?? m.voice?.transcript ?? '' }));
+          const a = await askRheaApi(turns, profile);
+          out = [];
+          for (const mem of a.memories) {
+            const date = mem.date ? parseIsoDate(mem.date) : null;
+            profile.remember(mem.label, date);
+            out.push({ id: id(), from: 'system', text: `Saved: ${mem.label}${date ? ` · ${formatShort(date)}` : ''}` });
+          }
+          out.push({ id: id(), from: 'rhea', text: a.reply, replies: a.quickReplies });
+        } catch (e) {
+          console.warn('Rhea API failed, using a demo reply:', e);
+          out = demoAnswer(said);
+        }
+      } else {
+        await new Promise((r) => setTimeout(r, 900));
+        out = demoAnswer(said);
+      }
+      setMessages((m) => [...m, ...out]);
+      setThinking(false);
+    },
+    [profile, demoAnswer],
   );
 
   const value = useMemo<ChatState>(
@@ -53,8 +81,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       send: (text) => {
         const trimmed = text.trim();
         if (!trimmed) return;
-        setMessages((m) => [...m, { id: id(), from: 'me', text: trimmed }]);
-        answer(trimmed);
+        const mine: Message = { id: id(), from: 'me', text: trimmed };
+        setMessages((m) => [...m, mine]);
+        answer(trimmed, [...messages, mine]);
       },
       sendVoice: () => {
         const wedding = events.find((e) => /wedding/i.test(e.title));
@@ -64,8 +93,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         ];
         const v = demo[Math.min(voiceCount, demo.length - 1)];
         setVoiceCount((c) => c + 1);
-        setMessages((m) => [...m, { id: id(), from: 'me', voice: v }]);
-        answer(v.transcript);
+        const mine: Message = { id: id(), from: 'me', voice: v };
+        setMessages((m) => [...m, mine]);
+        answer(v.transcript, [...messages, mine]);
       },
     }),
     [messages, thinking, answer, voiceCount, events],

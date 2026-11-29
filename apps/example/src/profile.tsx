@@ -1,6 +1,6 @@
 // Sample profile for the demo build. Onboarding will fill this in for real users.
 import { addDays, type CycleSettings } from '@wanderly/ui';
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 
 export type ImportantEvent = { id: string; title: string; date: Date; kind: 'social' | 'work' | 'self' };
 export type Memory = { id: string; label: string };
@@ -10,9 +10,11 @@ export type Profile = {
   cycle: CycleSettings;
   events: ImportantEvent[];
   memories: Memory[];
+  /** Saves something Rhea learned; dated items also become events. Skips duplicates. */
+  remember: (label: string, date?: Date | null) => void;
 };
 
-function sampleProfile(): Profile {
+function sampleProfile(): Omit<Profile, 'remember'> {
   const today = new Date();
   return {
     name: 'Mia',
@@ -29,8 +31,29 @@ function sampleProfile(): Profile {
 const ProfileContext = createContext<Profile | null>(null);
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
-  const profile = useMemo(sampleProfile, []);
+  const [state, setState] = useState(sampleProfile);
+  const remember = useCallback((label: string, date?: Date | null) => {
+    setState((s) => {
+      const key = label.trim().toLowerCase();
+      if (date) {
+        if (s.events.some((e) => e.title.toLowerCase() === key)) return s;
+        return { ...s, events: [...s.events, { id: `e${Date.now()}`, title: label, date, kind: 'social' }] };
+      }
+      if (s.memories.some((m) => m.label.toLowerCase() === key)) return s;
+      return { ...s, memories: [...s.memories, { id: `m${Date.now()}`, label }] };
+    });
+  }, []);
+  const profile = useMemo<Profile>(() => ({ ...state, remember }), [state, remember]);
   return <ProfileContext.Provider value={profile}>{children}</ProfileContext.Provider>;
+}
+
+/** Local calendar date as YYYY-MM-DD (not UTC, which can be a day off). */
+export const isoDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+export function parseIsoDate(s: string): Date | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
 }
 
 export function useProfile(): Profile {
