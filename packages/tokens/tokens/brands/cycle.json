@@ -682,7 +682,7 @@
       "glass": {
         "fill": {
           "$type": "color",
-          "$value": "#FFFFFF14",
+          "$value": "#12121459",
           "$extensions": {
             "figma": {
               "name": "surface/color/glass/fill",
