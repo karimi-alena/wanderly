@@ -445,6 +445,26 @@
               "web": "var(--fs32)"
             }
           }
+        },
+        "fs44": {
+          "$type": "number",
+          "$value": 44,
+          "$extensions": {
+            "figma": {
+              "name": "primitive/text/font-size/fs44",
+              "web": "var(--fs44)"
+            }
+          }
+        },
+        "fs56": {
+          "$type": "number",
+          "$value": 56,
+          "$extensions": {
+            "figma": {
+              "name": "primitive/text/font-size/fs56",
+              "web": "var(--fs56)"
+            }
+          }
         }
       }
     },
