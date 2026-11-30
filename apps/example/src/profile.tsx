@@ -1,6 +1,7 @@
 // Sample profile for the demo build. Onboarding will fill this in for real users.
 import { addDays, type CycleSettings } from '@wanderly/ui';
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { load, save } from './storage';
 
 export type ImportantEvent = { id: string; title: string; date: Date; kind: 'social' | 'work' | 'self' };
 export type Memory = { id: string; label: string };
@@ -12,9 +13,13 @@ export type Profile = {
   memories: Memory[];
   /** Saves something Rhea learned; dated items also become events. Skips duplicates. */
   remember: (label: string, date?: Date | null) => void;
+  /** Back to a fresh start (after "Delete my data"). */
+  reset: () => void;
 };
 
-function sampleProfile(): Omit<Profile, 'remember'> {
+type ProfileData = Omit<Profile, 'remember' | 'reset'>;
+
+function sampleProfile(): ProfileData {
   const today = new Date();
   return {
     name: 'Mia',
@@ -31,9 +36,19 @@ function sampleProfile(): Omit<Profile, 'remember'> {
 const ProfileContext = createContext<Profile | null>(null);
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState(sampleProfile);
+  const [state, setState] = useState<ProfileData | null>(null);
+
+  // Restore from the phone, or start from the sample profile on first launch.
+  useEffect(() => {
+    load<ProfileData>('profile').then((saved) => setState(saved ?? sampleProfile()));
+  }, []);
+  useEffect(() => {
+    if (state) save('profile', state);
+  }, [state]);
+
   const remember = useCallback((label: string, date?: Date | null) => {
     setState((s) => {
+      if (!s) return s;
       const key = label.trim().toLowerCase();
       if (date) {
         if (s.events.some((e) => e.title.toLowerCase() === key)) return s;
@@ -43,7 +58,9 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       return { ...s, memories: [...s.memories, { id: `m${Date.now()}`, label }] };
     });
   }, []);
-  const profile = useMemo<Profile>(() => ({ ...state, remember }), [state, remember]);
+  const reset = useCallback(() => setState(sampleProfile()), []);
+  const profile = useMemo<Profile | null>(() => (state ? { ...state, remember, reset } : null), [state, remember, reset]);
+  if (!profile) return null; // a split second while the phone's storage is read
   return <ProfileContext.Provider value={profile}>{children}</ProfileContext.Provider>;
 }
 
