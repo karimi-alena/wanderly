@@ -3,7 +3,14 @@ import { addDays, type CycleSettings } from '@wanderly/ui';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { load, save } from './storage';
 
-export type ImportantEvent = { id: string; title: string; date: Date; kind: 'social' | 'work' | 'self' };
+export type ImportantEvent = {
+  id: string;
+  title: string;
+  date: Date;
+  kind: 'social' | 'work' | 'self';
+  /** Rhea's short plan for the day, written when she saved it. */
+  plan?: string;
+};
 export type Memory = { id: string; label: string };
 
 export type Profile = {
@@ -16,7 +23,7 @@ export type Profile = {
   events: ImportantEvent[];
   memories: Memory[];
   /** Saves something Rhea learned; dated items also become events. Skips duplicates. */
-  remember: (label: string, date?: Date | null) => void;
+  remember: (label: string, date?: Date | null, plan?: string | null) => void;
   /** Back to a fresh start (after "Delete my data"): onboarding runs again. */
   reset: () => void;
   /** Saves the onboarding answers. */
@@ -56,13 +63,18 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     if (state) save('profile', state);
   }, [state]);
 
-  const remember = useCallback((label: string, date?: Date | null) => {
+  const remember = useCallback((label: string, date?: Date | null, plan?: string | null) => {
     setState((s) => {
       if (!s) return s;
       const key = label.trim().toLowerCase();
       if (date) {
-        if (s.events.some((e) => e.title.toLowerCase() === key)) return s;
-        return { ...s, events: [...s.events, { id: `e${Date.now()}`, title: label, date, kind: 'social' }] };
+        const existing = s.events.find((e) => e.title.toLowerCase() === key);
+        // Same event again: keep it, but take Rhea's newer plan.
+        if (existing) {
+          return plan ? { ...s, events: s.events.map((e) => (e === existing ? { ...e, plan } : e)) } : s;
+        }
+        const event: ImportantEvent = { id: `e${Date.now()}`, title: label, date, kind: 'social', ...(plan ? { plan } : {}) };
+        return { ...s, events: [...s.events, event] };
       }
       if (s.memories.some((m) => m.label.toLowerCase() === key)) return s;
       return { ...s, memories: [...s.memories, { id: `m${Date.now()}`, label }] };

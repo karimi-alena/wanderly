@@ -22,14 +22,18 @@ export function lineForToday(phase: Phase, day: number, cycle: CycleSettings): s
     : "Softer days are starting. Keep tonight cosy, and it's fine to skip that extra meeting.";
 }
 
+/** What the app sends Rhea when you tap an event card. */
+export const planRequest = (event: ImportantEvent) => `Help me plan for ${event.title} on ${formatShort(event.date)}`;
+
 export function eventPlan(event: ImportantEvent, cycle: CycleSettings): { meta: string; plan: string } {
   const day = cycleDay(event.date, cycle);
   const low = forecast(day, cycle).energy < 0.5;
   return {
     meta: `Coming up · ${formatShort(event.date)} · Day ${day}`,
-    plan: low
-      ? 'Low-energy day. Keep the day before free, get your outfit ready early, leave by 11 pm.'
-      : 'A good-energy day for it. Plan it fully and enjoy.',
+    // Rhea's own plan when she wrote one; otherwise a hint that she can make one.
+    plan:
+      event.plan ??
+      (low ? 'A lower-energy day. Tap to plan it with Rhea.' : 'A good-energy day for it. Tap to plan it with Rhea.'),
   };
 }
 

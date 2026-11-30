@@ -75,7 +75,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           out = [];
           for (const mem of a.memories) {
             const date = mem.date ? parseIsoDate(mem.date) : null;
-            profile.remember(mem.label, date);
+            profile.remember(mem.label, date, mem.plan);
             out.push({ id: id(), from: 'system', text: `Saved: ${mem.label}${date ? ` · ${formatShort(date)}` : ''}` });
           }
           out.push({ id: id(), from: 'rhea', text: a.reply, replies: a.quickReplies });

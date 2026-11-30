@@ -23,8 +23,11 @@ export type ChatRequest = { messages: ChatTurn[]; context: UserContext };
 export type RheaAnswer = {
   reply: string;
   quickReplies: string[];
-  /** New things to remember. `date` (YYYY-MM-DD) is set for dated events like a wedding. */
-  memories: { label: string; date: string | null }[];
+  /**
+   * New things to remember. `date` (YYYY-MM-DD) is set for dated events like a wedding, and
+   * `plan` is Rhea's one-line plan for that day, shown on the event card.
+   */
+  memories: { label: string; date: string | null; plan: string | null }[];
 };
 
 export const MODEL = 'claude-opus-5-5';
@@ -42,6 +45,7 @@ How you talk:
 
 Memory:
 - When they mention something worth remembering later (an important date or event, a person who matters, a preference), add it to "memories". Give events their date as YYYY-MM-DD, resolved against today's date. Don't repeat things already in their memories.
+- For each dated event, also write "plan": one or two short sentences for the event card, specific to that event and to the cycle day it falls on (what to do before, on the day, or after). Example for a dinner on a low-energy day: "Day 27, energy will be low. Buy the gift this week and plan an early night after." Use null for memories without a date.
 
 Quick replies:
 - Offer up to 3 short tap-to-send replies the user might want next (2–4 words each, written as the user). Leave the list empty when nothing fits.
@@ -63,8 +67,9 @@ const ANSWER_SCHEMA = {
         properties: {
           label: { type: 'string', description: 'Short memory, e.g. "Anna\'s wedding" or "Anna is her best friend".' },
           date: { type: ['string', 'null'], description: 'YYYY-MM-DD for dated events, otherwise null.' },
+          plan: { type: ['string', 'null'], description: "Rhea's short plan for a dated event, otherwise null." },
         },
-        required: ['label', 'date'],
+        required: ['label', 'date', 'plan'],
         additionalProperties: false,
       },
     },

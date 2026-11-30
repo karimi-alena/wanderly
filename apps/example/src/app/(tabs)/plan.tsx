@@ -1,14 +1,16 @@
 import { cycleDay, EventCard, forecast, levelWord, PhaseTag, phaseFor, useTheme, addDays } from '@wanderly/ui';
+import { useRouter } from 'expo-router';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatShort, useProfile } from '../../profile';
-import { eventPlan } from '../../rhea';
+import { eventPlan, planRequest } from '../../rhea';
 
 /** First version of Plan: the next 14 days with their forecast, and your important events. */
 export default function PlanScreen() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const { cycle, events } = useProfile();
+  const router = useRouter();
   const { spacer, margin } = t.dimension;
   const today = new Date();
   const days = Array.from({ length: 14 }, (_, i) => addDays(today, i));
@@ -21,7 +23,7 @@ export default function PlanScreen() {
       <Text role="heading" style={[t.typography.display.md, { color: t.color.text.neutral.body }]}>Plan</Text>
       {events.map((e) => {
         const p = eventPlan(e, cycle);
-        return <EventCard key={e.id} meta={p.meta} title={e.title} plan={p.plan} />;
+        return <EventCard key={e.id} meta={p.meta} title={e.title} plan={p.plan} onPress={() => router.push({ pathname: '/rhea', params: { first: planRequest(e) } })} />;
       })}
       <Text style={[t.typography.label.md, { color: t.color.text.neutral.subtext }]}>Next two weeks</Text>
       <View style={{ borderRadius: t.radius.lg, backgroundColor: t.color.surface.neutral.base, overflow: 'hidden' }}>

@@ -7,7 +7,11 @@ export const apiUrl = process.env.EXPO_PUBLIC_RHEA_API_URL;
 const appKey = process.env.EXPO_PUBLIC_RHEA_APP_KEY;
 
 export type ApiTurn = { from: 'me' | 'rhea'; text: string };
-export type ApiAnswer = { reply: string; quickReplies: string[]; memories: { label: string; date: string | null }[] };
+export type ApiAnswer = {
+  reply: string;
+  quickReplies: string[];
+  memories: { label: string; date: string | null; plan?: string | null }[];
+};
 
 export async function askRheaApi(messages: ApiTurn[], profile: Profile): Promise<ApiAnswer> {
   const today = new Date();

@@ -56,12 +56,12 @@ test('sends the expected request and maps the structured answer', async () => {
   const { client, calls } = fakeClient({
     reply: 'Day 18, love. Tears are allowed.',
     quick_replies: ['Make me a plan', 'Just listen', 'Not now', 'Extra'],
-    memories: [{ label: "Anna's wedding", date: '2026-12-19' }],
+    memories: [{ label: "Anna's wedding", date: '2026-12-19', plan: 'Rest the day before.' }],
   });
   const answer = await askRhea(client, parseRequest(request));
   assert.equal(answer.reply, 'Day 18, love. Tears are allowed.');
   assert.deepEqual(answer.quickReplies, ['Make me a plan', 'Just listen', 'Not now']);
-  assert.deepEqual(answer.memories, [{ label: "Anna's wedding", date: '2026-12-19' }]);
+  assert.deepEqual(answer.memories, [{ label: "Anna's wedding", date: '2026-12-19', plan: 'Rest the day before.' }]);
   const sent = calls[0];
   assert.equal(sent.model, MODEL);
   assert.equal(sent.fallbacks, 'default');

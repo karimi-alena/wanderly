@@ -17,7 +17,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useChat } from '../../chat';
 import { formatDay, useProfile } from '../../profile';
-import { eventPlan, feelings, lineForToday } from '../../rhea';
+import { eventPlan, feelings, lineForToday, planRequest } from '../../rhea';
 
 export default function TodayScreen() {
   const t = useTheme();
@@ -99,7 +99,7 @@ export default function TodayScreen() {
           ))}
         </View>
 
-        {next && nextPlan && <EventCard meta={nextPlan.meta} title={next.title} plan={nextPlan.plan} onPress={() => router.push('/plan')} />}
+        {next && nextPlan && <EventCard meta={nextPlan.meta} title={next.title} plan={nextPlan.plan} onPress={() => router.push({ pathname: '/rhea', params: { first: planRequest(next) } })} />}
       </ScrollView>
     </View>
   );
