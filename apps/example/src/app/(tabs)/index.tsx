@@ -2,7 +2,6 @@ import {
   Aura,
   cycleDay,
   daysUntilNextPeriod,
-  EventCard,
   forecast,
   IconButton,
   levelWord,
@@ -16,13 +15,13 @@ import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useChat } from '../../chat';
 import { formatDay, useProfile } from '../../profile';
-import { eventPlan, lineForToday, planRequest } from '../../rhea';
+import { lineForToday } from '../../rhea';
 
 export default function TodayScreen() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();
-  const { name, cycle, events } = useProfile();
+  const { name, cycle } = useProfile();
   const chat = useChat();
   const { spacer, margin } = t.dimension;
 
@@ -30,8 +29,6 @@ export default function TodayScreen() {
   const day = cycleDay(today, cycle);
   const phase = phaseFor(day, cycle);
   const levels = forecast(day, cycle);
-  const next = [...events].filter((e) => e.date >= today).sort((a, b) => +a.date - +b.date)[0];
-  const nextPlan = next ? eventPlan(next, cycle) : null;
 
   // Answering Rhea's question sends it to the chat, where she replies.
   const answer = (message: string) => {
@@ -48,7 +45,9 @@ export default function TodayScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: t.color.surface.neutral.muted }}>
       <Aura phase={phase} />
-      <ScrollView contentContainerStyle={{ paddingTop: insets.top + spacer.sp12, paddingHorizontal: margin.screen, paddingBottom: spacer.sp24, gap: spacer.sp16 }}>
+      <ScrollView
+        contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + spacer.sp12, paddingHorizontal: margin.screen, paddingBottom: spacer.sp24, gap: spacer.sp16 }}
+      >
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
           <View style={{ gap: spacer.sp2 }}>
             <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>{formatDay(today)}</Text>
@@ -69,14 +68,14 @@ export default function TodayScreen() {
           </Text>
         </View>
 
-        <RheaNote text={lineForToday(phase, day, cycle)} question="How are you feeling?" replies={replies} onPress={() => router.push('/rhea')} />
-
-        <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
-          Energy {levelWord(levels.energy).toLowerCase()} · Confidence {levelWord(levels.confidence).toLowerCase()} · Focus{' '}
-          {levelWord(levels.focus).toLowerCase()}
-        </Text>
-
-        {next && nextPlan && <EventCard meta={nextPlan.meta} title={next.title} plan={nextPlan.plan} onPress={() => router.push({ pathname: '/rhea', params: { first: planRequest(next) } })} />}
+        {/* Rhea is the centre of Today; events live in Plan. */}
+        <View style={{ flex: 1, justifyContent: 'center', gap: spacer.sp12, paddingVertical: spacer.sp24 }}>
+          <RheaNote prominent text={lineForToday(phase, day, cycle)} question="How are you feeling?" replies={replies} />
+          <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext, textAlign: 'center' }]}>
+            Energy {levelWord(levels.energy).toLowerCase()} · Confidence {levelWord(levels.confidence).toLowerCase()} · Focus{' '}
+            {levelWord(levels.focus).toLowerCase()}
+          </Text>
+        </View>
       </ScrollView>
     </View>
   );
