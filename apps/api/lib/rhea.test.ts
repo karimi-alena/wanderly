@@ -73,3 +73,8 @@ test('answers kindly when the request is declined', async () => {
   const answer = await askRhea(client, parseRequest(request));
   assert.match(answer.reply, /how you're feeling/);
 });
+
+test('the context tells Rhea which language to answer in', () => {
+  assert.match(contextMessage(context), /App language: English/);
+  assert.match(contextMessage({ ...context, language: 'ru' }), /App language: Russian/);
+});

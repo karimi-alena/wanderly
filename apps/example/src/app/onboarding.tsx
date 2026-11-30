@@ -17,10 +17,12 @@ import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { isEmail, MIN_PASSWORD, useAuth } from '../auth';
 import { phaseBand } from '../calendar';
-import { formatShort, useProfile } from '../profile';
+import { languages, useI18n } from '../i18n';
+import { useProfile } from '../profile';
 
-const STEPS = ['welcome', 'name', 'period', 'lengths', 'coming-up', 'privacy'] as const;
+const STEPS = ['welcome', 'name', 'period', 'lengths', 'coming-up', 'account', 'privacy'] as const;
 type Step = (typeof STEPS)[number];
 
 // "Not sure" puts the start two weeks back: the middle of a typical cycle, so the forecast
@@ -34,6 +36,8 @@ export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const profile = useProfile();
+  const auth = useAuth();
+  const { s, lang, setLang, formatShort } = useI18n();
   const { spacer, margin } = t.dimension;
 
   const [step, setStep] = useState<Step>('welcome');
@@ -45,13 +49,24 @@ export default function OnboardingScreen() {
   const [eventTitle, setEventTitle] = useState('');
   const [eventDate, setEventDate] = useState<Date | null>(null);
   const [events, setEvents] = useState<{ title: string; date: Date }[]>([]);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [agreed, setAgreed] = useState(false);
 
   const index = STEPS.indexOf(step);
   const today = new Date();
 
+  const accountReady = isEmail(email) && password.length >= MIN_PASSWORD;
   const canContinue =
-    step === 'name' ? name.trim().length > 0 : step === 'period' ? !!start || unsure : step === 'privacy' ? agreed : true;
+    step === 'name'
+      ? name.trim().length > 0
+      : step === 'period'
+        ? !!start || unsure
+        : step === 'account'
+          ? accountReady
+          : step === 'privacy'
+            ? agreed
+            : true;
 
   const lastPeriodStart = unsure || !start ? addDays(today, -UNSURE_DAYS_AGO) : start;
   const cycle: CycleSettings = { lastPeriodStart, cycleLength, periodLength };
@@ -63,13 +78,14 @@ export default function OnboardingScreen() {
     setEventDate(null);
   };
 
-  const finish = () => {
+  const finish = async () => {
+    await auth.createAccount(email, password);
     profile.complete({ name, lastPeriodStart, estimatedStart: unsure || !start, periodLength, cycleLength });
     // Save the events right away, then land in the chat so Rhea writes a plan for each.
     for (const e of events) profile.remember(e.title, e.date);
     if (events.length) {
-      const list = events.map((e) => `${e.title} on ${formatShort(e.date)}`).join(', ');
-      router.replace({ pathname: '/rhea', params: { first: `Coming up: ${list}` } });
+      const list = events.map((e) => s.eventOnDate(e.title, formatShort(e.date))).join(', ');
+      router.replace({ pathname: '/rhea', params: { first: s.comingUpMessage(list) } });
     } else router.replace('/');
   };
   const next = () => (index === STEPS.length - 1 ? finish() : setStep(STEPS[index + 1]));
@@ -85,24 +101,28 @@ export default function OnboardingScreen() {
     content = (
       <View style={{ gap: spacer.sp16 }}>
         <RheaAvatar />
-        {title("Hi, I'm Rhea")}
-        {body(
-          "Your bestie who knows your cycle. Tell me how you feel, and I'll help you plan big moments for your strongest days and keep the low days soft.",
-        )}
+        {title(s.welcomeTitle)}
+        {body(s.welcomeBody)}
+        {/* Language first, so the rest of onboarding reads right. */}
+        <View style={{ flexDirection: 'row', gap: spacer.sp8 }}>
+          {languages.map((l) => (
+            <Chip key={l.lang} label={l.name} selected={lang === l.lang} onPress={() => setLang(l.lang)} />
+          ))}
+        </View>
       </View>
     );
   } else if (step === 'name') {
     content = (
       <View style={{ gap: spacer.sp16 }}>
-        {title('What should I call you?')}
-        <Input label="Your name" value={name} onChangeText={setName} placeholder="Mia" autoFocus autoCapitalize="words" returnKeyType="next" onSubmitEditing={() => canContinue && next()} />
+        {title(s.nameTitle)}
+        <Input label={s.yourName} value={name} onChangeText={setName} placeholder={s.namePlaceholder} autoFocus autoCapitalize="words" returnKeyType="next" onSubmitEditing={() => canContinue && next()} />
       </View>
     );
   } else if (step === 'period') {
     content = (
       <View style={{ gap: spacer.sp16 }}>
-        {title('When did your last period start?')}
-        {body('Pick the first day of bleeding. An estimate is fine.')}
+        {title(s.periodTitle)}
+        {body(s.periodBody)}
         <CalendarMonth
           selected={unsure ? null : start}
           onSelect={(d) => {
@@ -114,7 +134,7 @@ export default function OnboardingScreen() {
         />
         <View style={{ flexDirection: 'row' }}>
           <Chip
-            label="I'm not sure"
+            label={s.notSure}
             selected={unsure}
             onPress={() => {
               setUnsure(true);
@@ -127,17 +147,17 @@ export default function OnboardingScreen() {
   } else if (step === 'lengths') {
     content = (
       <View style={{ gap: spacer.sp16 }}>
-        {title('Your usual rhythm')}
-        {body("Not sure? Keep the usual numbers. I'll learn your real rhythm as we go.")}
-        <Stepper label="Period length" description="Days of bleeding" value={periodLength} onChange={setPeriodLength} min={2} max={10} />
-        <Stepper label="Cycle length" description="From one period to the next" value={cycleLength} onChange={setCycleLength} min={21} max={40} />
+        {title(s.rhythmTitle)}
+        {body(s.rhythmBody)}
+        <Stepper label={s.periodLength} description={s.periodLengthHint} value={periodLength} onChange={setPeriodLength} min={2} max={10} />
+        <Stepper label={s.cycleLength} description={s.cycleLengthHint} value={cycleLength} onChange={setCycleLength} min={21} max={40} />
       </View>
     );
   } else if (step === 'coming-up') {
     content = (
       <View style={{ gap: spacer.sp16 }}>
-        {title('Anything big coming up?')}
-        {body("A wedding, a trip, a big work day? Add it and I'll plan around your energy. The colours show which phase each day falls in.")}
+        {title(s.comingUpTitle)}
+        {body(s.comingUpBody)}
         {events.length > 0 && (
           <View style={{ gap: spacer.sp8 }}>
             {events.map((e, i) => (
@@ -155,39 +175,61 @@ export default function OnboardingScreen() {
                 <View style={{ flex: 1, paddingVertical: spacer.sp12 }}>
                   <Text style={[t.typography.body.md, { color: t.color.text.neutral.body }]}>{e.title}</Text>
                   <Text style={[t.typography.caption, { color: t.color.text.neutral.subtext }]}>
-                    {formatShort(e.date)} · Day {cycleDay(e.date, cycle)}
+                    {formatShort(e.date)} · {s.dayN(cycleDay(e.date, cycle))}
                   </Text>
                 </View>
-                <IconButton icon="close" label={`Remove ${e.title}`} onPress={() => setEvents((l) => l.filter((_, j) => j !== i))} />
+                <IconButton icon="close" label={s.remove(e.title)} onPress={() => setEvents((l) => l.filter((_, j) => j !== i))} />
               </View>
             ))}
           </View>
         )}
-        <Input label="What's happening?" value={eventTitle} onChangeText={setEventTitle} placeholder="Anna's wedding" />
-        <CalendarMonth
-          selected={eventDate}
-          onSelect={setEventDate}
-          minDate={today}
-          band={phaseBand(t, cycle)}
-        />
+        <Input label={s.whatsHappening} value={eventTitle} onChangeText={setEventTitle} placeholder={s.weddingPlaceholder} />
+        <CalendarMonth selected={eventDate} onSelect={setEventDate} minDate={today} band={phaseBand(t, cycle)} />
         <Button
           variant="secondary"
           fullWidth
-          label={eventDate ? `Add for ${formatShort(eventDate)}` : 'Pick a day to add it'}
+          label={eventDate ? s.addFor(formatShort(eventDate)) : s.pickADay}
           disabled={!eventTitle.trim() || !eventDate}
           onPress={addEvent}
+        />
+      </View>
+    );
+  } else if (step === 'account') {
+    content = (
+      <View style={{ gap: spacer.sp16 }}>
+        {title(s.accountTitle)}
+        {body(s.accountBody)}
+        <Input
+          label={s.email}
+          value={email}
+          onChangeText={setEmail}
+          placeholder={s.emailPlaceholder}
+          keyboardType="email-address"
+          autoCapitalize="none"
+          autoComplete="email"
+          textContentType="username"
+          error={email.length > 3 && !isEmail(email) && email.includes('.') ? s.errEmail : undefined}
+        />
+        <Input
+          label={s.password}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          autoComplete="new-password"
+          textContentType="newPassword"
+          hint={s.passwordHint}
+          returnKeyType="next"
+          onSubmitEditing={() => canContinue && next()}
         />
       </View>
     );
   } else {
     content = (
       <View style={{ gap: spacer.sp16 }}>
-        {title('Before we start')}
-        {body(
-          "Your cycle details, memories and our chats stay on this phone. When you message me, your words and today's cycle context go to my AI to write a reply, and aren't stored there.",
-        )}
-        {body("I'm a friend, not a doctor. My forecasts are estimates, not contraception or medical advice.")}
-        <Checkbox label="I understand and want to continue" checked={agreed} onChange={setAgreed} />
+        {title(s.privacyTitle)}
+        {body(s.privacyBody1)}
+        {body(s.privacyBody2)}
+        <Checkbox label={s.agree} checked={agreed} onChange={setAgreed} />
       </View>
     );
   }
@@ -196,11 +238,11 @@ export default function OnboardingScreen() {
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, backgroundColor: t.color.surface.neutral.muted }}>
       <Aura phase={step === 'welcome' ? 'luteal' : 'follicular'} height={320} />
       <View style={{ paddingTop: insets.top + spacer.sp8, paddingHorizontal: margin.screen, flexDirection: 'row', alignItems: 'center', gap: spacer.sp12, minHeight: t.dimension.container.touchTarget.min + spacer.sp8 }}>
-        {index > 0 ? <IconButton glass icon="chevron-left" label="Back" onPress={back} /> : <View style={{ width: t.dimension.container.touchTarget.min }} />}
+        {index > 0 ? <IconButton glass icon="chevron-left" label={s.back} onPress={back} /> : <View style={{ width: t.dimension.container.touchTarget.min }} />}
         <View role="progressbar" aria-valuemin={1} aria-valuemax={STEPS.length} aria-valuenow={index + 1} style={{ flex: 1, flexDirection: 'row', gap: spacer.sp4 }}>
-          {STEPS.map((s, i) => (
+          {STEPS.map((st, i) => (
             <View
-              key={s}
+              key={st}
               style={{
                 flex: 1,
                 height: spacer.sp4,
@@ -219,7 +261,7 @@ export default function OnboardingScreen() {
         <Button
           size="large"
           fullWidth
-          label={step === 'welcome' ? "Let's begin" : step === 'privacy' ? 'Start with Rhea' : step === 'coming-up' && !events.length ? 'Skip for now' : 'Continue'}
+          label={step === 'welcome' ? s.letsBegin : step === 'privacy' ? s.startWithRhea : step === 'coming-up' && !events.length ? s.skipForNow : s.continue}
           disabled={!canContinue}
           onPress={next}
         />

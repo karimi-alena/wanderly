@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { useFocusRing } from '../effects';
 import { useTheme } from '../theme';
+import { useUiStrings } from '../locale';
 import { IconButton } from '../components/IconButton';
 
 /** A soft background behind a day. Neighbouring days with the same band join into one span. */
@@ -28,7 +29,7 @@ export type CalendarMonthProps = {
   initialMonth?: Date;
 };
 
-const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const capitalise = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const sameDay = (a: Date, b: Date) => +startOfDay(a) === +startOfDay(b);
 
@@ -54,6 +55,7 @@ function Day({
   onPress: () => void;
 }) {
   const t = useTheme();
+  const s = useUiStrings();
   const { widthHeight, spacer } = t.dimension;
   const { focusProps, ringStyle } = useFocusRing(t);
   const size = widthHeight.wh40;
@@ -84,7 +86,7 @@ function Day({
     >
       <Pressable
         role="button"
-        aria-label={`${today ? 'Today, ' : ''}${date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${marked ? ', has an event' : ''}`}
+        aria-label={`${today ? `${s.today}, ` : ''}${date.toLocaleDateString(s.dateLocale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${marked ? `, ${s.hasEvent}` : ''}`}
         aria-selected={selected}
         aria-disabled={disabled}
         disabled={disabled}
@@ -131,6 +133,7 @@ function Day({
 /** Month-view date picker: month header with arrows, weekday row, and week rows of days. */
 export function CalendarMonth({ selected, onSelect, minDate, maxDate, band, marked, initialMonth }: CalendarMonthProps) {
   const t = useTheme();
+  const s = useUiStrings();
   const { spacer } = t.dimension;
   const first = initialMonth ?? selected ?? new Date();
   const [month, setMonth] = useState(new Date(first.getFullYear(), first.getMonth(), 1));
@@ -159,17 +162,17 @@ export function CalendarMonth({ selected, onSelect, minDate, maxDate, band, mark
     <View style={{ gap: spacer.sp8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Text role="heading" style={[t.typography.heading.sm, { flex: 1, color: t.color.text.neutral.body }]}>
-          {month.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+          {capitalise(month.toLocaleDateString(s.dateLocale, { month: 'long', year: 'numeric' }).replace(' г.', ''))}
         </Text>
         <View style={{ opacity: canGoBack ? 1 : 0.3 }} pointerEvents={canGoBack ? 'auto' : 'none'}>
-          <IconButton icon="chevron-left" label="Previous month" onPress={() => shift(-1)} />
+          <IconButton icon="chevron-left" label={s.previousMonth} onPress={() => shift(-1)} />
         </View>
         <View style={{ opacity: canGoForward ? 1 : 0.3 }} pointerEvents={canGoForward ? 'auto' : 'none'}>
-          <IconButton icon="chevron-right" label="Next month" onPress={() => shift(1)} />
+          <IconButton icon="chevron-right" label={s.nextMonth} onPress={() => shift(1)} />
         </View>
       </View>
       <View style={{ flexDirection: 'row' }}>
-        {WEEKDAYS.map((d, i) => (
+        {s.weekdays.map((d, i) => (
           <Text key={i} style={[t.typography.caption, { flex: 1, textAlign: 'center', color: t.color.text.neutral.muted }]}>
             {d}
           </Text>

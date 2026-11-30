@@ -10,3 +10,4 @@ export { RheaAvatar, type RheaAvatarProps } from './RheaAvatar';
 export { RheaNote, type RheaNoteProps, type RheaNoteReply } from './RheaNote';
 export { CalendarMonth, type CalendarBand, type CalendarMonthProps } from './CalendarMonth';
 export { AuroraSky, type AuroraSkyProps } from './AuroraSky';
+export { BottomSheet, type BottomSheetProps } from './BottomSheet';

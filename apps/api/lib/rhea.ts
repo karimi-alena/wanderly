@@ -6,6 +6,8 @@ export type ChatTurn = { from: 'me' | 'rhea'; text: string };
 
 export type UserContext = {
   name: string;
+  /** The app's language; Rhea answers in it unless the user writes in another one. */
+  language?: 'en' | 'ru';
   /** Local date in the user's time zone, e.g. "2026-12-13". */
   today: string;
   cycleDay: number;
@@ -79,6 +81,7 @@ const ANSWER_SCHEMA = {
 } as const;
 
 const pct = (v: number) => `${Math.round(v * 100)}%`;
+const LANGUAGE_NAMES = { en: 'English', ru: 'Russian' } as const;
 
 export function contextMessage(c: UserContext): string {
   const events = c.events.length
@@ -87,6 +90,7 @@ export function contextMessage(c: UserContext): string {
   const memories = c.memories.length ? c.memories.map((m) => `- ${m}`).join('\n') : '- none yet';
   return `Context for this reply (from the app, not written by the user):
 Name: ${c.name}
+App language: ${LANGUAGE_NAMES[c.language ?? 'en']}. Write the reply, quick replies, memory labels and plans in this language, unless she writes to you in another one.
 Today: ${c.today}, cycle day ${c.cycleDay} of about ${c.cycleLength}, ${c.phase} phase. Next period in about ${c.daysUntilNextPeriod} days (estimate).
 Today's forecast: energy ${pct(c.levels.energy)}, confidence ${pct(c.levels.confidence)}, social ${pct(c.levels.social)}, focus ${pct(c.levels.focus)}.
 Upcoming events:
@@ -138,7 +142,10 @@ export async function askRhea(client: Anthropic, req: ChatRequest): Promise<Rhea
 
   if (response.stop_reason === 'refusal') {
     return {
-      reply: "I can't help with that one, love. Want to tell me how you're feeling instead?",
+      reply:
+        req.context.language === 'ru'
+          ? 'С этим я не помогу, дорогая. Расскажешь лучше, как ты себя чувствуешь?'
+          : "I can't help with that one, love. Want to tell me how you're feeling instead?",
       quickReplies: [],
       memories: [],
     };

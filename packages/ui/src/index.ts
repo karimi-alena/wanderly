@@ -32,3 +32,4 @@ export { TabTemplate, type TabTemplateProps } from './templates/TabTemplate';
 export * from './companion';
 export * from './cycle';
 export { brandGradient } from './effects';
+export { UiLocaleProvider, useUiStrings, uiStrings, levelIndex, type UiStrings } from './locale';

@@ -1,6 +1,7 @@
 // Talks to Rhea's chat backend (apps/api). Configure with EXPO_PUBLIC_RHEA_API_URL in apps/example/.env;
 // without it the app keeps using the demo replies in rhea.ts.
 import { cycleDay, daysUntilNextPeriod, forecast, phaseFor } from '@wanderly/ui';
+import type { Lang } from './i18n';
 import { isoDate, type Profile } from './profile';
 
 export const apiUrl = process.env.EXPO_PUBLIC_RHEA_API_URL;
@@ -13,12 +14,14 @@ export type ApiAnswer = {
   memories: { label: string; date: string | null; plan?: string | null }[];
 };
 
-export async function askRheaApi(messages: ApiTurn[], profile: Profile): Promise<ApiAnswer> {
+export async function askRheaApi(messages: ApiTurn[], profile: Profile, language: Lang): Promise<ApiAnswer> {
   const today = new Date();
   const { cycle } = profile;
   const day = cycleDay(today, cycle);
   const context = {
     name: profile.name,
+    // The app's language, so Rhea answers (and writes memories and plans) in it.
+    language,
     today: isoDate(today),
     cycleDay: day,
     cycleLength: cycle.cycleLength,

@@ -1,10 +1,11 @@
-import { Button, cycleDay, forecast, IconButton, LevelMeter, phaseFor, phaseNames, phases, useTheme, type Phase } from '@wanderly/ui';
+import { Button, cycleDay, forecast, IconButton, LevelMeter, phaseFor, phases, useTheme, type Phase } from '@wanderly/ui';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, type ComponentRef } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { phaseDays, phaseNotes } from '../phases';
+import { useI18n } from '../i18n';
+import { phaseDays } from '../phases';
 import { useProfile } from '../profile';
 import { dayGuide } from '../rhea';
 
@@ -14,6 +15,7 @@ export default function PhasesScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { cycle } = useProfile();
+  const { s } = useI18n();
   const { spacer, margin, container } = t.dimension;
   const today = cycleDay(new Date(), cycle);
   const current = phaseFor(today, cycle);
@@ -25,7 +27,7 @@ export default function PhasesScreen() {
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/plan'));
   const ask = (p: Phase) =>
-    router.push({ pathname: '/rhea', params: { first: `Tell me about my ${phaseNames[p].toLowerCase()} phase. How can I make the most of it?` } });
+    router.push({ pathname: '/rhea', params: { first: s.askPhaseMessage(s.phase[p]) } });
 
   return (
     <View style={{ flex: 1, backgroundColor: t.color.surface.neutral.muted }}>
@@ -39,17 +41,16 @@ export default function PhasesScreen() {
           justifyContent: 'flex-end',
         }}
       >
-        <IconButton glass icon="close" label="Close" onPress={close} />
+        <IconButton glass icon="close" label={s.close} onPress={close} />
       </View>
       <ScrollView
         ref={scroll}
         contentContainerStyle={{ paddingHorizontal: margin.screen, paddingBottom: insets.bottom + spacer.sp24, gap: spacer.sp16 }}
       >
         <View style={{ gap: spacer.sp8 }}>
-          <Text role="heading" style={[t.typography.display.md, { color: t.color.text.neutral.body }]}>Your phases</Text>
+          <Text role="heading" style={[t.typography.display.md, { color: t.color.text.neutral.body }]}>{s.yourPhases}</Text>
           <Text style={[t.typography.body.md, { color: t.color.text.neutral.subtext }]}>
-            Your {cycle.cycleLength}-day cycle has four phases, and each one shifts your energy, mood and focus. Every body is
-            different, so I'll learn your real pattern as you check in.
+            {s.phasesIntro(cycle.cycleLength)}
           </Text>
         </View>
 
@@ -58,7 +59,7 @@ export default function PhasesScreen() {
           // A day in the middle of the phase, for its typical levels and ideas.
           const mid = p === 'luteal' ? from + 1 : Math.round((from + to) / 2);
           const levels = forecast(mid, cycle);
-          const guide = dayGuide(mid, cycle);
+          const guide = dayGuide(s, mid, cycle);
           const here = p === current;
           return (
             <View
@@ -82,31 +83,31 @@ export default function PhasesScreen() {
                 <View style={{ gap: spacer.sp4 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp8 }}>
                     <Text style={[t.typography.body.sm, { flex: 1, color: t.color.text.neutral.subtext }]}>
-                      {from === to ? `Day ${from}` : `Days ${from}–${to}`} · {to - from + 1} {to === from ? 'day' : 'days'}
+                      {s.dayRange(from, to)}
                     </Text>
                     {here && (
                       <View style={{ paddingHorizontal: spacer.sp8, paddingVertical: spacer.sp2, borderRadius: t.radius.full, backgroundColor: t.color.phase[p].solid }}>
-                        <Text style={[t.typography.caption, { color: t.color.text.brand.onSolid }]}>You're here · Day {today}</Text>
+                        <Text style={[t.typography.caption, { color: t.color.text.brand.onSolid }]}>{s.youreHere(today)}</Text>
                       </View>
                     )}
                   </View>
                   <Text role="heading" style={[t.typography.heading.lg, { color: t.color.text.neutral.body }]}>
-                    {phaseNames[p]}
+                    {s.phase[p]}
                   </Text>
                 </View>
 
                 <View style={{ gap: spacer.sp8 }}>
-                  <Text style={[t.typography.body.md, { color: t.color.text.neutral.body }]}>{phaseNotes[p].happening}</Text>
-                  <Text style={[t.typography.body.md, { color: t.color.text.neutral.subtext }]}>{phaseNotes[p].feel}</Text>
+                  <Text style={[t.typography.body.md, { color: t.color.text.neutral.body }]}>{s.phaseNotes[p].happening}</Text>
+                  <Text style={[t.typography.body.md, { color: t.color.text.neutral.subtext }]}>{s.phaseNotes[p].feel}</Text>
                 </View>
 
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: spacer.sp12, columnGap: spacer.sp16 }}>
                   {(
                     [
-                      ['Energy', levels.energy],
-                      ['Confidence', levels.confidence],
-                      ['Social', levels.social],
-                      ['Focus', levels.focus],
+                      [s.energy, levels.energy],
+                      [s.confidence, levels.confidence],
+                      [s.social, levels.social],
+                      [s.focus, levels.focus],
                     ] as const
                   ).map(([label, value]) => (
                     <View key={label} style={{ flexBasis: '45%', flexGrow: 1 }}>
@@ -118,8 +119,8 @@ export default function PhasesScreen() {
                 <View style={{ flexDirection: 'row', gap: spacer.sp16 }}>
                   {(
                     [
-                      ['Plan for', guide.goodFor],
-                      ['Protect', guide.goEasyOn],
+                      [s.planFor, guide.goodFor],
+                      [s.protect, guide.goEasyOn],
                     ] as const
                   ).map(([label, items]) => (
                     <View key={label} style={{ flex: 1, gap: spacer.sp4 }}>
@@ -134,7 +135,7 @@ export default function PhasesScreen() {
                 </View>
 
                 <View style={{ alignItems: 'flex-start' }}>
-                  <Button variant="secondary" size="small" icon="chat" label="Ask Rhea about this phase" onPress={() => ask(p)} />
+                  <Button variant="secondary" size="small" icon="chat" label={s.askAboutPhase} onPress={() => ask(p)} />
                 </View>
               </LinearGradient>
             </View>
@@ -142,7 +143,7 @@ export default function PhasesScreen() {
         })}
 
         <Text style={[t.typography.caption, { color: t.color.text.neutral.muted, textAlign: 'center' }]}>
-          Days are estimates from your cycle settings, not medical advice.
+          {s.phasesNote}
         </Text>
       </ScrollView>
     </View>

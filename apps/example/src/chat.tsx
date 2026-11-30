@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { apiUrl, askRheaApi, type ApiTurn } from './api';
-import { formatShort, parseIsoDate, useProfile } from './profile';
+import { useI18n } from './i18n';
+import { parseIsoDate, useProfile } from './profile';
 import { replyTo, type RheaReply } from './rhea';
 import { load, save } from './storage';
 
@@ -29,14 +30,11 @@ let seq = 0;
 // Unique across app restarts, since saved messages come back with their ids.
 const id = () => `${Date.now().toString(36)}-${++seq}`;
 
-const ordinal = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'}`;
-
 export function ChatProvider({ children }: { children: ReactNode }) {
   const profile = useProfile();
-  const { name, cycle, events } = profile;
-  const greeting = (): Message[] => [
-    { id: id(), from: 'rhea', text: `Hi${name ? ` ${name}` : ''} 💗 I'm here whenever you need me. How are you feeling today?` },
-  ];
+  const { name, cycle } = profile;
+  const { s, lang, formatShort } = useI18n();
+  const greeting = (): Message[] => [{ id: id(), from: 'rhea', text: s.greeting(name) }];
   const [messages, setMessages] = useState<Message[] | null>(null);
   useEffect(() => {
     load<Message[]>('chat').then((saved) => setMessages(saved?.length ? saved : greeting()));
@@ -45,20 +43,17 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (messages) save('chat', messages.slice(-HISTORY_LIMIT));
   }, [messages]);
-  // After onboarding (or a reset) the name changes: refresh the greeting if nothing was said yet.
+  // After onboarding, a reset or a language change: refresh the greeting if nothing was said yet.
   useEffect(() => {
     setMessages((m) => (m && m.length <= 1 && m.every((x) => x.from === 'rhea') ? greeting() : m));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [name]);
+  }, [name, lang]);
   const [thinking, setThinking] = useState(false);
-  const [voiceCount, setVoiceCount] = useState(0);
 
   const demoAnswer = useCallback(
     (said: string) =>
-      replyTo(said, cycle, events).map((r: RheaReply): Message =>
-        r.memory ? { id: id(), from: 'system', text: r.memory } : { id: id(), from: 'rhea', text: r.text, voice: r.voice, replies: r.replies },
-      ),
-    [cycle, events],
+      replyTo(s, said, cycle).map((r: RheaReply): Message => ({ id: id(), from: 'rhea', text: r.text, voice: r.voice, replies: r.replies })),
+    [s, cycle],
   );
 
   /** Asks the real Rhea when the API is configured, otherwise uses the demo lines. */
@@ -71,12 +66,12 @@ export function ChatProvider({ children }: { children: ReactNode }) {
           const turns: ApiTurn[] = history
             .filter((m) => m.from !== 'system')
             .map((m) => ({ from: m.from as 'me' | 'rhea', text: m.text ?? m.voice?.transcript ?? '' }));
-          const a = await askRheaApi(turns, profile);
+          const a = await askRheaApi(turns, profile, lang);
           out = [];
           for (const mem of a.memories) {
             const date = mem.date ? parseIsoDate(mem.date) : null;
             profile.remember(mem.label, date, mem.plan);
-            out.push({ id: id(), from: 'system', text: `Saved: ${mem.label}${date ? ` · ${formatShort(date)}` : ''}` });
+            out.push({ id: id(), from: 'system', text: s.saved(`${mem.label}${date ? ` · ${formatShort(date)}` : ''}`) });
           }
           out.push({ id: id(), from: 'rhea', text: a.reply, replies: a.quickReplies });
         } catch (e) {
@@ -90,7 +85,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       setMessages((m) => [...(m ?? []), ...out]);
       setThinking(false);
     },
-    [profile, demoAnswer],
+    [profile, demoAnswer, lang, s, formatShort],
   );
 
   const value = useMemo<ChatState>(
@@ -106,19 +101,13 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         answer(trimmed, [...(messages ?? []), mine]);
       },
       sendVoice: () => {
-        const wedding = events.find((e) => /wedding/i.test(e.title));
-        const demo = [
-          ...(wedding ? [{ duration: '0:12', transcript: `Also, ${wedding.title.replace("'s wedding", '')}'s wedding is on the ${ordinal(wedding.date.getDate())} and I'm already nervous` }] : []),
-          { duration: '0:07', transcript: 'Honestly, today was a lot' },
-        ];
-        const v = demo[Math.min(voiceCount, demo.length - 1)];
-        setVoiceCount((c) => c + 1);
+        const v = { duration: '0:07', transcript: s.voiceDemo };
         const mine: Message = { id: id(), from: 'me', voice: v };
         setMessages((m) => [...(m ?? []), mine]);
         answer(v.transcript, [...(messages ?? []), mine]);
       },
     }),
-    [messages, thinking, answer, voiceCount, events],
+    [messages, thinking, answer, s],
   );
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;
 }

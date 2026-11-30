@@ -28,6 +28,8 @@ export type Profile = {
   reset: () => void;
   /** Saves the onboarding answers. */
   complete: (answers: OnboardingAnswers) => void;
+  /** Changes the cycle settings from You. A date she picks is no longer an estimate. */
+  updateCycle: (cycle: CycleSettings) => void;
 };
 
 export type OnboardingAnswers = {
@@ -38,7 +40,7 @@ export type OnboardingAnswers = {
   cycleLength: number;
 };
 
-type ProfileData = Omit<Profile, 'remember' | 'reset' | 'complete'>;
+type ProfileData = Omit<Profile, 'remember' | 'reset' | 'complete' | 'updateCycle'>;
 
 function emptyProfile(): ProfileData {
   return {
@@ -107,9 +109,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       cycle: { lastPeriodStart: a.lastPeriodStart, cycleLength: a.cycleLength, periodLength: a.periodLength },
     }));
   }, []);
+  const updateCycle = useCallback((cycle: CycleSettings) => {
+    setState((s) => (s ? { ...s, cycle, estimatedStart: false } : s));
+  }, []);
   const profile = useMemo<Profile | null>(
-    () => (state ? { ...state, remember, reset, complete } : null),
-    [state, remember, reset, complete],
+    () => (state ? { ...state, remember, reset, complete, updateCycle } : null),
+    [state, remember, reset, complete, updateCycle],
   );
   if (!profile) return null; // a split second while the phone's storage is read
   return <ProfileContext.Provider value={profile}>{children}</ProfileContext.Provider>;
@@ -129,6 +134,3 @@ export function useProfile(): Profile {
   if (!p) throw new Error('useProfile() must be used inside <ProfileProvider>.');
   return p;
 }
-
-export const formatDay = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' });
-export const formatShort = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });

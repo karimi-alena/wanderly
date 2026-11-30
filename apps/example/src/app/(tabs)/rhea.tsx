@@ -4,12 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useChat } from '../../chat';
+import { useI18n } from '../../i18n';
 import { useProfile } from '../../profile';
 
 export default function RheaScreen() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const { cycle } = useProfile();
+  const { s } = useI18n();
   const { messages, thinking, send, sendVoice } = useChat();
   const [draft, setDraft] = useState('');
   const [recording, setRecording] = useState(false);
@@ -40,10 +42,10 @@ export default function RheaScreen() {
         <View style={{ flex: 1 }}>
           <Text style={[t.typography.heading.sm, { color: t.color.text.neutral.body }]}>Rhea</Text>
           <Text style={[t.typography.caption, { color: t.color.text.neutral.subtext }]}>
-            {thinking ? 'Typing…' : `Knows you're on day ${day}`}
+            {thinking ? s.typing : s.knowsDay(day)}
           </Text>
         </View>
-        <IconButton glass icon="more" label="Chat options" />
+        <IconButton glass icon="more" label={s.chatOptions} />
       </View>
 
       <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: margin.screen, paddingVertical: spacer.sp8, gap: spacer.sp12 }}>

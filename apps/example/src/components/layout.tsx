@@ -1,7 +1,7 @@
 // Small layout helpers shared by the example screens. All spacing comes from the theme.
-import { Tag, useTheme, type TagVariant } from '@wanderly/ui';
+import { IconButton, Tag, useTheme, type TagVariant } from '@wanderly/ui';
 import type { ReactNode } from 'react';
-import { Text, View } from 'react-native';
+import { Switch, Text, View } from 'react-native';
 
 export const topBarActions = [
   { icon: 'search' as const, label: 'Search' },
@@ -53,4 +53,81 @@ export function SectionHeader({ title, action }: { title: string; action?: React
 export function Note({ children }: { children: string }) {
   const t = useTheme();
   return <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>{children}</Text>;
+}
+
+/** Top of a pushed screen: a glass back button and the title. */
+export function ScreenHeader({ title, backLabel, onBack }: { title: string; backLabel: string; onBack: () => void }) {
+  const t = useTheme();
+  const { spacer } = t.dimension;
+  return (
+    <View style={{ gap: spacer.sp16 }}>
+      <View style={{ flexDirection: 'row' }}>
+        <IconButton glass icon="chevron-left" label={backLabel} onPress={onBack} />
+      </View>
+      <Text role="heading" style={[t.typography.display.md, { color: t.color.text.neutral.body }]}>
+        {title}
+      </Text>
+    </View>
+  );
+}
+
+/** A row with a label, a hint and an on/off switch, sized like MenuItem. */
+export function SwitchRow({
+  label,
+  hint,
+  value,
+  onChange,
+  disabled = false,
+}: {
+  label: string;
+  hint?: string;
+  value: boolean;
+  onChange: (on: boolean) => void;
+  disabled?: boolean;
+}) {
+  const t = useTheme();
+  const { spacer, margin } = t.dimension;
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacer.sp12,
+        paddingHorizontal: margin.screen,
+        paddingVertical: spacer.sp12,
+        opacity: disabled ? 0.5 : 1,
+      }}
+    >
+      <View style={{ flex: 1, gap: spacer.sp2 }}>
+        <Text style={[t.typography.body.md, { color: t.color.text.neutral.body }]}>{label}</Text>
+        {hint && <Text style={[t.typography.caption, { color: t.color.text.neutral.subtext }]}>{hint}</Text>}
+      </View>
+      <Switch
+        accessibilityLabel={label}
+        value={value}
+        onValueChange={onChange}
+        disabled={disabled}
+        trackColor={{ false: t.color.surface.neutral.dim, true: t.color.button.primary.background }}
+        thumbColor={t.color.text.neutral.body}
+        ios_backgroundColor={t.color.surface.neutral.dim}
+      />
+    </View>
+  );
+}
+
+/** Red helper line under a form. */
+export function FormError({ children }: { children: string | null }) {
+  const t = useTheme();
+  if (!children) return null;
+  return (
+    <Text role="alert" style={[t.typography.body.sm, { color: t.color.text.feedback.error }]}>
+      {children}
+    </Text>
+  );
+}
+
+/** Small grey caption, e.g. under a section. */
+export function Caption({ children, center = false }: { children: string; center?: boolean }) {
+  const t = useTheme();
+  return <Text style={[t.typography.caption, { color: t.color.text.neutral.muted, textAlign: center ? 'center' : 'left' }]}>{children}</Text>;
 }

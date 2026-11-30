@@ -8,13 +8,15 @@ export type MenuItemProps = {
   onPress?: () => void;
   /** Leading icon. */
   icon?: IconName;
-  /** Text on the right, e.g. a time or count. Shows a chevron when omitted; pass `null` to show nothing. */
+  /** Text on the right, e.g. a time or count. A chevron follows when the row is pressable; pass `null` to show nothing. */
   trailing?: string | null;
+  /** Shows a check mark on the right, for the chosen option in a list. */
+  checked?: boolean;
   selected?: boolean;
   disabled?: boolean;
 };
 
-export function MenuItem({ label, onPress, icon, trailing, selected = false, disabled = false }: MenuItemProps) {
+export function MenuItem({ label, onPress, icon, trailing, checked = false, selected = false, disabled = false }: MenuItemProps) {
   const t = useTheme();
   const { color } = t;
   const { spacer, container, margin } = t.dimension;
@@ -51,12 +53,15 @@ export function MenuItem({ label, onPress, icon, trailing, selected = false, dis
       <Text style={[t.typography.body.md, { flex: 1, color: textColor }]} numberOfLines={1}>
         {label}
       </Text>
-      {trailing === undefined ? (
-        <Icon name="chevron-right" tone={disabled ? 'disabled' : 'muted'} size={t.dimension.widthHeight.wh20} />
-      ) : trailing !== null ? (
+      {trailing != null && (
         <Text style={[t.typography.body.md, { color: disabled ? color.text.neutral.disabled : color.text.neutral.muted }]}>
           {trailing}
         </Text>
+      )}
+      {checked ? (
+        <Icon name="check" tone={disabled ? 'disabled' : 'brand'} size={t.dimension.widthHeight.wh20} />
+      ) : trailing === undefined || (trailing !== null && onPress) ? (
+        <Icon name="chevron-right" tone={disabled ? 'disabled' : 'muted'} size={t.dimension.widthHeight.wh20} />
       ) : null}
     </Pressable>
   );

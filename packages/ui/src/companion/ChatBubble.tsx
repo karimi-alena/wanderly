@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { brandGradient } from '../effects';
+import { useUiStrings } from '../locale';
 import { useTheme } from '../theme';
 import { Icon } from '../components/Icon';
 
@@ -38,6 +39,7 @@ function Waveform({ color }: { color: string }) {
 /** One chat message. Yours sit on the brand gradient, Rhea's on a dark card. */
 export function ChatBubble({ from, text, voice, onListen }: ChatBubbleProps) {
   const t = useTheme();
+  const s = useUiStrings();
   const { spacer, widthHeight } = t.dimension;
   const mine = from === 'me';
   const fg = mine ? t.color.button.primary.content : t.color.text.neutral.body;
@@ -69,7 +71,7 @@ export function ChatBubble({ from, text, voice, onListen }: ChatBubbleProps) {
         {!mine && voice ? (
           <Pressable
             role="button"
-            aria-label={`Listen to Rhea, ${voice.duration}`}
+            aria-label={s.listenTo(voice.duration)}
             onPress={onListen}
             style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp8 }}
           >

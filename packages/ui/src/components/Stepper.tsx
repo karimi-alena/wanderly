@@ -1,4 +1,5 @@
 import { Pressable, Text, View } from 'react-native';
+import { useUiStrings } from '../locale';
 import { useTheme, type Theme } from '../theme';
 import { Icon } from './Icon';
 import { useFocusRing } from '../effects';
@@ -43,6 +44,7 @@ function StepButton({
   size: ReturnType<typeof sizeTokens>;
 }) {
   const t = useTheme();
+  const s = useUiStrings();
   const { button, border, text } = t.color;
   // Grow the touch area to the 44pt minimum without changing the drawn size.
   const slop = Math.max(0, (t.dimension.container.touchTarget.min - size.button) / 2);
@@ -50,7 +52,7 @@ function StepButton({
   return (
     <Pressable
       role="button"
-      aria-label={(kind === 'minus' ? 'Decrease ' : 'Increase ') + label}
+      aria-label={kind === 'minus' ? s.decrease(label) : s.increase(label)}
       aria-disabled={!enabled}
       disabled={!enabled}
       onPress={onPress}

@@ -1,6 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, TextInput, View } from 'react-native';
 import { brandGradient } from '../effects';
+import { useUiStrings } from '../locale';
 import { useTheme } from '../theme';
 import { Icon } from '../components/Icon';
 
@@ -23,9 +24,10 @@ export function Composer({
   onMicPressIn,
   onMicPressOut,
   recording = false,
-  placeholder = 'Message Rhea',
+  placeholder,
 }: ComposerProps) {
   const t = useTheme();
+  const s = useUiStrings();
   const { spacer, container } = t.dimension;
   const size = container.touchTarget.comfortable;
   const hasText = value.trim().length > 0;
@@ -47,9 +49,9 @@ export function Composer({
           value={value}
           onChangeText={onChangeText}
           onSubmitEditing={onSend}
-          placeholder={recording ? 'Listening… release to send' : placeholder}
+          placeholder={recording ? s.listening : (placeholder ?? s.messageRhea)}
           placeholderTextColor={recording ? t.color.text.brand.active : t.color.text.neutral.muted}
-          aria-label="Message Rhea"
+          aria-label={s.messageRhea}
           returnKeyType="send"
           style={{
             fontFamily: t.typography.body.md.fontFamily,
@@ -63,7 +65,7 @@ export function Composer({
       </View>
       <Pressable
         role="button"
-        aria-label={hasText ? 'Send' : 'Hold to record a voice message'}
+        aria-label={hasText ? s.send : s.holdToRecord}
         // A press handler is needed for press-in/out to fire on every platform; recording uses those.
         onPress={hasText ? onSend : () => undefined}
         onPressIn={hasText ? undefined : onMicPressIn}
