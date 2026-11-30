@@ -10,6 +10,8 @@ export type CalendarMonthProps = {
   onSelect: (date: Date) => void;
   /** Days before this can't be picked (e.g. today, for upcoming events). */
   minDate?: Date;
+  /** Days after this can't be picked (e.g. today, for a past period). */
+  maxDate?: Date;
   /** Optional small dot under a day, e.g. the phase colour it falls in. */
   dot?: (date: Date) => string | undefined;
   /** Month shown first; defaults to the selected day's month, else this month. */
@@ -77,7 +79,7 @@ function Day({
 }
 
 /** Month-view date picker: month header with arrows, weekday row, and a grid of days. */
-export function CalendarMonth({ selected, onSelect, minDate, dot, initialMonth }: CalendarMonthProps) {
+export function CalendarMonth({ selected, onSelect, minDate, maxDate, dot, initialMonth }: CalendarMonthProps) {
   const t = useTheme();
   const { spacer } = t.dimension;
   const first = initialMonth ?? selected ?? new Date();
@@ -88,7 +90,9 @@ export function CalendarMonth({ selected, onSelect, minDate, dot, initialMonth }
   // Monday-first weeks: blanks before day 1.
   const lead = (month.getDay() + 6) % 7;
   const min = minDate ? startOfDay(minDate) : null;
+  const max = maxDate ? startOfDay(maxDate) : null;
   const canGoBack = !min || month > new Date(min.getFullYear(), min.getMonth(), 1);
+  const canGoForward = !max || month < new Date(max.getFullYear(), max.getMonth(), 1);
   const shift = (n: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + n, 1));
 
   return (
@@ -100,7 +104,9 @@ export function CalendarMonth({ selected, onSelect, minDate, dot, initialMonth }
         <View style={{ opacity: canGoBack ? 1 : 0.3 }} pointerEvents={canGoBack ? 'auto' : 'none'}>
           <IconButton icon="chevron-left" label="Previous month" onPress={() => shift(-1)} />
         </View>
-        <IconButton icon="chevron-right" label="Next month" onPress={() => shift(1)} />
+        <View style={{ opacity: canGoForward ? 1 : 0.3 }} pointerEvents={canGoForward ? 'auto' : 'none'}>
+          <IconButton icon="chevron-right" label="Next month" onPress={() => shift(1)} />
+        </View>
       </View>
       <View style={{ flexDirection: 'row' }}>
         {WEEKDAYS.map((d, i) => (
@@ -121,7 +127,7 @@ export function CalendarMonth({ selected, onSelect, minDate, dot, initialMonth }
               date={date}
               selected={!!selected && sameDay(selected, date)}
               today={sameDay(today, date)}
-              disabled={!!min && date < min}
+              disabled={(!!min && date < min) || (!!max && date > max)}
               dot={dot?.(date)}
               onPress={() => onSelect(date)}
             />

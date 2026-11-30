@@ -26,10 +26,8 @@ type Step = (typeof STEPS)[number];
 // "Not sure" puts the start two weeks back: the middle of a typical cycle, so the forecast
 // is never more than about a week off until she logs her next period.
 const UNSURE_DAYS_AGO = 14;
-const RECENT_DAYS = 40;
-
-const dayLabel = (d: Date, i: number) =>
-  i === 0 ? 'Today' : i === 1 ? 'Yesterday' : d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+// How far back the last-period calendar goes.
+const RECENT_DAYS = 60;
 
 export default function OnboardingScreen() {
   const t = useTheme();
@@ -51,7 +49,6 @@ export default function OnboardingScreen() {
 
   const index = STEPS.indexOf(step);
   const today = new Date();
-  const recent = Array.from({ length: RECENT_DAYS }, (_, i) => addDays(today, -i));
 
   const canContinue =
     step === 'name' ? name.trim().length > 0 : step === 'period' ? !!start || unsure : step === 'privacy' ? agreed : true;
@@ -106,18 +103,16 @@ export default function OnboardingScreen() {
       <View style={{ gap: spacer.sp16 }}>
         {title('When did your last period start?')}
         {body('Pick the first day of bleeding. An estimate is fine.')}
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacer.sp8 }}>
-          {recent.map((d, i) => (
-            <Chip
-              key={i}
-              label={dayLabel(d, i)}
-              selected={!unsure && !!start && +start === +d}
-              onPress={() => {
-                setStart(d);
-                setUnsure(false);
-              }}
-            />
-          ))}
+        <CalendarMonth
+          selected={unsure ? null : start}
+          onSelect={(d) => {
+            setStart(d);
+            setUnsure(false);
+          }}
+          minDate={addDays(today, -RECENT_DAYS)}
+          maxDate={today}
+        />
+        <View style={{ flexDirection: 'row' }}>
           <Chip
             label="I'm not sure"
             selected={unsure}
