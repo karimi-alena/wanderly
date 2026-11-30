@@ -58,11 +58,14 @@ function Day({
   const { focusProps, ringStyle } = useFocusRing(t);
   const size = widthHeight.wh40;
   const round = t.radius.full;
-  const fg = selected
-    ? t.color.text.neutral.inverse
+  // Today is a solid brand circle, always visible. The chosen day is a white ring, so the
+  // phase band still shows through it; when today is chosen it gets both.
+  const fg = today
+    ? t.color.text.brand.onSolid
     : disabled
       ? t.color.text.neutral.disabled
       : (band?.textColor ?? t.color.text.neutral.body);
+  const strong = today || selected || !!band?.textColor;
   return (
     <View
       style={{
@@ -81,7 +84,7 @@ function Day({
     >
       <Pressable
         role="button"
-        aria-label={`${date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${marked ? ', has an event' : ''}`}
+        aria-label={`${today ? 'Today, ' : ''}${date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${marked ? ', has an event' : ''}`}
         aria-selected={selected}
         aria-disabled={disabled}
         disabled={disabled}
@@ -96,12 +99,18 @@ function Day({
           borderRadius: t.radius.full,
           alignItems: 'center',
           justifyContent: 'center',
-          borderWidth: today && !selected ? t.borderWidth.thin : 0,
-          borderColor: t.color.border.brand.active,
-          backgroundColor: selected ? t.color.surface.neutral.inverse : pressed ? t.color.surface.neutral.subtle : 'transparent',
+          borderWidth: selected ? t.borderWidth.thick : 0,
+          borderColor: t.color.border.neutral.inverse,
+          backgroundColor: today
+            ? pressed
+              ? t.color.surface.brand.hover
+              : t.color.surface.brand.solid
+            : pressed
+              ? t.color.surface.neutral.subtle
+              : 'transparent',
         })}
       >
-        <Text style={[band?.textColor && !selected ? t.typography.label.md : t.typography.body.sm, { color: fg }]}>{date.getDate()}</Text>
+        <Text style={[strong ? t.typography.label.md : t.typography.body.sm, { color: fg }]}>{date.getDate()}</Text>
         {marked && (
           <View
             style={{
@@ -110,7 +119,7 @@ function Day({
               width: spacer.sp4,
               height: spacer.sp4,
               borderRadius: t.radius.full,
-              backgroundColor: selected ? t.color.text.neutral.inverse : t.color.text.neutral.body,
+              backgroundColor: today ? t.color.text.brand.onSolid : t.color.text.neutral.body,
             }}
           />
         )}
