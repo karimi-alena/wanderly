@@ -16,6 +16,21 @@
       }
     },
     "display": {
+      "xl": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "{dimension.text.fontSize.fs88}",
+          "lineHeight": 0.9,
+          "letterSpacing": -0.045
+        },
+        "$extensions": {
+          "figma": {
+            "name": "display/xl"
+          }
+        }
+      },
       "lg": {
         "$type": "typography",
         "$value": {

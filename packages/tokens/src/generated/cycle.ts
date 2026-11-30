@@ -8,6 +8,12 @@ export const cycle = {
       "letterSpacing": 0.12
     },
     "display": {
+      "xl": {
+        "fontFamily": "InstrumentSans_500Medium",
+        "fontSize": 88,
+        "lineHeight": 79,
+        "letterSpacing": -3.96
+      },
       "lg": {
         "fontFamily": "InstrumentSans_500Medium",
         "fontSize": 56,

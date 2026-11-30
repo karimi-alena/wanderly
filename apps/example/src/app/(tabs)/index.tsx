@@ -1,17 +1,17 @@
 import {
-  Aura,
+  AuroraSky,
   cycleDay,
   daysUntilNextPeriod,
   forecast,
   Icon,
   IconButton,
   levelWord,
+  ovulationDay,
   phaseFor,
   phaseNames,
   RheaNote,
   useTheme,
 } from '@wanderly/ui';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,7 +25,7 @@ export default function TodayScreen() {
   const router = useRouter();
   const { name, cycle } = useProfile();
   const chat = useChat();
-  const { spacer, margin, container } = t.dimension;
+  const { spacer, margin } = t.dimension;
 
   const today = new Date();
   const day = cycleDay(today, cycle);
@@ -44,9 +44,19 @@ export default function TodayScreen() {
     { label: 'Other…', onPress: () => router.push('/rhea') },
   ];
 
+  // What's next: the peak days while they're ahead, then the next period.
+  const ov = ovulationDay(cycle);
+  const ahead =
+    day < ov - 1
+      ? `peak in ${ov - 1 - day} ${ov - 1 - day === 1 ? 'day' : 'days'}`
+      : day <= ov + 1
+        ? 'peak days now'
+        : `next period in ${daysUntilNextPeriod(today, cycle)} days`;
+
   return (
     <View style={{ flex: 1, backgroundColor: t.color.surface.neutral.muted }}>
-      <Aura phase={phase} />
+      {/* The whole screen is the phase: an aurora in its colours, calmer on low-energy days. */}
+      <AuroraSky phase={phase} energy={levels.energy} />
       <ScrollView
         contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + spacer.sp12, paddingHorizontal: margin.screen, paddingBottom: spacer.sp24, gap: spacer.sp16 }}
       >
@@ -58,38 +68,26 @@ export default function TodayScreen() {
           <IconButton glass icon="notifications" label="Reminders" />
         </View>
 
-        {/* Phase banner: today's phase in its colour, fading into the card colour. Opens the phases guide. */}
+        {/* Big day and phase on the sky. Opens the phases guide. */}
         <Pressable
           role="button"
-          aria-label={`Day ${day}, ${phaseNames[phase]} phase. About this phase`}
+          aria-label={`Day ${day}, ${phaseNames[phase]} phase, energy ${levelWord(levels.energy).toLowerCase()}, ${ahead}. About this phase`}
           onPress={() => router.push({ pathname: '/phases', params: { phase } })}
-          style={{ marginTop: spacer.sp16 }}
+          style={{ marginTop: spacer.sp48, gap: spacer.sp8 }}
         >
-          <LinearGradient
-            colors={[t.color.phase[phase].tint, t.color.surface.neutral.base]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0.8, y: 1 }}
-            style={{ padding: container.paddingGap.cardLg, borderRadius: t.radius.lg, gap: spacer.sp4 }}
-          >
-            <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
-              Day {day} of {cycle.cycleLength} · next period in {daysUntilNextPeriod(today, cycle)} days
-            </Text>
-            <Text role="heading" style={[t.typography.heading.lg, { color: t.color.text.neutral.body }]}>
-              {phaseNames[phase]} phase
-            </Text>
-            <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
-              Energy {levelWord(levels.energy).toLowerCase()} · Confidence {levelWord(levels.confidence).toLowerCase()} · Focus{' '}
-              {levelWord(levels.focus).toLowerCase()}
-            </Text>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp4, marginTop: spacer.sp8 }}>
-              <Text style={[t.typography.label.md, { color: t.color.phase[phase].soft }]}>About this phase</Text>
-              <Icon name="chevron-right" size={t.dimension.widthHeight.wh16} color={t.color.phase[phase].soft} />
-            </View>
-          </LinearGradient>
+          <Text role="heading" style={[t.typography.display.xl, { color: t.color.text.neutral.body }]}>Day {day}</Text>
+          <Text style={[t.typography.heading.md, { color: t.color.text.neutral.body }]}>{phaseNames[phase]} phase</Text>
+          <Text style={[t.typography.body.md, { color: t.color.phase[phase].soft }]}>
+            Energy {levelWord(levels.energy).toLowerCase()} · {ahead}
+          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp4, marginTop: spacer.sp4 }}>
+            <Text style={[t.typography.label.md, { color: t.color.text.neutral.subtext }]}>About this phase</Text>
+            <Icon name="chevron-right" size={t.dimension.widthHeight.wh16} color={t.color.text.neutral.subtext} />
+          </View>
         </Pressable>
 
-        {/* Rhea is the centre of Today; events live in Plan. */}
-        <View style={{ flex: 1, justifyContent: 'center', gap: spacer.sp12, paddingVertical: spacer.sp24 }}>
+        {/* Rhea floats at the bottom, above the tab bar; events live in Plan. */}
+        <View style={{ flex: 1, justifyContent: 'flex-end', paddingTop: spacer.sp24 }}>
           <RheaNote prominent text={lineForToday(phase, day, cycle)} question="How are you feeling?" replies={replies} />
         </View>
       </ScrollView>

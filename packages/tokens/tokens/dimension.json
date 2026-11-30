@@ -465,6 +465,16 @@
               "web": "var(--fs56)"
             }
           }
+        },
+        "fs88": {
+          "$type": "number",
+          "$value": 88,
+          "$extensions": {
+            "figma": {
+              "name": "primitive/text/font-size/fs88",
+              "web": "var(--fs88)"
+            }
+          }
         }
       }
     },
