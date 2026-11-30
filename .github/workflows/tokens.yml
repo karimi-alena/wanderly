@@ -1,4 +1,5 @@
-# Rebuilds the code tokens when a pull request changes the Figma export
+# Legacy Figma path (Rhea is now code-first): rebuilds the code tokens when a pull request changes
+# the Figma export
 # (usually one opened by the Wanderly Token Sync Figma plugin) and commits them to that branch.
 name: Build tokens
 
@@ -36,7 +37,7 @@ jobs:
       - run: npm ci
 
       - name: Build tokens from the Figma export
-        run: npm run tokens
+        run: npm run tokens:figma
 
       - name: Typecheck (fails if a brand is missing a token)
         run: npm run typecheck

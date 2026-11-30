@@ -35,42 +35,30 @@ In the app, the tab bar is rendered by `expo-router/ui` with `<TabList asChild><
 
 ```bash
 npm install          # once, from the repo root
-npm run tokens       # rebuild themes after a new Figma export
+npm run tokens       # rebuild themes after editing packages/tokens/tokens/*.json
 npm run typecheck
 npm run example      # Expo dev server; open in Expo Go
 npm run example:web  # same app in the browser (http://localhost:8082)
 npm run storybook    # component catalogue (http://localhost:6006)
 ```
 
-## Updating tokens from Figma
+## Changing design tokens
 
-### With the Wanderly Token Sync plugin (recommended)
+Rhea is built code-first: **`packages/tokens/tokens/*.json` is the source of truth** (W3C design-token
+format). `brands/cycle.json` holds colours, radii, borders and fonts; `dimension.json` sizes and spacing;
+`typography.json` text styles; `shared/elevation.json` shadows.
 
-`figma-plugin/` is a small Figma plugin that exports the file's variables and text styles and opens a
-pull request that updates `packages/tokens/figma/figma-export.json`. The **Build tokens** GitHub Action
-(`.github/workflows/tokens.yml`) then runs `npm run tokens` and `npm run typecheck` on that pull request and
-commits the generated files to it. Merge when the check is green.
+1. Edit a value, e.g. `color.phase.luteal.solid` in `tokens/brands/cycle.json`. References like
+   `{color.palette.dominant.500}` point at other tokens.
+2. Run `npm run tokens`. It writes the typed themes in `packages/tokens/src/generated/`.
+3. Run `npm run typecheck`. It fails if a brand is missing a token the others have.
+4. A new font also needs adding to `packages/ui/src/fonts.ts`.
 
-One-time setup:
+Never edit `src/generated/` by hand.
 
-1. In the Figma desktop app: **Plugins → Development → Import plugin from manifest…** and pick
-   `figma-plugin/manifest.json`.
-2. On GitHub, create a fine-grained token (Settings → Developer settings → Fine-grained tokens) with access to
-   this repository only and the permissions **Contents: Read and write** and **Pull requests: Read and write**.
-   Paste it into the plugin once; it's stored only on your computer (Figma client storage).
-
-Each time: run the plugin, click **Check for changes**, review the list, click **Open pull request**.
-
-### By hand
-
-1. Replace `packages/tokens/figma/figma-export.json` with a fresh export of the Figma variables
-   and text styles (same shape as the current file).
-2. Run `npm run tokens`. This writes `packages/tokens/tokens/*.json` (W3C format) and
-   `packages/tokens/src/generated/*.ts`.
-3. Run `npm run typecheck`. It fails if one brand is missing a token the others have.
-4. If the build reports a new font, add it to `packages/ui/src/fonts.ts`.
-
-Never edit `tokens/` or `src/generated/` by hand.
+The earlier Figma path still exists but is no longer used: `npm run tokens:figma` converts
+`packages/tokens/figma/figma-export.json` (from the Wanderly Token Sync plugin in `figma-plugin/`) and
+**overwrites** the JSON tokens. Don't run it unless Figma becomes the source again.
 
 ## Using the theme
 

@@ -7,6 +7,7 @@
   ],
   "scripts": {
     "tokens": "npm run build -w @wanderly/tokens",
+    "tokens:figma": "npm run import-figma -w @wanderly/tokens",
     "typecheck": "tsc -p packages/tokens --noEmit && tsc -p packages/ui --noEmit && tsc -p apps/storybook --noEmit && tsc -p codeconnect",
     "codeconnect:check": "figma connect parse > /dev/null",
     "codeconnect:publish": "figma connect publish",
