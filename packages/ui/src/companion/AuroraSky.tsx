@@ -91,7 +91,7 @@ function DriftingBlob({ blob, id, width, height, duration, strength, still }: {
 /**
  * Full-screen aurora in the phase colours: soft lights drifting behind the whole screen.
  * Energy sets the mood: dim and slow on low days, brighter and quicker at the peak.
- * The third light is the next phase's colour, a hint of where the cycle is heading.
+ * The brand's coral and violet add range, and the next phase's colour hints at where the cycle is heading.
  * Holds still when the phone asks for reduced motion. Decorative only.
  */
 export function AuroraSky({ phase, energy }: AuroraSkyProps) {
@@ -100,13 +100,17 @@ export function AuroraSky({ phase, energy }: AuroraSkyProps) {
   const still = useReduceMotion();
   const e = Math.min(1, Math.max(0, energy));
   const next = phases[(phases.indexOf(phase) + 1) % phases.length];
+  const gradient = t.color.button.primary.gradient;
   const strength = 0.5 + 0.5 * e;
   const duration = Math.round(12000 - 7000 * e);
 
   const blobs: Blob[] = [
-    { color: t.color.phase[phase].solid, x: 0.15, y: 0.18, size: 1.15, drift: [0.3, 0.16], delay: 0 },
-    { color: t.color.button.primary.background, x: 0.95, y: 0.36, size: 0.95, drift: [-0.34, 0.12], delay: 0.4 },
-    { color: t.color.phase[next].solid, x: 0.3, y: 0.56, size: 0.85, drift: [0.26, -0.2], delay: 0.8 },
+    // Today's phase leads; the brand's coral and violet ends widen the palette so every phase
+    // shows a range of colour, not one tint; the next phase glows faintly in the middle.
+    { color: t.color.phase[phase].solid, x: 0.15, y: 0.18, size: 1.1, drift: [0.3, 0.16], delay: 0 },
+    { color: gradient.stop1, x: 1, y: 0.12, size: 0.8, drift: [-0.28, 0.18], delay: 0.6 },
+    { color: gradient.stop4, x: 0.95, y: 0.44, size: 0.95, drift: [-0.36, 0.1], delay: 0.3 },
+    { color: t.color.phase[next].solid, x: 0.25, y: 0.58, size: 0.8, drift: [0.28, -0.2], delay: 0.9 },
   ];
 
   return (
