@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { View } from 'react-native';
 import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import type { Phase } from '../cycle';
@@ -34,6 +35,13 @@ export function Aura({ phase, height = 360 }: AuraProps) {
         <Rect width="100%" height="100%" fill="url(#aura-core)" />
         <Rect width="100%" height="100%" fill="url(#aura-warm)" />
       </Svg>
+      {/* Fades the glow into the page so it never ends in a hard edge. */}
+      <LinearGradient
+        colors={['transparent', t.color.surface.neutral.muted]}
+        start={{ x: 0, y: 0.55 }}
+        end={{ x: 0, y: 1 }}
+        style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}
+      />
     </View>
   );
 }

@@ -12,6 +12,7 @@ function ThemedStack() {
     <ThemeProvider brand={brand}>
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
       </Stack>
       <StatusBar style="light" />
     </ThemeProvider>

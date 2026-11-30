@@ -34,7 +34,9 @@ const ordinal = (n: number) => `${n}${n % 10 === 1 && n !== 11 ? 'st' : n % 10 =
 export function ChatProvider({ children }: { children: ReactNode }) {
   const profile = useProfile();
   const { name, cycle, events } = profile;
-  const greeting = (): Message[] => [{ id: id(), from: 'rhea', text: `Hi ${name} 💗 I'm here whenever you need me. How are you feeling today?` }];
+  const greeting = (): Message[] => [
+    { id: id(), from: 'rhea', text: `Hi${name ? ` ${name}` : ''} 💗 I'm here whenever you need me. How are you feeling today?` },
+  ];
   const [messages, setMessages] = useState<Message[] | null>(null);
   useEffect(() => {
     load<Message[]>('chat').then((saved) => setMessages(saved?.length ? saved : greeting()));
@@ -43,6 +45,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (messages) save('chat', messages.slice(-HISTORY_LIMIT));
   }, [messages]);
+  // After onboarding (or a reset) the name changes: refresh the greeting if nothing was said yet.
+  useEffect(() => {
+    setMessages((m) => (m && m.length <= 1 && m.every((x) => x.from === 'rhea') ? greeting() : m));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [name]);
   const [thinking, setThinking] = useState(false);
   const [voiceCount, setVoiceCount] = useState(0);
 

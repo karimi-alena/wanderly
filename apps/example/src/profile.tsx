@@ -1,4 +1,4 @@
-// Sample profile for the demo build. Onboarding will fill this in for real users.
+// The user's profile: filled in by onboarding, then grown by what Rhea learns in chat.
 import { addDays, type CycleSettings } from '@wanderly/ui';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { load, save } from './storage';
@@ -7,29 +7,39 @@ export type ImportantEvent = { id: string; title: string; date: Date; kind: 'soc
 export type Memory = { id: string; label: string };
 
 export type Profile = {
+  /** False until onboarding is finished; new and reset users see onboarding first. */
+  onboarded: boolean;
   name: string;
   cycle: CycleSettings;
+  /** True when she didn't know her last period date, so day counts are rough. */
+  estimatedStart?: boolean;
   events: ImportantEvent[];
   memories: Memory[];
   /** Saves something Rhea learned; dated items also become events. Skips duplicates. */
   remember: (label: string, date?: Date | null) => void;
-  /** Back to a fresh start (after "Delete my data"). */
+  /** Back to a fresh start (after "Delete my data"): onboarding runs again. */
   reset: () => void;
+  /** Saves the onboarding answers. */
+  complete: (answers: OnboardingAnswers) => void;
 };
 
-type ProfileData = Omit<Profile, 'remember' | 'reset'>;
+export type OnboardingAnswers = {
+  name: string;
+  lastPeriodStart: Date;
+  estimatedStart: boolean;
+  periodLength: number;
+  cycleLength: number;
+};
 
-function sampleProfile(): ProfileData {
-  const today = new Date();
+type ProfileData = Omit<Profile, 'remember' | 'reset' | 'complete'>;
+
+function emptyProfile(): ProfileData {
   return {
-    name: 'Mia',
-    // Started 17 days ago, so today is day 18 of a 28-day cycle: early luteal.
-    cycle: { lastPeriodStart: addDays(today, -17), cycleLength: 28, periodLength: 5 },
-    events: [{ id: 'anna-wedding', title: "Anna's wedding", date: addDays(today, 6), kind: 'social' }],
-    memories: [
-      { id: 'm1', label: 'Anna is your best friend' },
-      { id: 'm2', label: 'You prefer messages to phone calls on low days' },
-    ],
+    onboarded: false,
+    name: '',
+    cycle: { lastPeriodStart: addDays(new Date(), -13), cycleLength: 28, periodLength: 5 },
+    events: [],
+    memories: [],
   };
 }
 
@@ -40,7 +50,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
 
   // Restore from the phone, or start from the sample profile on first launch.
   useEffect(() => {
-    load<ProfileData>('profile').then((saved) => setState(saved ?? sampleProfile()));
+    load<ProfileData>('profile').then((saved) => setState(saved?.onboarded ? saved : emptyProfile()));
   }, []);
   useEffect(() => {
     if (state) save('profile', state);
@@ -58,8 +68,20 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       return { ...s, memories: [...s.memories, { id: `m${Date.now()}`, label }] };
     });
   }, []);
-  const reset = useCallback(() => setState(sampleProfile()), []);
-  const profile = useMemo<Profile | null>(() => (state ? { ...state, remember, reset } : null), [state, remember, reset]);
+  const reset = useCallback(() => setState(emptyProfile()), []);
+  const complete = useCallback((a: OnboardingAnswers) => {
+    setState((s) => ({
+      ...(s ?? emptyProfile()),
+      onboarded: true,
+      name: a.name.trim(),
+      estimatedStart: a.estimatedStart,
+      cycle: { lastPeriodStart: a.lastPeriodStart, cycleLength: a.cycleLength, periodLength: a.periodLength },
+    }));
+  }, []);
+  const profile = useMemo<Profile | null>(
+    () => (state ? { ...state, remember, reset, complete } : null),
+    [state, remember, reset, complete],
+  );
   if (!profile) return null; // a split second while the phone's storage is read
   return <ProfileContext.Provider value={profile}>{children}</ProfileContext.Provider>;
 }

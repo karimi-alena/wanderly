@@ -1,4 +1,5 @@
 import { ChatBubble, Chip, Composer, cycleDay, IconButton, MemoryPill, RheaAvatar, useTheme } from '@wanderly/ui';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,6 +16,17 @@ export default function RheaScreen() {
   const scroll = useRef<ScrollViewInstance>(null);
   const { spacer, margin } = t.dimension;
   const day = cycleDay(new Date(), cycle);
+  // Onboarding hands over what's coming up as the first message, so Rhea can save it.
+  const { first } = useLocalSearchParams<{ first?: string }>();
+  const router = useRouter();
+  useEffect(() => {
+    // Skip if it was already sent (e.g. the screen reloads with the same link).
+    if (first && !messages.some((m) => m.from === 'me' && m.text === first)) {
+      send(first);
+      router.setParams({ first: undefined });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [first]);
   const last = messages[messages.length - 1];
 
   useEffect(() => {

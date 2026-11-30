@@ -1,5 +1,7 @@
 import { TabBar, TabBarItem, type IconName } from '@wanderly/ui';
+import { Redirect } from 'expo-router';
 import { TabList, Tabs, TabSlot, TabTrigger } from 'expo-router/ui';
+import { useProfile } from '../../profile';
 
 const tabs: { name: string; href: '/' | '/rhea' | '/plan' | '/you'; label: string; icon: IconName }[] = [
   { name: 'index', href: '/', label: 'Today', icon: 'cycle' },
@@ -9,6 +11,8 @@ const tabs: { name: string; href: '/' | '/rhea' | '/plan' | '/you'; label: strin
 ];
 
 export default function TabsLayout() {
+  const { onboarded } = useProfile();
+  if (!onboarded) return <Redirect href="/onboarding" />;
   return (
     <Tabs>
       {/* TabSlot defaults to flex-basis auto and would grow past the screen, pushing the bar off it. */}
