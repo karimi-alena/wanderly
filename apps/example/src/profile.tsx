@@ -50,6 +50,22 @@ function emptyProfile(): ProfileData {
   };
 }
 
+// Unique even when Rhea saves several things in the same moment (a timestamp alone is not).
+let idSeq = 0;
+const newId = (prefix: string) => `${prefix}${Date.now().toString(36)}-${++idSeq}-${Math.random().toString(36).slice(2, 6)}`;
+
+/** Gives every saved event and memory a distinct id (repairs data saved by older versions). */
+function withUniqueIds(p: ProfileData): ProfileData {
+  const seen = new Set<string>();
+  const fix = <T extends { id: string }>(items: T[], prefix: string) =>
+    items.map((it) => {
+      const id = seen.has(it.id) ? newId(prefix) : it.id;
+      seen.add(id);
+      return id === it.id ? it : { ...it, id };
+    });
+  return { ...p, events: fix(p.events, 'e'), memories: fix(p.memories, 'm') };
+}
+
 const ProfileContext = createContext<Profile | null>(null);
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
@@ -57,7 +73,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
 
   // Restore from the phone, or start from the sample profile on first launch.
   useEffect(() => {
-    load<ProfileData>('profile').then((saved) => setState(saved?.onboarded ? saved : emptyProfile()));
+    load<ProfileData>('profile').then((saved) => setState(saved?.onboarded ? withUniqueIds(saved) : emptyProfile()));
   }, []);
   useEffect(() => {
     if (state) save('profile', state);
@@ -73,11 +89,11 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         if (existing) {
           return plan ? { ...s, events: s.events.map((e) => (e === existing ? { ...e, plan } : e)) } : s;
         }
-        const event: ImportantEvent = { id: `e${Date.now()}`, title: label, date, kind: 'social', ...(plan ? { plan } : {}) };
+        const event: ImportantEvent = { id: newId('e'), title: label, date, kind: 'social', ...(plan ? { plan } : {}) };
         return { ...s, events: [...s.events, event] };
       }
       if (s.memories.some((m) => m.label.toLowerCase() === key)) return s;
-      return { ...s, memories: [...s.memories, { id: `m${Date.now()}`, label }] };
+      return { ...s, memories: [...s.memories, { id: newId('m'), label }] };
     });
   }, []);
   const reset = useCallback(() => setState(emptyProfile()), []);
