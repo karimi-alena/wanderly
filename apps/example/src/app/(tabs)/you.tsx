@@ -1,4 +1,5 @@
 import { Button, MenuItem, useTheme } from '@wanderly/ui';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,6 +15,7 @@ export default function YouScreen() {
   const profile = useProfile();
   const { name, cycle, events, memories } = profile;
   const chat = useChat();
+  const router = useRouter();
   const [confirming, setConfirming] = useState(false);
   const [deleted, setDeleted] = useState(false);
   const { spacer, margin } = t.dimension;
@@ -40,6 +42,7 @@ export default function YouScreen() {
         <MenuItem icon="cycle" label="Last period" trailing={formatShort(cycle.lastPeriodStart)} />
         <MenuItem icon="cycle" label="Cycle length" trailing={`${cycle.cycleLength} days`} />
         <MenuItem icon="cycle" label="Period length" trailing={`${cycle.periodLength} days`} />
+        <MenuItem icon="info" label="About your phases" onPress={() => router.push('/phases')} />
       </ListGroup>
       {section('Privacy')}
       <View style={{ gap: spacer.sp4 }}>

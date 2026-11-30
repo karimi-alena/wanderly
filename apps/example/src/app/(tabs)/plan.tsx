@@ -1,8 +1,8 @@
-import { Button, CalendarMonth, cycleDay, EventCard, forecast, Input, levelWord, phaseFor, phaseNames, useTheme } from '@wanderly/ui';
+import { Button, CalendarMonth, Icon, cycleDay, EventCard, forecast, Input, levelWord, phaseFor, phaseNames, useTheme } from '@wanderly/ui';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { phaseBand, phaseBandColor } from '../../calendar';
 import { formatDay, isoDate, useProfile } from '../../profile';
@@ -40,6 +40,7 @@ export default function PlanScreen() {
     .sort((a, b) => +a.date - +b.date);
   const hasEvent = (d: Date) => events.some((e) => isoDate(e.date) === isoDate(d));
   const askRhea = (first: string) => router.push({ pathname: '/rhea', params: { first } });
+  const openPhases = (p?: string) => router.push({ pathname: '/phases', params: p ? { phase: p } : {} });
   const section = (label: string) => (
     <Text style={[t.typography.label.md, { color: t.color.text.neutral.subtext, marginTop: spacer.sp8 }]}>{label}</Text>
   );
@@ -58,19 +59,25 @@ export default function PlanScreen() {
           band={phaseBand(t, cycle)}
           marked={hasEvent}
         />
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacer.sp8, marginTop: spacer.sp12 }}>
+        <Pressable
+          role="button"
+          aria-label="About your phases"
+          onPress={() => openPhases()}
+          style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacer.sp8, marginTop: spacer.sp12 }}
+        >
           {(['menstrual', 'follicular', 'ovulatory', 'luteal'] as const).map((p) => (
             <View key={p} style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp4 }}>
               <View style={{ width: spacer.sp12, height: spacer.sp8, borderRadius: t.radius.full, backgroundColor: phaseBandColor(t, p) }} />
               <Text style={[t.typography.caption, { color: t.color.text.neutral.subtext }]}>{p[0].toUpperCase() + p.slice(1)}</Text>
             </View>
           ))}
-        </View>
+        </Pressable>
       </View>
 
       {/* The chosen day */}
       <View style={{ gap: spacer.sp12 }}>
-        {/* Phase banner: the day's phase in its colour, fading into the card colour. */}
+        {/* Phase banner: the day's phase in its colour, fading into the card colour. Opens the phases guide. */}
+        <Pressable role="button" aria-label={`About the ${phaseNames[phase]} phase`} onPress={() => openPhases(phase)}>
         <LinearGradient
           colors={[t.color.phase[phase].tint, t.color.surface.neutral.base]}
           start={{ x: 0, y: 0 }}
@@ -86,7 +93,12 @@ export default function PlanScreen() {
           <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
             Energy {levelWord(levels.energy).toLowerCase()} · Confidence {levelWord(levels.confidence).toLowerCase()}
           </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp4, marginTop: spacer.sp8 }}>
+            <Text style={[t.typography.label.md, { color: t.color.phase[phase].soft }]}>About this phase</Text>
+            <Icon name="chevron-right" size={t.dimension.widthHeight.wh16} color={t.color.phase[phase].soft} />
+          </View>
         </LinearGradient>
+        </Pressable>
         <View style={{ flexDirection: 'row', gap: spacer.sp8 }}>
           {(
             [
