@@ -7,5 +7,5 @@ export { LevelMeter, type LevelMeterProps } from './LevelMeter';
 export { MemoryPill } from './MemoryPill';
 export { PhaseTag, type PhaseTagProps } from './PhaseTag';
 export { RheaAvatar, type RheaAvatarProps } from './RheaAvatar';
-export { RheaNote, type RheaNoteProps } from './RheaNote';
+export { RheaNote, type RheaNoteProps, type RheaNoteReply } from './RheaNote';
 export { CalendarMonth, type CalendarMonthProps } from './CalendarMonth';

@@ -1,12 +1,11 @@
 import {
   Aura,
-  Chip,
   cycleDay,
   daysUntilNextPeriod,
   EventCard,
   forecast,
   IconButton,
-  LevelMeter,
+  levelWord,
   PhaseTag,
   phaseFor,
   RheaNote,
@@ -17,7 +16,7 @@ import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useChat } from '../../chat';
 import { formatDay, useProfile } from '../../profile';
-import { eventPlan, feelings, lineForToday, planRequest } from '../../rhea';
+import { eventPlan, lineForToday, planRequest } from '../../rhea';
 
 export default function TodayScreen() {
   const t = useTheme();
@@ -25,7 +24,7 @@ export default function TodayScreen() {
   const router = useRouter();
   const { name, cycle, events } = useProfile();
   const chat = useChat();
-  const { spacer, margin, container } = t.dimension;
+  const { spacer, margin } = t.dimension;
 
   const today = new Date();
   const day = cycleDay(today, cycle);
@@ -34,10 +33,17 @@ export default function TodayScreen() {
   const next = [...events].filter((e) => e.date >= today).sort((a, b) => +a.date - +b.date)[0];
   const nextPlan = next ? eventPlan(next, cycle) : null;
 
-  const feel = (label: string) => {
-    chat.send(`I feel ${label.toLowerCase()} today`);
+  // Answering Rhea's question sends it to the chat, where she replies.
+  const answer = (message: string) => {
+    chat.send(message);
     router.push('/rhea');
   };
+  const replies = [
+    { label: 'Teary', onPress: () => answer('I feel teary today') },
+    { label: 'Okay', onPress: () => answer("I'm okay today") },
+    { label: 'Strong', onPress: () => answer('I feel strong today') },
+    { label: 'Other…', onPress: () => router.push('/rhea') },
+  ];
 
   return (
     <View style={{ flex: 1, backgroundColor: t.color.surface.neutral.muted }}>
@@ -63,41 +69,12 @@ export default function TodayScreen() {
           </Text>
         </View>
 
-        <RheaNote text={lineForToday(phase, day, cycle)} onPress={() => router.push('/rhea')} />
+        <RheaNote text={lineForToday(phase, day, cycle)} question="How are you feeling?" replies={replies} onPress={() => router.push('/rhea')} />
 
-        <View style={{ gap: spacer.sp8 }}>
-          <Text style={[t.typography.label.md, { color: t.color.text.neutral.subtext }]}>How do you feel?</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacer.sp8 }}>
-            {feelings.map((f) => (
-              <Chip key={f.label} leading={f.emoji} label={f.label} onPress={() => feel(f.label)} />
-            ))}
-          </ScrollView>
-        </View>
-
-        <View
-          style={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            rowGap: spacer.sp12,
-            columnGap: spacer.sp16,
-            padding: container.paddingGap.cardMd,
-            borderRadius: t.radius.lg,
-            backgroundColor: t.color.surface.neutral.base,
-          }}
-        >
-          {(
-            [
-              ['Energy', levels.energy],
-              ['Confidence', levels.confidence],
-              ['Social', levels.social],
-              ['Focus', levels.focus],
-            ] as const
-          ).map(([label, value]) => (
-            <View key={label} style={{ flexBasis: '45%', flexGrow: 1 }}>
-              <LevelMeter label={label} value={value} />
-            </View>
-          ))}
-        </View>
+        <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
+          Energy {levelWord(levels.energy).toLowerCase()} · Confidence {levelWord(levels.confidence).toLowerCase()} · Focus{' '}
+          {levelWord(levels.focus).toLowerCase()}
+        </Text>
 
         {next && nextPlan && <EventCard meta={nextPlan.meta} title={next.title} plan={nextPlan.plan} onPress={() => router.push({ pathname: '/rhea', params: { first: planRequest(next) } })} />}
       </ScrollView>
