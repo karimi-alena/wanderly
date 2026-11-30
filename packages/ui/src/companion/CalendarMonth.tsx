@@ -47,7 +47,7 @@ function Day({
   const size = widthHeight.wh40;
   const fg = selected ? t.color.text.neutral.inverse : disabled ? t.color.text.neutral.disabled : t.color.text.neutral.body;
   return (
-    <View style={{ width: `${100 / 7}%`, alignItems: 'center', gap: spacer.sp2, paddingVertical: spacer.sp2 }}>
+    <View style={{ flex: 1, alignItems: 'center', gap: spacer.sp2, paddingVertical: spacer.sp2 }}>
       <Pressable
         role="button"
         aria-label={date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
@@ -59,8 +59,10 @@ function Day({
         {...focusProps}
         style={({ pressed }) => ({
           ...ringStyle,
-          width: size,
-          height: size,
+          // Shrinks to the cell on narrow phones, up to the 40pt circle.
+          width: '100%',
+          maxWidth: size,
+          aspectRatio: 1,
           borderRadius: t.radius.full,
           alignItems: 'center',
           justifyContent: 'center',
@@ -108,6 +110,14 @@ export function CalendarMonth({ selected, onSelect, minDate, maxDate, dot, marke
   const canGoForward = !max || month < new Date(max.getFullYear(), max.getMonth(), 1);
   const shift = (n: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + n, 1));
 
+  // Blanks before day 1, the days, then blanks to finish the last week.
+  const cells: (Date | null)[] = [
+    ...Array.from({ length: lead }, () => null),
+    ...Array.from({ length: daysInMonth }, (_, i) => new Date(month.getFullYear(), month.getMonth(), i + 1)),
+  ];
+  while (cells.length % 7) cells.push(null);
+  const weeks = Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
+
   return (
     <View style={{ gap: spacer.sp8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -123,31 +133,33 @@ export function CalendarMonth({ selected, onSelect, minDate, maxDate, dot, marke
       </View>
       <View style={{ flexDirection: 'row' }}>
         {WEEKDAYS.map((d, i) => (
-          <Text key={i} style={[t.typography.caption, { width: `${100 / 7}%`, textAlign: 'center', color: t.color.text.neutral.muted }]}>
+          <Text key={i} style={[t.typography.caption, { flex: 1, textAlign: 'center', color: t.color.text.neutral.muted }]}>
             {d}
           </Text>
         ))}
       </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-        {Array.from({ length: lead }, (_, i) => (
-          <View key={`b${i}`} style={{ width: `${100 / 7}%` }} />
-        ))}
-        {Array.from({ length: daysInMonth }, (_, i) => {
-          const date = new Date(month.getFullYear(), month.getMonth(), i + 1);
-          return (
-            <Day
-              key={i}
-              date={date}
-              selected={!!selected && sameDay(selected, date)}
-              today={sameDay(today, date)}
-              disabled={(!!min && date < min) || (!!max && date > max)}
-              dot={dot?.(date)}
-              marked={marked?.(date)}
-              onPress={() => onSelect(date)}
-            />
-          );
-        })}
-      </View>
+      {/* Explicit week rows of 7 equal cells: percentage widths can round past the row on
+          phones and push Sunday onto the next line. */}
+      {weeks.map((week, w) => (
+        <View key={w} style={{ flexDirection: 'row' }}>
+          {week.map((date, i) =>
+            date ? (
+              <Day
+                key={i}
+                date={date}
+                selected={!!selected && sameDay(selected, date)}
+                today={sameDay(today, date)}
+                disabled={(!!min && date < min) || (!!max && date > max)}
+                dot={dot?.(date)}
+                marked={marked?.(date)}
+                onPress={() => onSelect(date)}
+              />
+            ) : (
+              <View key={i} style={{ flex: 1 }} />
+            ),
+          )}
+        </View>
+      ))}
     </View>
   );
 }
