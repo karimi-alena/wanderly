@@ -1,4 +1,4 @@
-import { BottomSheet, Button, CalendarMonth, cycleDay, EventCard, forecast, Icon, Input, phaseFor, phases, useTheme } from '@wanderly/ui';
+import { BottomSheet, Button, CalendarMonth, cycleDay, EventCard, forecast, Input, phaseFor, phases, useTheme } from '@wanderly/ui';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
@@ -90,7 +90,6 @@ export default function PlanScreen() {
                 {s.dayN(day)} · {phaseName} · {s.levelLine(s.energy, level(levels.energy))}
               </Text>
             </View>
-            <Icon name="info" size={t.dimension.widthHeight.wh20} color={t.color.text.neutral.muted} />
           </Pressable>
           <View style={{ flexDirection: 'row', gap: spacer.sp8 }}>
             {(
