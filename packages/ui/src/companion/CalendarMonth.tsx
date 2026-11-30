@@ -14,6 +14,8 @@ export type CalendarMonthProps = {
   maxDate?: Date;
   /** Optional small dot under a day, e.g. the phase colour it falls in. */
   dot?: (date: Date) => string | undefined;
+  /** Days to highlight, e.g. ones with an event. */
+  marked?: (date: Date) => boolean;
   /** Month shown first; defaults to the selected day's month, else this month. */
   initialMonth?: Date;
 };
@@ -28,6 +30,7 @@ function Day({
   today,
   disabled,
   dot,
+  marked,
   onPress,
 }: {
   date: Date;
@@ -35,6 +38,7 @@ function Day({
   today: boolean;
   disabled: boolean;
   dot?: string;
+  marked?: boolean;
   onPress: () => void;
 }) {
   const t = useTheme();
@@ -48,6 +52,7 @@ function Day({
         role="button"
         aria-label={date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
         aria-selected={selected}
+        aria-description={marked ? 'Has a plan' : undefined}
         aria-disabled={disabled}
         disabled={disabled}
         onPress={onPress}
@@ -61,10 +66,18 @@ function Day({
           justifyContent: 'center',
           borderWidth: today && !selected ? t.borderWidth.thin : 0,
           borderColor: t.color.border.brand.active,
-          backgroundColor: selected ? t.color.surface.neutral.inverse : pressed ? t.color.surface.neutral.subtle : 'transparent',
+          backgroundColor: selected
+            ? t.color.surface.neutral.inverse
+            : marked
+              ? t.color.surface.brand.subtle
+              : pressed
+                ? t.color.surface.neutral.subtle
+                : 'transparent',
         })}
       >
-        <Text style={[t.typography.body.sm, { color: fg }]}>{date.getDate()}</Text>
+        <Text style={[marked && !selected ? t.typography.label.md : t.typography.body.sm, { color: marked && !selected ? t.color.text.brand.active : fg }]}>
+          {date.getDate()}
+        </Text>
       </Pressable>
       <View
         style={{
@@ -79,7 +92,7 @@ function Day({
 }
 
 /** Month-view date picker: month header with arrows, weekday row, and a grid of days. */
-export function CalendarMonth({ selected, onSelect, minDate, maxDate, dot, initialMonth }: CalendarMonthProps) {
+export function CalendarMonth({ selected, onSelect, minDate, maxDate, dot, marked, initialMonth }: CalendarMonthProps) {
   const t = useTheme();
   const { spacer } = t.dimension;
   const first = initialMonth ?? selected ?? new Date();
@@ -129,6 +142,7 @@ export function CalendarMonth({ selected, onSelect, minDate, maxDate, dot, initi
               today={sameDay(today, date)}
               disabled={(!!min && date < min) || (!!max && date > max)}
               dot={dot?.(date)}
+              marked={marked?.(date)}
               onPress={() => onSelect(date)}
             />
           );
