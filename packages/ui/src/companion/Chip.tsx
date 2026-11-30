@@ -1,7 +1,6 @@
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 import { useFocusRing } from '../effects';
 import { useTheme } from '../theme';
-import { Glass } from '../components/Glass';
 
 export type ChipProps = {
   label: string;
@@ -11,7 +10,7 @@ export type ChipProps = {
   onPress?: () => void;
 };
 
-/** Glass chip for feelings and quick replies. Selected chips turn light so the choice is obvious. */
+/** Chip for feelings and quick replies: a solid dark pill. Selected chips turn light so the choice is obvious. */
 export function Chip({ label, leading, selected = false, onPress }: ChipProps) {
   const t = useTheme();
   const { spacer } = t.dimension;
@@ -32,12 +31,15 @@ export function Chip({ label, leading, selected = false, onPress }: ChipProps) {
         paddingHorizontal: spacer.sp12 + spacer.sp2,
         paddingVertical: spacer.sp8,
         borderRadius: t.radius.full,
-        overflow: 'hidden',
-        opacity: pressed ? 0.8 : 1,
-        backgroundColor: selected ? t.color.surface.neutral.inverse : 'transparent',
+        borderWidth: t.borderWidth.thin,
+        borderColor: selected ? t.color.surface.neutral.inverse : t.color.border.neutral.base,
+        backgroundColor: selected
+          ? t.color.surface.neutral.inverse
+          : pressed
+            ? t.color.surface.neutral.subtle
+            : t.color.surface.neutral.base,
       })}
     >
-      {!selected && <Glass interactive pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: t.radius.full }]} />}
       {leading ? <Text style={t.typography.body.sm}>{leading}</Text> : null}
       <Text style={[t.typography.body.sm, { color: fg }]}>{label}</Text>
     </Pressable>

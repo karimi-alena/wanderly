@@ -2,7 +2,6 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Pressable, TextInput, View } from 'react-native';
 import { brandGradient } from '../effects';
 import { useTheme } from '../theme';
-import { Glass } from '../components/Glass';
 import { Icon } from '../components/Icon';
 
 export type ComposerProps = {
@@ -16,7 +15,7 @@ export type ComposerProps = {
   placeholder?: string;
 };
 
-/** Chat input on glass. The round button is the mic while empty and becomes Send once you type. */
+/** Chat input: a solid dark pill with a hairline. The round button is the mic while empty and becomes Send once you type. */
 export function Composer({
   value,
   onChangeText,
@@ -32,7 +31,18 @@ export function Composer({
   const hasText = value.trim().length > 0;
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp8 }}>
-      <Glass style={{ flex: 1, minHeight: size, borderRadius: t.radius.full, justifyContent: 'center', paddingHorizontal: spacer.sp16 }}>
+      <View
+        style={{
+          flex: 1,
+          minHeight: size,
+          borderRadius: t.radius.full,
+          justifyContent: 'center',
+          paddingHorizontal: spacer.sp16,
+          borderWidth: t.borderWidth.thin,
+          borderColor: t.color.border.neutral.base,
+          backgroundColor: t.color.surface.neutral.base,
+        }}
+      >
         <TextInput
           value={value}
           onChangeText={onChangeText}
@@ -50,7 +60,7 @@ export function Composer({
             outlineWidth: 0,
           }}
         />
-      </Glass>
+      </View>
       <Pressable
         role="button"
         aria-label={hasText ? 'Send' : 'Hold to record a voice message'}
