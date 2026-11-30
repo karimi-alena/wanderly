@@ -3,15 +3,17 @@ import {
   cycleDay,
   daysUntilNextPeriod,
   forecast,
+  Icon,
   IconButton,
   levelWord,
-  PhaseTag,
   phaseFor,
+  phaseNames,
   RheaNote,
   useTheme,
 } from '@wanderly/ui';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
-import { ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useChat } from '../../chat';
 import { formatDay, useProfile } from '../../profile';
@@ -23,7 +25,7 @@ export default function TodayScreen() {
   const router = useRouter();
   const { name, cycle } = useProfile();
   const chat = useChat();
-  const { spacer, margin } = t.dimension;
+  const { spacer, margin, container } = t.dimension;
 
   const today = new Date();
   const day = cycleDay(today, cycle);
@@ -56,25 +58,39 @@ export default function TodayScreen() {
           <IconButton glass icon="notifications" label="Reminders" />
         </View>
 
-        <View style={{ marginTop: spacer.sp24, gap: spacer.sp8 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' }}>
-            <Text role="heading" style={[t.typography.display.lg, { color: t.color.text.neutral.body }]}>Day {day}</Text>
-            <View style={{ marginBottom: spacer.sp8 }}>
-              <PhaseTag phase={phase} />
+        {/* Phase banner: today's phase in its colour, fading into the card colour. Opens the phases guide. */}
+        <Pressable
+          role="button"
+          aria-label={`Day ${day}, ${phaseNames[phase]} phase. About this phase`}
+          onPress={() => router.push({ pathname: '/phases', params: { phase } })}
+          style={{ marginTop: spacer.sp16 }}
+        >
+          <LinearGradient
+            colors={[t.color.phase[phase].tint, t.color.surface.neutral.base]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0.8, y: 1 }}
+            style={{ padding: container.paddingGap.cardLg, borderRadius: t.radius.lg, gap: spacer.sp4 }}
+          >
+            <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
+              Day {day} of {cycle.cycleLength} · next period in {daysUntilNextPeriod(today, cycle)} days
+            </Text>
+            <Text role="heading" style={[t.typography.heading.lg, { color: t.color.text.neutral.body }]}>
+              {phaseNames[phase]} phase
+            </Text>
+            <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
+              Energy {levelWord(levels.energy).toLowerCase()} · Confidence {levelWord(levels.confidence).toLowerCase()} · Focus{' '}
+              {levelWord(levels.focus).toLowerCase()}
+            </Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp4, marginTop: spacer.sp8 }}>
+              <Text style={[t.typography.label.md, { color: t.color.phase[phase].soft }]}>About this phase</Text>
+              <Icon name="chevron-right" size={t.dimension.widthHeight.wh16} color={t.color.phase[phase].soft} />
             </View>
-          </View>
-          <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
-            Next period in {daysUntilNextPeriod(today, cycle)} days · an estimate
-          </Text>
-        </View>
+          </LinearGradient>
+        </Pressable>
 
         {/* Rhea is the centre of Today; events live in Plan. */}
         <View style={{ flex: 1, justifyContent: 'center', gap: spacer.sp12, paddingVertical: spacer.sp24 }}>
           <RheaNote prominent text={lineForToday(phase, day, cycle)} question="How are you feeling?" replies={replies} />
-          <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext, textAlign: 'center' }]}>
-            Energy {levelWord(levels.energy).toLowerCase()} · Confidence {levelWord(levels.confidence).toLowerCase()} · Focus{' '}
-            {levelWord(levels.focus).toLowerCase()}
-          </Text>
         </View>
       </ScrollView>
     </View>

@@ -1,5 +1,4 @@
 import { Button, CalendarMonth, Icon, cycleDay, EventCard, forecast, Input, levelWord, phaseFor, phaseNames, useTheme } from '@wanderly/ui';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
@@ -76,28 +75,23 @@ export default function PlanScreen() {
 
       {/* The chosen day */}
       <View style={{ gap: spacer.sp12 }}>
-        {/* Phase banner: the day's phase in its colour, fading into the card colour. Opens the phases guide. */}
-        <Pressable role="button" aria-label={`About the ${phaseNames[phase]} phase`} onPress={() => openPhases(phase)}>
-        <LinearGradient
-          colors={[t.color.phase[phase].tint, t.color.surface.neutral.base]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 0.8, y: 1 }}
-          style={{ padding: container.paddingGap.cardLg, borderRadius: t.radius.lg, gap: spacer.sp4 }}
+        {/* The chosen day: date, cycle day and phase (the full phase banner lives on Today). */}
+        <Pressable
+          role="button"
+          aria-label={`${formatDay(selected)}, day ${day}, ${phaseNames[phase]} phase. About this phase`}
+          onPress={() => openPhases(phase)}
+          style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp8, marginTop: spacer.sp4 }}
         >
-          <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
-            {isoDate(selected) === isoDate(today) ? 'Today' : formatDay(selected)} · Day {day} of {cycle.cycleLength}
-          </Text>
-          <Text role="heading" style={[t.typography.heading.lg, { color: t.color.text.neutral.body }]}>
-            {phaseNames[phase]} phase
-          </Text>
-          <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
-            Energy {levelWord(levels.energy).toLowerCase()} · Confidence {levelWord(levels.confidence).toLowerCase()}
-          </Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp4, marginTop: spacer.sp8 }}>
-            <Text style={[t.typography.label.md, { color: t.color.phase[phase].soft }]}>About this phase</Text>
-            <Icon name="chevron-right" size={t.dimension.widthHeight.wh16} color={t.color.phase[phase].soft} />
+          <View style={{ width: spacer.sp8, height: spacer.sp8, borderRadius: t.radius.full, backgroundColor: t.color.phase[phase].solid }} />
+          <View style={{ flex: 1 }}>
+            <Text role="heading" style={[t.typography.heading.sm, { color: t.color.text.neutral.body }]}>
+              {isoDate(selected) === isoDate(today) ? 'Today' : formatDay(selected)}
+            </Text>
+            <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
+              Day {day} · {phaseNames[phase]} phase · Energy {levelWord(levels.energy).toLowerCase()}
+            </Text>
           </View>
-        </LinearGradient>
+          <Icon name="info" size={t.dimension.widthHeight.wh20} color={t.color.text.neutral.muted} />
         </Pressable>
         <View style={{ flexDirection: 'row', gap: spacer.sp8 }}>
           {(
