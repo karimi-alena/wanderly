@@ -4,6 +4,14 @@ import { useFocusRing } from '../effects';
 import { useTheme } from '../theme';
 import { IconButton } from '../components/IconButton';
 
+/** A soft background behind a day. Neighbouring days with the same band join into one span. */
+export type CalendarBand = {
+  /** Background colour of the span, e.g. a phase tint. */
+  color: string;
+  /** Optional colour for the day number, to make some days stand out (e.g. period days). */
+  textColor?: string;
+};
+
 export type CalendarMonthProps = {
   /** The chosen day, shown filled. */
   selected?: Date | null;
@@ -12,9 +20,9 @@ export type CalendarMonthProps = {
   minDate?: Date;
   /** Days after this can't be picked (e.g. today, for a past period). */
   maxDate?: Date;
-  /** Optional small dot under a day, e.g. the phase colour it falls in. */
-  dot?: (date: Date) => string | undefined;
-  /** Days to highlight, e.g. ones with an event. */
+  /** Background band per day, e.g. the phase it falls in. Same-colour neighbours join up. */
+  band?: (date: Date) => CalendarBand | undefined;
+  /** Days with something on them (an event); they get a small dot under the number. */
   marked?: (date: Date) => boolean;
   /** Month shown first; defaults to the selected day's month, else this month. */
   initialMonth?: Date;
@@ -29,7 +37,9 @@ function Day({
   selected,
   today,
   disabled,
-  dot,
+  band,
+  joinLeft,
+  joinRight,
   marked,
   onPress,
 }: {
@@ -37,22 +47,42 @@ function Day({
   selected: boolean;
   today: boolean;
   disabled: boolean;
-  dot?: string;
-  marked?: boolean;
+  band?: CalendarBand;
+  joinLeft: boolean;
+  joinRight: boolean;
+  marked: boolean;
   onPress: () => void;
 }) {
   const t = useTheme();
   const { widthHeight, spacer } = t.dimension;
   const { focusProps, ringStyle } = useFocusRing(t);
   const size = widthHeight.wh40;
-  const fg = selected ? t.color.text.neutral.inverse : disabled ? t.color.text.neutral.disabled : t.color.text.neutral.body;
+  const round = t.radius.full;
+  const fg = selected
+    ? t.color.text.neutral.inverse
+    : disabled
+      ? t.color.text.neutral.disabled
+      : (band?.textColor ?? t.color.text.neutral.body);
   return (
-    <View style={{ flex: 1, alignItems: 'center', gap: spacer.sp2, paddingVertical: spacer.sp2 }}>
+    <View
+      style={{
+        flex: 1,
+        height: size,
+        marginVertical: spacer.sp2,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: band && !disabled ? band.color : 'transparent',
+        // Rounded ends where the span starts and stops; flat where it continues.
+        borderTopLeftRadius: joinLeft ? 0 : round,
+        borderBottomLeftRadius: joinLeft ? 0 : round,
+        borderTopRightRadius: joinRight ? 0 : round,
+        borderBottomRightRadius: joinRight ? 0 : round,
+      }}
+    >
       <Pressable
         role="button"
-        aria-label={date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+        aria-label={`${date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}${marked ? ', has an event' : ''}`}
         aria-selected={selected}
-        aria-description={marked ? 'Has a plan' : undefined}
         aria-disabled={disabled}
         disabled={disabled}
         onPress={onPress}
@@ -60,7 +90,7 @@ function Day({
         style={({ pressed }) => ({
           ...ringStyle,
           // Shrinks to the cell on narrow phones, up to the 40pt circle.
-          width: '100%',
+          height: '100%',
           maxWidth: size,
           aspectRatio: 1,
           borderRadius: t.radius.full,
@@ -68,33 +98,29 @@ function Day({
           justifyContent: 'center',
           borderWidth: today && !selected ? t.borderWidth.thin : 0,
           borderColor: t.color.border.brand.active,
-          backgroundColor: selected
-            ? t.color.surface.neutral.inverse
-            : marked
-              ? t.color.surface.brand.subtle
-              : pressed
-                ? t.color.surface.neutral.subtle
-                : 'transparent',
+          backgroundColor: selected ? t.color.surface.neutral.inverse : pressed ? t.color.surface.neutral.subtle : 'transparent',
         })}
       >
-        <Text style={[marked && !selected ? t.typography.label.md : t.typography.body.sm, { color: marked && !selected ? t.color.text.brand.active : fg }]}>
-          {date.getDate()}
-        </Text>
+        <Text style={[band?.textColor && !selected ? t.typography.label.md : t.typography.body.sm, { color: fg }]}>{date.getDate()}</Text>
+        {marked && (
+          <View
+            style={{
+              position: 'absolute',
+              bottom: spacer.sp4,
+              width: spacer.sp4,
+              height: spacer.sp4,
+              borderRadius: t.radius.full,
+              backgroundColor: selected ? t.color.text.neutral.inverse : t.color.text.neutral.body,
+            }}
+          />
+        )}
       </Pressable>
-      <View
-        style={{
-          width: spacer.sp4,
-          height: spacer.sp4,
-          borderRadius: t.radius.full,
-          backgroundColor: dot && !disabled ? dot : 'transparent',
-        }}
-      />
     </View>
   );
 }
 
-/** Month-view date picker: month header with arrows, weekday row, and a grid of days. */
-export function CalendarMonth({ selected, onSelect, minDate, maxDate, dot, marked, initialMonth }: CalendarMonthProps) {
+/** Month-view date picker: month header with arrows, weekday row, and week rows of days. */
+export function CalendarMonth({ selected, onSelect, minDate, maxDate, band, marked, initialMonth }: CalendarMonthProps) {
   const t = useTheme();
   const { spacer } = t.dimension;
   const first = initialMonth ?? selected ?? new Date();
@@ -109,6 +135,8 @@ export function CalendarMonth({ selected, onSelect, minDate, maxDate, dot, marke
   const canGoBack = !min || month > new Date(min.getFullYear(), min.getMonth(), 1);
   const canGoForward = !max || month < new Date(max.getFullYear(), max.getMonth(), 1);
   const shift = (n: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + n, 1));
+  const isDisabled = (d: Date) => (!!min && d < min) || (!!max && d > max);
+  const bandOf = (d: Date | null) => (d && !isDisabled(d) ? band?.(d) : undefined);
 
   // Blanks before day 1, the days, then blanks to finish the last week.
   const cells: (Date | null)[] = [
@@ -140,26 +168,31 @@ export function CalendarMonth({ selected, onSelect, minDate, maxDate, dot, marke
       </View>
       {/* Explicit week rows of 7 equal cells: percentage widths can round past the row on
           phones and push Sunday onto the next line. */}
-      {weeks.map((week, w) => (
-        <View key={w} style={{ flexDirection: 'row' }}>
-          {week.map((date, i) =>
-            date ? (
-              <Day
-                key={i}
-                date={date}
-                selected={!!selected && sameDay(selected, date)}
-                today={sameDay(today, date)}
-                disabled={(!!min && date < min) || (!!max && date > max)}
-                dot={dot?.(date)}
-                marked={marked?.(date)}
-                onPress={() => onSelect(date)}
-              />
-            ) : (
-              <View key={i} style={{ flex: 1 }} />
-            ),
-          )}
-        </View>
-      ))}
+      <View>
+        {weeks.map((week, w) => (
+          <View key={w} style={{ flexDirection: 'row' }}>
+            {week.map((date, i) => {
+              if (!date) return <View key={i} style={{ flex: 1 }} />;
+              const b = bandOf(date);
+              const same = (other: Date | null) => !!b && bandOf(other)?.color === b.color;
+              return (
+                <Day
+                  key={i}
+                  date={date}
+                  selected={!!selected && sameDay(selected, date)}
+                  today={sameDay(today, date)}
+                  disabled={isDisabled(date)}
+                  band={b}
+                  joinLeft={i > 0 && same(week[i - 1])}
+                  joinRight={i < 6 && same(week[i + 1])}
+                  marked={!!marked?.(date)}
+                  onPress={() => onSelect(date)}
+                />
+              );
+            })}
+          </View>
+        ))}
+      </View>
     </View>
   );
 }

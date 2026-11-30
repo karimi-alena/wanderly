@@ -8,7 +8,6 @@ import {
   cycleDay,
   IconButton,
   Input,
-  phaseFor,
   RheaAvatar,
   Stepper,
   useTheme,
@@ -18,6 +17,7 @@ import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { phaseBand } from '../calendar';
 import { formatShort, useProfile } from '../profile';
 
 const STEPS = ['welcome', 'name', 'period', 'lengths', 'coming-up', 'privacy'] as const;
@@ -137,7 +137,7 @@ export default function OnboardingScreen() {
     content = (
       <View style={{ gap: spacer.sp16 }}>
         {title('Anything big coming up?')}
-        {body("A wedding, a trip, a big work day? Add it and I'll plan around your energy. The dots show which phase each day falls in.")}
+        {body("A wedding, a trip, a big work day? Add it and I'll plan around your energy. The colours show which phase each day falls in.")}
         {events.length > 0 && (
           <View style={{ gap: spacer.sp8 }}>
             {events.map((e, i) => (
@@ -168,7 +168,7 @@ export default function OnboardingScreen() {
           selected={eventDate}
           onSelect={setEventDate}
           minDate={today}
-          dot={(d) => t.color.phase[phaseFor(cycleDay(d, cycle), cycle)].solid}
+          band={phaseBand(t, cycle)}
         />
         <Button
           variant="secondary"

@@ -4,6 +4,7 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { phaseBand, phaseBandColor } from '../../calendar';
 import { formatDay, isoDate, useProfile } from '../../profile';
 import { dayGuide, eventPlan, planRequest } from '../../rhea';
 
@@ -54,14 +55,14 @@ export default function PlanScreen() {
         <CalendarMonth
           selected={selected}
           onSelect={setSelected}
-          dot={(d) => t.color.phase[phaseFor(cycleDay(d, cycle), cycle)].solid}
+          band={phaseBand(t, cycle)}
           marked={hasEvent}
         />
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacer.sp12, marginTop: spacer.sp8 }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacer.sp8, marginTop: spacer.sp12 }}>
           {(['menstrual', 'follicular', 'ovulatory', 'luteal'] as const).map((p) => (
             <View key={p} style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp4 }}>
-              <View style={{ width: spacer.sp6, height: spacer.sp6, borderRadius: t.radius.full, backgroundColor: t.color.phase[p].solid }} />
-              <Text style={[t.typography.caption, { color: t.color.text.neutral.muted }]}>{p[0].toUpperCase() + p.slice(1)}</Text>
+              <View style={{ width: spacer.sp12, height: spacer.sp8, borderRadius: t.radius.full, backgroundColor: phaseBandColor(t, p) }} />
+              <Text style={[t.typography.caption, { color: t.color.text.neutral.subtext }]}>{p[0].toUpperCase() + p.slice(1)}</Text>
             </View>
           ))}
         </View>
