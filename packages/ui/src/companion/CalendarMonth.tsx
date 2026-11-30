@@ -1,0 +1,133 @@
+import { useState } from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { useFocusRing } from '../effects';
+import { useTheme } from '../theme';
+import { IconButton } from '../components/IconButton';
+
+export type CalendarMonthProps = {
+  /** The chosen day, shown filled. */
+  selected?: Date | null;
+  onSelect: (date: Date) => void;
+  /** Days before this can't be picked (e.g. today, for upcoming events). */
+  minDate?: Date;
+  /** Optional small dot under a day, e.g. the phase colour it falls in. */
+  dot?: (date: Date) => string | undefined;
+  /** Month shown first; defaults to the selected day's month, else this month. */
+  initialMonth?: Date;
+};
+
+const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const sameDay = (a: Date, b: Date) => +startOfDay(a) === +startOfDay(b);
+
+function Day({
+  date,
+  selected,
+  today,
+  disabled,
+  dot,
+  onPress,
+}: {
+  date: Date;
+  selected: boolean;
+  today: boolean;
+  disabled: boolean;
+  dot?: string;
+  onPress: () => void;
+}) {
+  const t = useTheme();
+  const { widthHeight, spacer } = t.dimension;
+  const { focusProps, ringStyle } = useFocusRing(t);
+  const size = widthHeight.wh40;
+  const fg = selected ? t.color.text.neutral.inverse : disabled ? t.color.text.neutral.disabled : t.color.text.neutral.body;
+  return (
+    <View style={{ width: `${100 / 7}%`, alignItems: 'center', gap: spacer.sp2, paddingVertical: spacer.sp2 }}>
+      <Pressable
+        role="button"
+        aria-label={date.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
+        aria-selected={selected}
+        aria-disabled={disabled}
+        disabled={disabled}
+        onPress={onPress}
+        {...focusProps}
+        style={({ pressed }) => ({
+          ...ringStyle,
+          width: size,
+          height: size,
+          borderRadius: t.radius.full,
+          alignItems: 'center',
+          justifyContent: 'center',
+          borderWidth: today && !selected ? t.borderWidth.thin : 0,
+          borderColor: t.color.border.brand.active,
+          backgroundColor: selected ? t.color.surface.neutral.inverse : pressed ? t.color.surface.neutral.subtle : 'transparent',
+        })}
+      >
+        <Text style={[t.typography.body.sm, { color: fg }]}>{date.getDate()}</Text>
+      </Pressable>
+      <View
+        style={{
+          width: spacer.sp4,
+          height: spacer.sp4,
+          borderRadius: t.radius.full,
+          backgroundColor: dot && !disabled ? dot : 'transparent',
+        }}
+      />
+    </View>
+  );
+}
+
+/** Month-view date picker: month header with arrows, weekday row, and a grid of days. */
+export function CalendarMonth({ selected, onSelect, minDate, dot, initialMonth }: CalendarMonthProps) {
+  const t = useTheme();
+  const { spacer } = t.dimension;
+  const first = initialMonth ?? selected ?? new Date();
+  const [month, setMonth] = useState(new Date(first.getFullYear(), first.getMonth(), 1));
+  const today = new Date();
+
+  const daysInMonth = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  // Monday-first weeks: blanks before day 1.
+  const lead = (month.getDay() + 6) % 7;
+  const min = minDate ? startOfDay(minDate) : null;
+  const canGoBack = !min || month > new Date(min.getFullYear(), min.getMonth(), 1);
+  const shift = (n: number) => setMonth(new Date(month.getFullYear(), month.getMonth() + n, 1));
+
+  return (
+    <View style={{ gap: spacer.sp8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <Text role="heading" style={[t.typography.heading.sm, { flex: 1, color: t.color.text.neutral.body }]}>
+          {month.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+        </Text>
+        <View style={{ opacity: canGoBack ? 1 : 0.3 }} pointerEvents={canGoBack ? 'auto' : 'none'}>
+          <IconButton icon="chevron-left" label="Previous month" onPress={() => shift(-1)} />
+        </View>
+        <IconButton icon="chevron-right" label="Next month" onPress={() => shift(1)} />
+      </View>
+      <View style={{ flexDirection: 'row' }}>
+        {WEEKDAYS.map((d, i) => (
+          <Text key={i} style={[t.typography.caption, { width: `${100 / 7}%`, textAlign: 'center', color: t.color.text.neutral.muted }]}>
+            {d}
+          </Text>
+        ))}
+      </View>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+        {Array.from({ length: lead }, (_, i) => (
+          <View key={`b${i}`} style={{ width: `${100 / 7}%` }} />
+        ))}
+        {Array.from({ length: daysInMonth }, (_, i) => {
+          const date = new Date(month.getFullYear(), month.getMonth(), i + 1);
+          return (
+            <Day
+              key={i}
+              date={date}
+              selected={!!selected && sameDay(selected, date)}
+              today={sameDay(today, date)}
+              disabled={!!min && date < min}
+              dot={dot?.(date)}
+              onPress={() => onSelect(date)}
+            />
+          );
+        })}
+      </View>
+    </View>
+  );
+}

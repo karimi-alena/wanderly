@@ -84,8 +84,9 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
       if (!s) return s;
       const key = label.trim().toLowerCase();
       if (date) {
-        const existing = s.events.find((e) => e.title.toLowerCase() === key);
-        // Same event again: keep it, but take Rhea's newer plan.
+        const sameDay = (e: ImportantEvent) => isoDate(e.date) === isoDate(date);
+        // Same event again (same name, or the one already on that day): keep it, take Rhea's newer plan.
+        const existing = s.events.find((e) => e.title.toLowerCase() === key) ?? s.events.find(sameDay);
         if (existing) {
           return plan ? { ...s, events: s.events.map((e) => (e === existing ? { ...e, plan } : e)) } : s;
         }

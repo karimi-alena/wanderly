@@ -8,3 +8,4 @@ export { MemoryPill } from './MemoryPill';
 export { PhaseTag, type PhaseTagProps } from './PhaseTag';
 export { RheaAvatar, type RheaAvatarProps } from './RheaAvatar';
 export { RheaNote, type RheaNoteProps } from './RheaNote';
+export { CalendarMonth, type CalendarMonthProps } from './CalendarMonth';

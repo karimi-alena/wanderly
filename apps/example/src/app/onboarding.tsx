@@ -1,9 +1,24 @@
-import { addDays, Aura, Button, Checkbox, Chip, IconButton, Input, RheaAvatar, Stepper, useTheme } from '@wanderly/ui';
+import {
+  addDays,
+  Aura,
+  Button,
+  CalendarMonth,
+  Checkbox,
+  Chip,
+  cycleDay,
+  IconButton,
+  Input,
+  phaseFor,
+  RheaAvatar,
+  Stepper,
+  useTheme,
+  type CycleSettings,
+} from '@wanderly/ui';
 import { useRouter } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useProfile } from '../profile';
+import { formatShort, useProfile } from '../profile';
 
 const STEPS = ['welcome', 'name', 'period', 'lengths', 'coming-up', 'privacy'] as const;
 type Step = (typeof STEPS)[number];
@@ -29,7 +44,9 @@ export default function OnboardingScreen() {
   const [unsure, setUnsure] = useState(false);
   const [periodLength, setPeriodLength] = useState(5);
   const [cycleLength, setCycleLength] = useState(28);
-  const [comingUp, setComingUp] = useState('');
+  const [eventTitle, setEventTitle] = useState('');
+  const [eventDate, setEventDate] = useState<Date | null>(null);
+  const [events, setEvents] = useState<{ title: string; date: Date }[]>([]);
   const [agreed, setAgreed] = useState(false);
 
   const index = STEPS.indexOf(step);
@@ -39,18 +56,24 @@ export default function OnboardingScreen() {
   const canContinue =
     step === 'name' ? name.trim().length > 0 : step === 'period' ? !!start || unsure : step === 'privacy' ? agreed : true;
 
+  const lastPeriodStart = unsure || !start ? addDays(today, -UNSURE_DAYS_AGO) : start;
+  const cycle: CycleSettings = { lastPeriodStart, cycleLength, periodLength };
+
+  const addEvent = () => {
+    if (!eventTitle.trim() || !eventDate) return;
+    setEvents((list) => [...list, { title: eventTitle.trim(), date: eventDate }].sort((a, b) => +a.date - +b.date));
+    setEventTitle('');
+    setEventDate(null);
+  };
+
   const finish = () => {
-    profile.complete({
-      name,
-      lastPeriodStart: unsure || !start ? addDays(today, -UNSURE_DAYS_AGO) : start,
-      estimatedStart: unsure || !start,
-      periodLength,
-      cycleLength,
-    });
-    const first = comingUp.trim();
-    // With something coming up, land in the chat so Rhea can save it and plan around it.
-    if (first) router.replace({ pathname: '/rhea', params: { first } });
-    else router.replace('/');
+    profile.complete({ name, lastPeriodStart, estimatedStart: unsure || !start, periodLength, cycleLength });
+    // Save the events right away, then land in the chat so Rhea writes a plan for each.
+    for (const e of events) profile.remember(e.title, e.date);
+    if (events.length) {
+      const list = events.map((e) => `${e.title} on ${formatShort(e.date)}`).join(', ');
+      router.replace({ pathname: '/rhea', params: { first: `Coming up: ${list}` } });
+    } else router.replace('/');
   };
   const next = () => (index === STEPS.length - 1 ? finish() : setStep(STEPS[index + 1]));
   const back = () => setStep(STEPS[Math.max(0, index - 1)]);
@@ -119,14 +142,45 @@ export default function OnboardingScreen() {
     content = (
       <View style={{ gap: spacer.sp16 }}>
         {title('Anything big coming up?')}
-        {body("A wedding, a trip, a big work day? Tell me and I'll remember it and plan around your energy.")}
-        <Input
-          label="Coming up"
-          value={comingUp}
-          onChangeText={setComingUp}
-          placeholder="My best friend's wedding on 19 December"
-          hint="Optional. You can always tell me later."
-          multiline
+        {body("A wedding, a trip, a big work day? Add it and I'll plan around your energy. The dots show which phase each day falls in.")}
+        {events.length > 0 && (
+          <View style={{ gap: spacer.sp8 }}>
+            {events.map((e, i) => (
+              <View
+                key={`${e.title}-${+e.date}`}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: spacer.sp12,
+                  paddingLeft: spacer.sp16,
+                  borderRadius: t.radius.lg,
+                  backgroundColor: t.color.surface.neutral.base,
+                }}
+              >
+                <View style={{ flex: 1, paddingVertical: spacer.sp12 }}>
+                  <Text style={[t.typography.body.md, { color: t.color.text.neutral.body }]}>{e.title}</Text>
+                  <Text style={[t.typography.caption, { color: t.color.text.neutral.subtext }]}>
+                    {formatShort(e.date)} · Day {cycleDay(e.date, cycle)}
+                  </Text>
+                </View>
+                <IconButton icon="close" label={`Remove ${e.title}`} onPress={() => setEvents((l) => l.filter((_, j) => j !== i))} />
+              </View>
+            ))}
+          </View>
+        )}
+        <Input label="What's happening?" value={eventTitle} onChangeText={setEventTitle} placeholder="Anna's wedding" />
+        <CalendarMonth
+          selected={eventDate}
+          onSelect={setEventDate}
+          minDate={today}
+          dot={(d) => t.color.phase[phaseFor(cycleDay(d, cycle), cycle)].solid}
+        />
+        <Button
+          variant="secondary"
+          fullWidth
+          label={eventDate ? `Add for ${formatShort(eventDate)}` : 'Pick a day to add it'}
+          disabled={!eventTitle.trim() || !eventDate}
+          onPress={addEvent}
         />
       </View>
     );
@@ -170,7 +224,7 @@ export default function OnboardingScreen() {
         <Button
           size="large"
           fullWidth
-          label={step === 'welcome' ? "Let's begin" : step === 'privacy' ? 'Start with Rhea' : step === 'coming-up' && !comingUp.trim() ? 'Skip for now' : 'Continue'}
+          label={step === 'welcome' ? "Let's begin" : step === 'privacy' ? 'Start with Rhea' : step === 'coming-up' && !events.length ? 'Skip for now' : 'Continue'}
           disabled={!canContinue}
           onPress={next}
         />
