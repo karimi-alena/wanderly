@@ -1,24 +1,37 @@
-import { Button, CalendarMonth, cycleDay, EventCard, forecast, LevelMeter, PhaseTag, phaseFor, useTheme } from '@wanderly/ui';
+import { Button, CalendarMonth, cycleDay, EventCard, forecast, Input, levelWord, phaseFor, phaseNames, useTheme } from '@wanderly/ui';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { formatDay, isoDate, useProfile } from '../../profile';
-import { eventPlan, planRequest } from '../../rhea';
+import { dayGuide, eventPlan, planRequest } from '../../rhea';
 
 /** Plan: a month calendar with phase dots and your events, the chosen day's forecast, and what's coming up. */
 export default function PlanScreen() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
-  const { cycle, events } = useProfile();
+  const { cycle, events, remember } = useProfile();
   const router = useRouter();
   const { spacer, margin, container } = t.dimension;
   const today = new Date();
   const [selected, setSelected] = useState(today);
+  const [adding, setAdding] = useState(false);
+  const [newTitle, setNewTitle] = useState('');
+  const closeForm = () => {
+    setAdding(false);
+    setNewTitle('');
+  };
+  const saveEvent = () => {
+    if (!newTitle.trim()) return;
+    remember(newTitle.trim(), selected);
+    closeForm();
+  };
 
   const day = cycleDay(selected, cycle);
   const phase = phaseFor(day, cycle);
   const levels = forecast(day, cycle);
+  const guide = dayGuide(day, cycle);
   const onDay = events.filter((e) => isoDate(e.date) === isoDate(selected));
   const upcoming = [...events]
     // The chosen day's events are already shown above.
@@ -56,32 +69,66 @@ export default function PlanScreen() {
 
       {/* The chosen day */}
       <View style={{ gap: spacer.sp12 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacer.sp8 }}>
-          <Text style={[t.typography.heading.sm, { flex: 1, color: t.color.text.neutral.body }]}>
-            {isoDate(selected) === isoDate(today) ? 'Today' : formatDay(selected)}
+        {/* Phase banner: the day's phase in its colour, fading into the card colour. */}
+        <LinearGradient
+          colors={[t.color.phase[phase].tint, t.color.surface.neutral.base]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0.8, y: 1 }}
+          style={{ padding: container.paddingGap.cardLg, borderRadius: t.radius.lg, gap: spacer.sp4 }}
+        >
+          <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
+            {isoDate(selected) === isoDate(today) ? 'Today' : formatDay(selected)} · Day {day} of {cycle.cycleLength}
           </Text>
-          <PhaseTag phase={phase} label={`Day ${day} · ${phase[0].toUpperCase() + phase.slice(1)}`} />
-        </View>
-        <View style={{ flexDirection: 'row', gap: spacer.sp16 }}>
-          <View style={{ flex: 1 }}>
-            <LevelMeter label="Energy" value={levels.energy} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <LevelMeter label="Confidence" value={levels.confidence} />
-          </View>
+          <Text role="heading" style={[t.typography.heading.lg, { color: t.color.text.neutral.body }]}>
+            {phaseNames[phase]} phase
+          </Text>
+          <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>
+            Energy {levelWord(levels.energy).toLowerCase()} · Confidence {levelWord(levels.confidence).toLowerCase()}
+          </Text>
+        </LinearGradient>
+        <View style={{ flexDirection: 'row', gap: spacer.sp8 }}>
+          {(
+            [
+              ['Good for', guide.goodFor],
+              ['Go easy on', guide.goEasyOn],
+            ] as const
+          ).map(([label, items]) => (
+            <View key={label} style={{ flex: 1, gap: spacer.sp6, padding: container.paddingGap.cardMd, borderRadius: t.radius.lg, backgroundColor: t.color.surface.neutral.base }}>
+              <Text style={[t.typography.caption, { color: t.color.text.neutral.muted }]}>{label}</Text>
+              {items.map((item) => (
+                <Text key={item} style={[t.typography.body.sm, { color: t.color.text.neutral.body }]}>
+                  {item}
+                </Text>
+              ))}
+            </View>
+          ))}
         </View>
         {onDay.map((e) => {
           const p = eventPlan(e, cycle);
           return <EventCard key={e.id} meta={p.meta} title={e.title} plan={p.plan} onPress={() => askRhea(planRequest(e))} />;
         })}
-        {onDay.length === 0 && (
-          <Button
-            variant="secondary"
-            fullWidth
-            icon="plus"
-            label="Plan something for this day"
-            onPress={() => askRhea(`I'd like to plan something on ${formatDay(selected)}`)}
-          />
+        {adding ? (
+          <View style={{ gap: spacer.sp12 }}>
+            <Input
+              label={`New event on ${formatDay(selected)}`}
+              value={newTitle}
+              onChangeText={setNewTitle}
+              placeholder="Dinner with Anna"
+              autoFocus
+              returnKeyType="done"
+              onSubmitEditing={saveEvent}
+            />
+            <View style={{ flexDirection: 'row', gap: spacer.sp8 }}>
+              <View style={{ flex: 1 }}>
+                <Button variant="ghost" fullWidth label="Cancel" onPress={closeForm} />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Button fullWidth label="Save event" disabled={!newTitle.trim()} onPress={saveEvent} />
+              </View>
+            </View>
+          </View>
+        ) : (
+          <Button fullWidth icon="plus" label="Add a new event" onPress={() => setAdding(true)} />
         )}
       </View>
 

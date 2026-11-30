@@ -77,3 +77,22 @@ export function replyTo(message: string, cycle: CycleSettings, events: Important
   if (/listen/.test(m)) return [{ text: "I'm here. Tell me everything, no fixing unless you want it." }];
   return [{ text: "I hear you. Tell me a bit more? I'm here." }];
 }
+
+export type DayGuide = { goodFor: string[]; goEasyOn: string[] };
+
+/**
+ * What tends to suit each part of the cycle. General guidance for the Plan banner; Rhea's chat
+ * personalises it. The late luteal days (the week before a period) get their own, softer list.
+ */
+export function dayGuide(day: number, cycle: CycleSettings): DayGuide {
+  const phase = phaseFor(day, cycle);
+  if (phase === 'menstrual')
+    return { goodFor: ['Rest and early nights', 'Admin and planning', 'Gentle walks or yoga'], goEasyOn: ['Big social plans', 'Hard workouts', 'Tough conversations'] };
+  if (phase === 'follicular')
+    return { goodFor: ['Starting new things', 'Learning and ideas', 'Trying a new workout'], goEasyOn: ['Overbooking your week', 'Skipping rest days'] };
+  if (phase === 'ovulatory')
+    return { goodFor: ['Presentations, interviews', 'Dates and parties', 'Hard conversations'], goEasyOn: ['Saying yes to everything', 'Skimping on sleep'] };
+  return day > cycle.cycleLength - 7
+    ? { goodFor: ['Cosy nights in', 'Gentle movement', 'Wrapping things up'], goEasyOn: ['Big decisions', 'Crowded events', 'Hard workouts'] }
+    : { goodFor: ['Finishing tasks', 'Deep focus work', 'Organising'], goEasyOn: ['Last-minute plans', 'Packed evenings'] };
+}
