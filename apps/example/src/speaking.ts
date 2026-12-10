@@ -54,7 +54,7 @@ export function useSpeakingMode() {
   const listen = useCallback(async () => {
     if (!alive.current) return;
     try {
-      console.warn('[speaking] starting the microphone');
+      console.log('[speaking] starting the microphone');
       const { granted } = await withTimeout(requestRecordingPermissionsAsync(), 30_000, 'mic permission never answered');
       if (!granted) return setState('denied');
       await withTimeout(setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true }), 5_000, 'audio mode hung');
@@ -65,7 +65,7 @@ export function useSpeakingMode() {
       return setState('denied');
     }
     turn.current = { startedAt: Date.now(), spoke: false, lastLoud: Date.now() };
-    console.warn('[speaking] listening');
+    console.log('[speaking] listening');
     setState('listening');
     clearTimer();
     timer.current = setInterval(() => {
@@ -92,7 +92,7 @@ export function useSpeakingMode() {
       if (!alive.current) return;
       if (!text) return listen();
       setState('speaking');
-      console.warn('[speaking] speaking', text.length, 'chars');
+      console.log('[speaking] speaking', text.length, 'chars');
       try {
         // Recording mode would play through the quiet earpiece on iPhone.
         await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
@@ -135,7 +135,7 @@ export function useSpeakingMode() {
     const uri = recorder.uri;
     if (!uri || (!turn.current.spoke && !manualRef.current)) return listen();
     setState('thinking');
-    console.warn('[speaking] turn ended after', seconds.toFixed(1), 's, transcribing');
+    console.log('[speaking] turn ended after', seconds.toFixed(1), 's, transcribing');
     let said = '';
     try {
       said = (await transcribeVoice(uri, lang)).trim();
@@ -145,7 +145,7 @@ export function useSpeakingMode() {
       return listen();
     }
     if (!alive.current) return;
-    console.warn('[speaking] heard:', said || '(nothing)');
+    console.log('[speaking] heard:', said || '(nothing)');
     if (!said) {
       setNote('notHeard');
       return listen();
@@ -153,7 +153,7 @@ export function useSpeakingMode() {
     setNote(null);
     setHeard(said);
     const reply = await talkRef.current(said, seconds);
-    console.warn('[speaking] reply:', reply ? `${reply.length} chars` : '(none)');
+    console.log('[speaking] reply:', reply ? `${reply.length} chars` : '(none)');
     speak(reply);
   }, [recorder, lang, listen, speak]);
   finishRef.current = finishTurn;

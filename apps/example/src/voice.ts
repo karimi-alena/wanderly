@@ -29,7 +29,7 @@ export function useVoiceRecorder() {
     setProblem(null);
     starting.current = (async () => {
       try {
-        console.warn('[voice] asking for the microphone');
+        console.log('[voice] asking for the microphone');
         const { granted } = await withTimeout(requestRecordingPermissionsAsync(), 30_000, 'mic permission never answered');
         if (!granted) {
           setProblem('denied');
@@ -39,7 +39,7 @@ export function useVoiceRecorder() {
         await withTimeout(recorder.prepareToRecordAsync(), 5_000, 'prepareToRecord hung');
         recorder.record();
         startedAt.current = Date.now();
-        console.warn('[voice] recording');
+        console.log('[voice] recording');
         setRecording(true);
         return true;
       } catch (e) {
@@ -57,7 +57,7 @@ export function useVoiceRecorder() {
     setRecording(false);
     try {
       await withTimeout(recorder.stop(), 5_000, 'stop hung');
-      console.warn('[voice] stopped', recorder.uri);
+      console.log('[voice] stopped', recorder.uri);
     } catch (e) {
       console.warn('Could not stop recording', e);
       setProblem('failed');

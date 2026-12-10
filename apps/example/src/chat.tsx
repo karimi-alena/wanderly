@@ -128,7 +128,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         } catch (e) {
           console.warn('Voice transcription failed:', e);
         }
-        console.warn('[voice] heard:', transcript || '(nothing)');
+        console.log('[voice] heard:', transcript || '(nothing)');
         if (!transcript) {
           setThinking(false);
           setMessages((m) => [...(m ?? []), { id: id(), from: 'system', text: s.voiceFailed }]);
