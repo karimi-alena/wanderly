@@ -682,11 +682,31 @@
       "glass": {
         "fill": {
           "$type": "color",
-          "$value": "#12121459",
+          "$value": "#12121426",
           "$extensions": {
             "figma": {
               "name": "surface/color/glass/fill",
               "web": "var(--glass-fill)"
+            }
+          }
+        },
+        "sheen": {
+          "$type": "color",
+          "$value": "#FFFFFF24",
+          "$extensions": {
+            "figma": {
+              "name": "surface/color/glass/sheen",
+              "web": "var(--glass-sheen)"
+            }
+          }
+        },
+        "frost": {
+          "$type": "color",
+          "$value": "#FFFFFF1F",
+          "$extensions": {
+            "figma": {
+              "name": "surface/color/glass/frost",
+              "web": "var(--glass-frost)"
             }
           }
         }

@@ -214,7 +214,9 @@ export const cycle = {
         }
       },
       "glass": {
-        "fill": "#12121459"
+        "fill": "#12121426",
+        "sheen": "#FFFFFF24",
+        "frost": "#FFFFFF1F"
       }
     },
     "border": {

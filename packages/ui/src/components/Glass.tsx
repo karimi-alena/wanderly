@@ -1,65 +1,59 @@
-import { GlassView, isLiquidGlassAvailable } from 'expo-glass-effect';
+import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Platform, StyleSheet, View, type ViewProps, type ViewStyle } from 'react-native';
 import { useTheme } from '../theme';
 
-// Real Liquid Glass is an iOS 26+ system material; elsewhere we build a convincing stand-in.
-const nativeGlass = Platform.OS === 'ios' && isLiquidGlassAvailable();
-
 export type GlassProps = ViewProps & {
-  /** Lets iOS animate the glass when touched (for buttons). */
+  /** Kept for buttons; the frosted glass looks the same pressed or not. */
   interactive?: boolean;
 };
 
 /**
- * Liquid glass surface (Figma: effect style glass/regular).
- *
- * - iOS 26+: the system material (refraction, specular light, motion) via expo-glass-effect.
- * - Elsewhere, layered to read as a thick piece of glass:
- *   1. backdrop blur + saturation (web) over a faint glass fill,
- *   2. a sheen: light at the top fading out towards the middle,
- *   3. a rim light: bright inner edge at the top, a soft shade at the bottom,
- *   4. a hairline edge and a soft drop shadow.
+ * Frosted, tinted glass (Figma: effect style glass/regular). The same look on every platform,
+ * instead of the iOS system material:
+ *   1. a strong blur of whatever is behind, so the glass takes on its colours,
+ *   2. a faint dark fill to keep text readable,
+ *   3. a sheen: light at the top fading out by the middle,
+ *   4. frost: a soft light band rising from the bottom edge,
+ *   5. a thin highlight along the top edge and a soft drop shadow. No hard border.
  *
  * Glass needs something colourful behind it (aura, photo, gradient); on a flat background it
- * reads as a frosted edge only.
+ * reads as a soft frosted panel.
  */
-export function Glass({ style, interactive = false, children, ...rest }: GlassProps) {
+export function Glass({ style, interactive: _interactive, children, ...rest }: GlassProps) {
   const t = useTheme();
-  const { fill } = t.color.surface.glass;
+  const { fill, sheen, frost } = t.color.surface.glass;
   const { edge } = t.color.border.glass;
-  const shade = t.elevation.shadow.sm.color;
-
-  if (nativeGlass) {
-    return (
-      <GlassView glassEffectStyle="regular" colorScheme="dark" isInteractive={interactive} style={style} {...rest}>
-        {children}
-      </GlassView>
-    );
-  }
 
   const radius = (StyleSheet.flatten(style)?.borderRadius as number | undefined) ?? 0;
+  const rounded = { borderRadius: radius };
   const surface: ViewStyle = {
     overflow: 'hidden',
-    backgroundColor: fill,
-    borderWidth: t.borderWidth.thin,
-    borderColor: t.color.border.neutral.base,
-    // Rim light on top, shade at the bottom, then the drop shadow under the glass.
     boxShadow: [
       `inset 0px 1px 0px 0px ${edge}`,
-      `inset 0px -1px 1px 0px ${shade}`,
       `0px ${t.elevation.shadow.md.y}px ${t.elevation.shadow.md.blur * 3}px 0px ${t.elevation.shadow.md.color}`,
     ].join(', '),
   };
-  const webBlur = Platform.OS === 'web' ? ({ backdropFilter: 'blur(24px) saturate(180%) brightness(1.08)' } as ViewStyle) : null;
+  // The web preview blurs with CSS; phones use a native blur view.
+  const webBlur = Platform.OS === 'web' ? ({ backdropFilter: 'blur(28px) saturate(170%)' } as ViewStyle) : null;
 
   return (
     <View style={[surface, webBlur, style]} {...rest}>
+      {Platform.OS !== 'web' && (
+        <BlurView
+          pointerEvents="none"
+          intensity={40}
+          tint="dark"
+          experimentalBlurMethod="dimezisBlurView"
+          style={[StyleSheet.absoluteFill, rounded]}
+        />
+      )}
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, rounded, { backgroundColor: fill }]} />
       <LinearGradient
         pointerEvents="none"
-        colors={[edge, fill, 'transparent']}
-        locations={[0, 0.45, 1]}
-        style={[StyleSheet.absoluteFill, { borderRadius: radius }]}
+        colors={[sheen, 'transparent', 'transparent', frost]}
+        locations={[0, 0.5, 0.6, 1]}
+        style={[StyleSheet.absoluteFill, rounded]}
       />
       {children}
     </View>
