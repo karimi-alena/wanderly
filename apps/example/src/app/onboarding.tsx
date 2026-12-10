@@ -251,7 +251,7 @@ export default function OnboardingScreen() {
         </View>
         <View style={{ width: t.dimension.container.touchTarget.min }} />
       </View>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, paddingHorizontal: margin.screen, paddingTop: spacer.sp48, paddingBottom: spacer.sp24 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, paddingHorizontal: margin.screen, paddingTop: spacer.sp16, paddingBottom: spacer.sp16 }}>
         {content}
       </ScrollView>
       <View style={{ paddingHorizontal: margin.screen, paddingTop: spacer.sp8, paddingBottom: Math.max(insets.bottom, spacer.sp16), gap: spacer.sp8 }}>
