@@ -1,6 +1,7 @@
 // Talks to Rhea's chat backend (apps/api). Configure with EXPO_PUBLIC_RHEA_API_URL in apps/example/.env;
 // without it the app keeps using the demo replies in rhea.ts.
 import { cycleDay, daysUntilNextPeriod, forecast, phaseFor } from '@wanderly/ui';
+import { File } from 'expo-file-system';
 import { Platform } from 'react-native';
 import type { Lang } from './i18n';
 import { isoDate, type Profile } from './profile';
@@ -50,20 +51,17 @@ export async function askRheaApi(messages: ApiTurn[], profile: Profile, language
 
 /** Sends a recorded voice note to the API, which transcribes it with Deepgram. */
 export async function transcribeVoice(uri: string, language: Lang): Promise<string> {
-  const form = new FormData();
-  if (Platform.OS === 'web') {
-    // On the web the recording is a blob: URL.
-    const blob = await (await fetch(uri)).blob();
-    form.append('audio', blob, 'voice.webm');
-  } else {
-    // On the phone, upload the file straight from disk (no copy into memory).
-    form.append('audio', { uri, name: 'voice.m4a', type: 'audio/mp4' } as unknown as Blob);
-  }
+  // Upload the raw audio. On the phone the recording is a file on disk, which Expo's File reads as
+  // a Blob; on the web it's a blob: URL.
+  const audio: Blob = Platform.OS === 'web' ? await (await fetch(uri)).blob() : new File(uri);
   const res = await withTimeout(
     fetch(`${apiUrl}/api/transcribe?lang=${language}`, {
       method: 'POST',
-      headers: appKey ? { 'X-Rhea-App': appKey } : {},
-      body: form,
+      headers: {
+        'Content-Type': Platform.OS === 'web' ? audio.type || 'audio/webm' : 'audio/mp4',
+        ...(appKey ? { 'X-Rhea-App': appKey } : {}),
+      },
+      body: audio,
     }),
     25_000,
     'Transcription timed out',
