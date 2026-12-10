@@ -221,12 +221,12 @@ export default function OnboardingScreen() {
       </View>
     );
   } else {
+    // Centred on the screen; the agreement sits with the button in the footer.
     content = (
-      <View style={{ gap: spacer.sp16 }}>
+      <View style={{ flex: 1, justifyContent: 'center', gap: spacer.sp16 }}>
         {title(s.privacyTitle)}
         {body(s.privacyBody1)}
         {body(s.privacyBody2)}
-        <Checkbox label={s.agree} checked={agreed} onChange={setAgreed} />
       </View>
     );
   }
@@ -255,6 +255,7 @@ export default function OnboardingScreen() {
         {content}
       </ScrollView>
       <View style={{ paddingHorizontal: margin.screen, paddingTop: spacer.sp8, paddingBottom: Math.max(insets.bottom, spacer.sp16), gap: spacer.sp8 }}>
+        {step === 'privacy' && <Checkbox label={s.agree} checked={agreed} onChange={setAgreed} />}
         {step === 'coming-up' && (
           // Kept in the fixed footer so it's never cut off by the calendar above.
           // Adding is the main action on this step; Skip / Continue below stays secondary.
