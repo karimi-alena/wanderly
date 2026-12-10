@@ -189,14 +189,6 @@ export default function OnboardingScreen() {
         )}
         <Input label={s.whatsHappening} value={eventTitle} onChangeText={setEventTitle} placeholder={s.weddingPlaceholder} />
         <CalendarMonth selected={eventDate} onSelect={setEventDate} minDate={today} band={phaseBand(t, cycle)} />
-        {/* The main action here until something is added; then Continue takes over. */}
-        <Button
-          variant={events.length ? 'secondary' : 'primary'}
-          fullWidth
-          label={eventDate ? s.addFor(formatShort(eventDate)) : s.pickADay}
-          disabled={!eventTitle.trim() || !eventDate}
-          onPress={addEvent}
-        />
       </View>
     );
   } else if (step === 'account') {
@@ -263,6 +255,18 @@ export default function OnboardingScreen() {
         {content}
       </ScrollView>
       <View style={{ paddingHorizontal: margin.screen, paddingTop: spacer.sp8, paddingBottom: Math.max(insets.bottom, spacer.sp16), gap: spacer.sp8 }}>
+        {step === 'coming-up' && (
+          // Kept in the fixed footer so it's never cut off by the calendar above.
+          // The main action until something is added; then Continue takes over.
+          <Button
+            size="large"
+            fullWidth
+            variant={events.length ? 'secondary' : 'primary'}
+            label={eventDate ? s.addFor(formatShort(eventDate)) : s.pickADay}
+            disabled={!eventTitle.trim() || !eventDate}
+            onPress={addEvent}
+          />
+        )}
         <Button
           size="large"
           fullWidth
