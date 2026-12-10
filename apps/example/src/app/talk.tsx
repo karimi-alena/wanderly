@@ -84,7 +84,7 @@ export default function TalkScreen() {
   const router = useRouter();
   const { s } = useI18n();
   const { cycle } = useProfile();
-  const { state, level, heard, manual, toggleMute, tap } = useSpeakingMode();
+  const { state, level, heard, note, manual, toggleMute, tap } = useSpeakingMode();
   const { spacer, margin, widthHeight } = t.dimension;
   const day = cycleDay(new Date(), cycle);
   const phase = phaseFor(day, cycle);
@@ -138,7 +138,11 @@ export default function TalkScreen() {
           <Text role="status" aria-live="polite" style={[t.typography.body.md, { color: t.color.text.neutral.subtext, textAlign: 'center' }]}>
             {status}
           </Text>
-          {heard && state !== 'listening' ? (
+          {note && state === 'listening' ? (
+            <Text style={[t.typography.body.sm, { color: t.color.text.neutral.muted, textAlign: 'center' }]}>
+              {note === 'notHeard' ? s.speakingNotHeard : s.speakingFailed}
+            </Text>
+          ) : heard && state !== 'listening' ? (
             <Text numberOfLines={2} style={[t.typography.body.sm, { color: t.color.text.neutral.muted, textAlign: 'center' }]}>
               “{heard}”
             </Text>

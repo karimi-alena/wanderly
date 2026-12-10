@@ -26,6 +26,8 @@ export function useSpeakingMode() {
   // Without a volume meter (the web preview), you tap to end your turn.
   const [manual, setManual] = useState(false);
   const [heard, setHeard] = useState('');
+  // A short note when something went wrong on the last turn ("didn't catch that", "no connection").
+  const [note, setNote] = useState<'notHeard' | 'failed' | null>(null);
 
   const alive = useRef(true);
   const stateRef = useRef(state);
@@ -62,7 +64,7 @@ export function useSpeakingMode() {
       return setState('denied');
     }
     turn.current = { startedAt: Date.now(), spoke: false, lastLoud: Date.now() };
-    setHeard('');
+    console.log('[speaking] listening');
     setState('listening');
     clearTimer();
     timer.current = setInterval(() => {
@@ -89,6 +91,7 @@ export function useSpeakingMode() {
       if (!alive.current) return;
       if (!text) return listen();
       setState('speaking');
+      console.log('[speaking] speaking', text.length, 'chars');
       try {
         // Recording mode would play through the quiet earpiece on iPhone.
         await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
@@ -101,6 +104,15 @@ export function useSpeakingMode() {
           }
         });
         p.play();
+        // If the voice never starts (bad connection), don't leave Rhea stuck "speaking".
+        setTimeout(() => {
+          if (player.current === p && !p.playing && p.currentTime === 0) {
+            console.warn('[speaking] voice did not start');
+            stopPlayer();
+            setNote('failed');
+            if (stateRef.current === 'speaking') listen();
+          }
+        }, 10_000);
       } catch (e) {
         console.warn('Speaking mode: could not play', e);
         listen();
@@ -122,16 +134,25 @@ export function useSpeakingMode() {
     const uri = recorder.uri;
     if (!uri || (!turn.current.spoke && !manualRef.current)) return listen();
     setState('thinking');
+    console.log('[speaking] turn ended after', seconds.toFixed(1), 's, transcribing');
     let said = '';
     try {
       said = (await transcribeVoice(uri, lang)).trim();
     } catch (e) {
-      console.warn('Speaking mode: transcription failed', e);
+      console.warn('[speaking] transcription failed', e);
+      if (alive.current) setNote('failed');
+      return listen();
     }
     if (!alive.current) return;
-    if (!said) return listen();
+    console.log('[speaking] heard:', said || '(nothing)');
+    if (!said) {
+      setNote('notHeard');
+      return listen();
+    }
+    setNote(null);
     setHeard(said);
     const reply = await talkRef.current(said, seconds);
+    console.log('[speaking] reply:', reply ? `${reply.length} chars` : '(none)');
     speak(reply);
   }, [recorder, lang, listen, speak]);
   finishRef.current = finishTurn;
@@ -172,5 +193,5 @@ export function useSpeakingMode() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return { state, level, heard, manual, toggleMute, tap };
+  return { state, level, heard, note, manual, toggleMute, tap };
 }

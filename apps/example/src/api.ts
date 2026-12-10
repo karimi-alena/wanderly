@@ -1,6 +1,7 @@
 // Talks to Rhea's chat backend (apps/api). Configure with EXPO_PUBLIC_RHEA_API_URL in apps/example/.env;
 // without it the app keeps using the demo replies in rhea.ts.
 import { cycleDay, daysUntilNextPeriod, forecast, phaseFor } from '@wanderly/ui';
+import { Platform } from 'react-native';
 import type { Lang } from './i18n';
 import { isoDate, type Profile } from './profile';
 
@@ -33,11 +34,15 @@ export async function askRheaApi(messages: ApiTurn[], profile: Profile, language
       .map((e) => ({ title: e.title, date: isoDate(e.date), cycleDay: cycleDay(e.date, cycle) })),
     memories: profile.memories.map((m) => m.label),
   };
-  const res = await fetch(`${apiUrl}/api/chat`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(appKey ? { 'X-Rhea-App': appKey } : {}) },
-    body: JSON.stringify({ messages, context }),
-  });
+  const res = await withTimeout(
+    fetch(`${apiUrl}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(appKey ? { 'X-Rhea-App': appKey } : {}) },
+      body: JSON.stringify({ messages, context }),
+    }),
+    45_000,
+    'Rhea took too long to answer',
+  );
   const body = await res.json();
   if (!res.ok) throw new Error(body?.error ?? `Rhea API ${res.status}`);
   return body as ApiAnswer;
@@ -45,16 +50,38 @@ export async function askRheaApi(messages: ApiTurn[], profile: Profile, language
 
 /** Sends a recorded voice note to the API, which transcribes it with Deepgram. */
 export async function transcribeVoice(uri: string, language: Lang): Promise<string> {
-  // A local file on the phone, a blob: URL on the web; fetch reads both.
-  const audio = await (await fetch(uri)).blob();
-  const res = await fetch(`${apiUrl}/api/transcribe?lang=${language}`, {
-    method: 'POST',
-    headers: { 'Content-Type': audio.type || 'audio/mp4', ...(appKey ? { 'X-Rhea-App': appKey } : {}) },
-    body: audio,
-  });
+  const form = new FormData();
+  if (Platform.OS === 'web') {
+    // On the web the recording is a blob: URL.
+    const blob = await (await fetch(uri)).blob();
+    form.append('audio', blob, 'voice.webm');
+  } else {
+    // On the phone, upload the file straight from disk (no copy into memory).
+    form.append('audio', { uri, name: 'voice.m4a', type: 'audio/mp4' } as unknown as Blob);
+  }
+  const res = await withTimeout(
+    fetch(`${apiUrl}/api/transcribe?lang=${language}`, {
+      method: 'POST',
+      headers: appKey ? { 'X-Rhea-App': appKey } : {},
+      body: form,
+    }),
+    25_000,
+    'Transcription timed out',
+  );
   const body = await res.json();
   if (!res.ok) throw new Error(body?.error ?? `Transcribe ${res.status}`);
   return (body.transcript as string) ?? '';
+}
+
+/** Rejects if the promise takes longer than `ms`, so a bad network never leaves Rhea waiting forever. */
+export function withTimeout<T>(p: Promise<T>, ms: number, message: string): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(message)), ms);
+    p.then(
+      (v) => (clearTimeout(t), resolve(v)),
+      (e) => (clearTimeout(t), reject(e)),
+    );
+  });
 }
 
 /** Where the phone's player streams Rhea's spoken reply from (MP3), with the headers it needs. */

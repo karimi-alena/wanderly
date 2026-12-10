@@ -16,7 +16,22 @@ export async function POST(request: Request) {
   if (!knownApp(request)) return json(401, { error: 'Unknown app.' });
 
   const lang = new URL(request.url).searchParams.get('lang') ?? 'en';
-  const audio = await request.arrayBuffer();
+  // The phone uploads the recording as a file (multipart form, field "audio"); raw audio also works.
+  let audio: ArrayBuffer;
+  let type = request.headers.get('Content-Type') || 'application/octet-stream';
+  try {
+    if (type.startsWith('multipart/form-data')) {
+      const file = (await request.formData()).get('audio');
+      if (!file || typeof file === 'string') return json(400, { error: 'No audio.' });
+      audio = await file.arrayBuffer();
+      type = file.type || 'application/octet-stream';
+    } else {
+      audio = await request.arrayBuffer();
+    }
+  } catch (e) {
+    console.error('Could not read the upload', e);
+    return json(400, { error: 'Could not read the audio.' });
+  }
   if (!audio.byteLength) return json(400, { error: 'No audio.' });
   if (audio.byteLength > MAX_BYTES) return json(413, { error: 'That voice message is too long.' });
 
@@ -27,7 +42,7 @@ export async function POST(request: Request) {
   try {
     res = await fetch(`https://api.deepgram.com/v1/listen?${params}`, {
       method: 'POST',
-      headers: { Authorization: `Token ${key}`, 'Content-Type': request.headers.get('Content-Type') || 'application/octet-stream' },
+      headers: { Authorization: `Token ${key}`, 'Content-Type': type },
       body: audio,
     });
   } catch (e) {
