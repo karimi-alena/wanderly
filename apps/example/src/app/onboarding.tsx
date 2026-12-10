@@ -257,11 +257,10 @@ export default function OnboardingScreen() {
       <View style={{ paddingHorizontal: margin.screen, paddingTop: spacer.sp8, paddingBottom: Math.max(insets.bottom, spacer.sp16), gap: spacer.sp8 }}>
         {step === 'coming-up' && (
           // Kept in the fixed footer so it's never cut off by the calendar above.
-          // The main action until something is added; then Continue takes over.
+          // Adding is the main action on this step; Skip / Continue below stays secondary.
           <Button
             size="large"
             fullWidth
-            variant={events.length ? 'secondary' : 'primary'}
             label={eventDate ? s.addFor(formatShort(eventDate)) : s.pickADay}
             disabled={!eventTitle.trim() || !eventDate}
             onPress={addEvent}
@@ -270,7 +269,7 @@ export default function OnboardingScreen() {
         <Button
           size="large"
           fullWidth
-          variant={step === 'coming-up' && !events.length ? 'secondary' : 'primary'}
+          variant={step === 'coming-up' ? 'secondary' : 'primary'}
           label={step === 'welcome' ? s.letsBegin : step === 'privacy' ? s.startWithRhea : step === 'coming-up' && !events.length ? s.skipForNow : s.continue}
           disabled={!canContinue}
           onPress={next}
