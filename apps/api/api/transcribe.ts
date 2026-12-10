@@ -21,6 +21,8 @@ export async function POST(request: Request) {
   if (audio.byteLength > MAX_BYTES) return json(413, { error: 'That voice message is too long.' });
 
   const params = new URLSearchParams({ model: 'nova-3', language: LANGUAGES.has(lang) ? lang : 'en', smart_format: 'true' });
+  // People talk to Rhea by name; without the hint it's often heard as "Raya".
+  params.append('keyterm', 'Rhea');
   let res: Response;
   try {
     res = await fetch(`https://api.deepgram.com/v1/listen?${params}`, {
