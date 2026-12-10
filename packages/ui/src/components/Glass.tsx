@@ -44,7 +44,7 @@ export function Glass({ style, interactive: _interactive, children, ...rest }: G
           pointerEvents="none"
           intensity={40}
           tint="dark"
-          experimentalBlurMethod="dimezisBlurView"
+          blurMethod="dimezisBlurView"
           style={[StyleSheet.absoluteFill, rounded]}
         />
       )}

@@ -1,6 +1,7 @@
 // Hold-to-record voice notes. Works in Expo Go and in the web preview.
 import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from 'expo-audio';
 import { useCallback, useRef, useState } from 'react';
+import { withTimeout } from './api';
 
 export type VoiceNote = { uri: string; seconds: number };
 
@@ -28,15 +29,17 @@ export function useVoiceRecorder() {
     setProblem(null);
     starting.current = (async () => {
       try {
-        const { granted } = await requestRecordingPermissionsAsync();
+        console.warn('[voice] asking for the microphone');
+        const { granted } = await withTimeout(requestRecordingPermissionsAsync(), 30_000, 'mic permission never answered');
         if (!granted) {
           setProblem('denied');
           return false;
         }
-        await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
-        await recorder.prepareToRecordAsync();
+        await withTimeout(setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true }), 5_000, 'audio mode hung');
+        await withTimeout(recorder.prepareToRecordAsync(), 5_000, 'prepareToRecord hung');
         recorder.record();
         startedAt.current = Date.now();
+        console.warn('[voice] recording');
         setRecording(true);
         return true;
       } catch (e) {
@@ -53,7 +56,8 @@ export function useVoiceRecorder() {
     if (!started) return null;
     setRecording(false);
     try {
-      await recorder.stop();
+      await withTimeout(recorder.stop(), 5_000, 'stop hung');
+      console.warn('[voice] stopped', recorder.uri);
     } catch (e) {
       console.warn('Could not stop recording', e);
       setProblem('failed');

@@ -2,7 +2,7 @@
 // out loud → listen again. Uses the same API as voice messages (Deepgram) plus /api/speak.
 import { createAudioPlayer, RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder, type AudioPlayer } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { apiUrl, speechSource, transcribeVoice } from './api';
+import { apiUrl, speechSource, transcribeVoice, withTimeout } from './api';
 import { useChat } from './chat';
 import { useI18n } from './i18n';
 
@@ -54,17 +54,18 @@ export function useSpeakingMode() {
   const listen = useCallback(async () => {
     if (!alive.current) return;
     try {
-      const { granted } = await requestRecordingPermissionsAsync();
+      console.warn('[speaking] starting the microphone');
+      const { granted } = await withTimeout(requestRecordingPermissionsAsync(), 30_000, 'mic permission never answered');
       if (!granted) return setState('denied');
-      await setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true });
-      await recorder.prepareToRecordAsync();
+      await withTimeout(setAudioModeAsync({ allowsRecording: true, playsInSilentMode: true }), 5_000, 'audio mode hung');
+      await withTimeout(recorder.prepareToRecordAsync(), 5_000, 'prepareToRecord hung');
       recorder.record();
     } catch (e) {
       console.warn('Speaking mode: could not listen', e);
       return setState('denied');
     }
     turn.current = { startedAt: Date.now(), spoke: false, lastLoud: Date.now() };
-    console.log('[speaking] listening');
+    console.warn('[speaking] listening');
     setState('listening');
     clearTimer();
     timer.current = setInterval(() => {
@@ -91,7 +92,7 @@ export function useSpeakingMode() {
       if (!alive.current) return;
       if (!text) return listen();
       setState('speaking');
-      console.log('[speaking] speaking', text.length, 'chars');
+      console.warn('[speaking] speaking', text.length, 'chars');
       try {
         // Recording mode would play through the quiet earpiece on iPhone.
         await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
@@ -134,7 +135,7 @@ export function useSpeakingMode() {
     const uri = recorder.uri;
     if (!uri || (!turn.current.spoke && !manualRef.current)) return listen();
     setState('thinking');
-    console.log('[speaking] turn ended after', seconds.toFixed(1), 's, transcribing');
+    console.warn('[speaking] turn ended after', seconds.toFixed(1), 's, transcribing');
     let said = '';
     try {
       said = (await transcribeVoice(uri, lang)).trim();
@@ -144,7 +145,7 @@ export function useSpeakingMode() {
       return listen();
     }
     if (!alive.current) return;
-    console.log('[speaking] heard:', said || '(nothing)');
+    console.warn('[speaking] heard:', said || '(nothing)');
     if (!said) {
       setNote('notHeard');
       return listen();
@@ -152,7 +153,7 @@ export function useSpeakingMode() {
     setNote(null);
     setHeard(said);
     const reply = await talkRef.current(said, seconds);
-    console.log('[speaking] reply:', reply ? `${reply.length} chars` : '(none)');
+    console.warn('[speaking] reply:', reply ? `${reply.length} chars` : '(none)');
     speak(reply);
   }, [recorder, lang, listen, speak]);
   finishRef.current = finishTurn;
