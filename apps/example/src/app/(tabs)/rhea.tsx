@@ -46,7 +46,10 @@ export default function RheaScreen() {
             {thinking ? s.typing : s.knowsDay(day)}
           </Text>
         </View>
-        <IconButton glass icon="waveform" label={s.speakingMode} onPress={() => router.push('/talk')} />
+        <IconButton glass icon="waveform" label={s.speakingMode} onPress={() => {
+            console.warn('[speaking] open button tapped');
+            router.push('/talk');
+          }} />
       </View>
 
       <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: margin.screen, paddingVertical: spacer.sp8, gap: spacer.sp12 }}>

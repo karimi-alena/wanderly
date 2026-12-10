@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '../theme';
 import { Glass } from './Glass';
 import { Icon, type IconName, type IconTone } from './Icon';
@@ -10,7 +10,7 @@ export type IconButtonProps = {
   label: string;
   onPress?: () => void;
   tone?: IconTone;
-  /** Round liquid-glass button, for actions floating over content (top bar, image headers). */
+  /** Round frosted-glass button, for actions floating over content (top bar, image headers). */
   glass?: boolean;
 };
 
@@ -18,11 +18,12 @@ export function IconButton({ icon, label, onPress, tone = 'body', glass = false 
   const t = useTheme();
   const size = t.dimension.container.touchTarget.min;
   const { focusProps, ringStyle } = useFocusRing(t);
-  return (
+  const button = (
     <Pressable
       role="button"
       aria-label={label}
       onPress={onPress}
+      hitSlop={4}
       {...focusProps}
       style={({ pressed }) => ({
         ...ringStyle,
@@ -31,12 +32,18 @@ export function IconButton({ icon, label, onPress, tone = 'body', glass = false 
         alignItems: 'center',
         justifyContent: 'center',
         borderRadius: t.radius.full,
-        overflow: 'hidden',
         backgroundColor: pressed ? t.color.surface.neutral.subtle : 'transparent',
       })}
     >
-      {glass && <Glass interactive pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: t.radius.full }]} />}
       <Icon name={icon} tone={tone} />
     </Pressable>
+  );
+  if (!glass) return button;
+  // The glass sits behind the button, never inside it, so a blur view can't swallow the tap.
+  return (
+    <View style={{ width: size, height: size }}>
+      <Glass pointerEvents="none" style={[StyleSheet.absoluteFill, { borderRadius: t.radius.full }]} />
+      {button}
+    </View>
   );
 }
