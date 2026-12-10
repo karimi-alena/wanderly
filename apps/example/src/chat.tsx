@@ -1,9 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { apiUrl, askRheaApi, type ApiTurn } from './api';
+import { apiUrl, askRheaApi, transcribeVoice, type ApiTurn } from './api';
 import { useI18n } from './i18n';
 import { parseIsoDate, useProfile } from './profile';
 import { replyTo, type RheaReply } from './rhea';
 import { load, save } from './storage';
+import { formatSeconds, type VoiceNote } from './voice';
 
 export type Message = {
   id: string;
@@ -17,8 +18,9 @@ type ChatState = {
   messages: Message[];
   thinking: boolean;
   send: (text: string) => void;
-  /** Demo voice message: a scripted transcript until speech-to-text is connected. */
-  sendVoice: () => void;
+  /** Sends a recorded voice note: transcribed by the API, then Rhea answers what was said.
+   * Without the API (demo mode) it uses a scripted transcript. */
+  sendVoice: (note: VoiceNote) => void;
   /** Empties the conversation (after "Delete my data"). */
   clear: () => void;
 };
@@ -100,14 +102,35 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         setMessages((m) => [...(m ?? []), mine]);
         answer(trimmed, [...(messages ?? []), mine]);
       },
-      sendVoice: () => {
-        const v = { duration: '0:07', transcript: s.voiceDemo };
-        const mine: Message = { id: id(), from: 'me', voice: v };
+      sendVoice: async (note) => {
+        const duration = formatSeconds(note.seconds);
+        if (!apiUrl) {
+          const mine: Message = { id: id(), from: 'me', voice: { duration, transcript: s.voiceDemo } };
+          setMessages((m) => [...(m ?? []), mine]);
+          answer(s.voiceDemo, [...(messages ?? []), mine]);
+          return;
+        }
+        // Shown straight away; the transcript fills in when it's back.
+        const mine: Message = { id: id(), from: 'me', voice: { duration } };
         setMessages((m) => [...(m ?? []), mine]);
-        answer(v.transcript, [...(messages ?? []), mine]);
+        setThinking(true);
+        let transcript = '';
+        try {
+          transcript = (await transcribeVoice(note.uri, lang)).trim();
+        } catch (e) {
+          console.warn('Voice transcription failed:', e);
+        }
+        if (!transcript) {
+          setThinking(false);
+          setMessages((m) => [...(m ?? []), { id: id(), from: 'system', text: s.voiceFailed }]);
+          return;
+        }
+        const heard: Message = { ...mine, voice: { duration, transcript } };
+        setMessages((m) => (m ?? []).map((x) => (x.id === mine.id ? heard : x)));
+        answer(transcript, [...(messages ?? []), heard]);
       },
     }),
-    [messages, thinking, answer, s],
+    [messages, thinking, answer, s, lang],
   );
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;
 }

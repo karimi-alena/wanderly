@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useChat } from '../../chat';
 import { useI18n } from '../../i18n';
 import { useProfile } from '../../profile';
+import { useVoiceRecorder } from '../../voice';
 
 export default function RheaScreen() {
   const t = useTheme();
@@ -14,7 +15,7 @@ export default function RheaScreen() {
   const { s } = useI18n();
   const { messages, thinking, send, sendVoice } = useChat();
   const [draft, setDraft] = useState('');
-  const [recording, setRecording] = useState(false);
+  const voice = useVoiceRecorder();
   const scroll = useRef<ScrollViewInstance>(null);
   const { spacer, margin } = t.dimension;
   const day = cycleDay(new Date(), cycle);
@@ -65,19 +66,24 @@ export default function RheaScreen() {
         )}
       </ScrollView>
 
-      <View style={{ paddingHorizontal: margin.screen, paddingTop: spacer.sp8 }}>
+      <View style={{ paddingHorizontal: margin.screen, paddingTop: spacer.sp8, gap: spacer.sp8 }}>
+        {voice.problem ? (
+          <Text role="alert" style={[t.typography.caption, { color: t.color.text.neutral.subtext, textAlign: 'center' }]}>
+            {voice.problem === 'denied' ? s.voiceDenied : voice.problem === 'short' ? s.voiceShort : s.voiceFailed}
+          </Text>
+        ) : null}
         <Composer
           value={draft}
           onChangeText={setDraft}
-          recording={recording}
+          recording={voice.recording}
           onSend={() => {
             send(draft);
             setDraft('');
           }}
-          onMicPressIn={() => setRecording(true)}
-          onMicPressOut={() => {
-            setRecording(false);
-            sendVoice();
+          onMicPressIn={voice.start}
+          onMicPressOut={async () => {
+            const note = await voice.stop();
+            if (note) sendVoice(note);
           }}
         />
       </View>

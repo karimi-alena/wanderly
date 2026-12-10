@@ -42,3 +42,17 @@ export async function askRheaApi(messages: ApiTurn[], profile: Profile, language
   if (!res.ok) throw new Error(body?.error ?? `Rhea API ${res.status}`);
   return body as ApiAnswer;
 }
+
+/** Sends a recorded voice note to the API, which transcribes it with Deepgram. */
+export async function transcribeVoice(uri: string, language: Lang): Promise<string> {
+  // A local file on the phone, a blob: URL on the web; fetch reads both.
+  const audio = await (await fetch(uri)).blob();
+  const res = await fetch(`${apiUrl}/api/transcribe?lang=${language}`, {
+    method: 'POST',
+    headers: { 'Content-Type': audio.type || 'audio/mp4', ...(appKey ? { 'X-Rhea-App': appKey } : {}) },
+    body: audio,
+  });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body?.error ?? `Transcribe ${res.status}`);
+  return (body.transcript as string) ?? '';
+}

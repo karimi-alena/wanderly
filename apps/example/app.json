@@ -33,6 +33,12 @@
         {
           "faceIDPermission": "Rhea uses Face ID to unlock your account."
         }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Rhea uses the microphone only while you hold the mic button, to turn your voice message into text."
+        }
       ]
     ],
     "scheme": "rhea"

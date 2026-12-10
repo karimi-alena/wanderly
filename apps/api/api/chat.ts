@@ -1,31 +1,19 @@
 // POST /api/chat — the Rhea app sends the conversation and today's context; Rhea answers.
 // The Anthropic API key lives only here, as the ANTHROPIC_API_KEY environment variable on Vercel.
 import Anthropic from '@anthropic-ai/sdk';
+import { json, knownApp, preflight } from '../lib/http.js';
 import { askRhea, parseRequest } from '../lib/rhea.js';
 
 const client = new Anthropic();
 
-// The app runs on phones (no CORS) and on the web during development (needs CORS).
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, X-Rhea-App',
-};
-
-const json = (status: number, body: unknown) =>
-  new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', ...CORS } });
-
 export function OPTIONS() {
-  return new Response(null, { status: 204, headers: CORS });
+  return preflight();
 }
 
 export async function POST(request: Request) {
   if (!process.env.ANTHROPIC_API_KEY) return json(503, { error: 'Rhea is not set up yet: add ANTHROPIC_API_KEY on Vercel.' });
 
-  // A light gate so random visitors can't spend the AI budget. The value ships inside the app, so
-  // it is not a real secret: replace it with user accounts before a public launch.
-  const appKey = process.env.RHEA_APP_KEY;
-  if (appKey && request.headers.get('X-Rhea-App') !== appKey) return json(401, { error: 'Unknown app.' });
+  if (!knownApp(request)) return json(401, { error: 'Unknown app.' });
 
   let req;
   try {
