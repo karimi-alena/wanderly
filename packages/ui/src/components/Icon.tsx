@@ -62,6 +62,13 @@ const glyphs = {
       <Path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
     </>
   ),
+  'mic-off': (
+    <>
+      <Path d="M15 9.5V6a3 3 0 0 0-5.6-1.5M9 9v3a3 3 0 0 0 4.7 2.5" />
+      <Path d="M5 11a7 7 0 0 0 11.2 5.6M19 11a7 7 0 0 1-.6 2.8M12 18v3M4 4l16 16" />
+    </>
+  ),
+  waveform: <Path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10.5v3" />,
   play: <Path d="M8 5v14l11-7Z" />,
   send: <Path d="M12 19V5M6 11l6-6 6 6" />,
   more: <Path d="M5 12h.01M12 12h.01M19 12h.01" />,

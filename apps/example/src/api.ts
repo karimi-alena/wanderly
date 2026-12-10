@@ -56,3 +56,9 @@ export async function transcribeVoice(uri: string, language: Lang): Promise<stri
   if (!res.ok) throw new Error(body?.error ?? `Transcribe ${res.status}`);
   return (body.transcript as string) ?? '';
 }
+
+/** Where the phone's player streams Rhea's spoken reply from (MP3), with the headers it needs. */
+export function speechSource(text: string, language: Lang): { uri: string; headers?: Record<string, string> } {
+  const q = new URLSearchParams({ lang: language, text });
+  return { uri: `${apiUrl}/api/speak?${q}`, headers: appKey ? { 'X-Rhea-App': appKey } : undefined };
+}

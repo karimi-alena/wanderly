@@ -46,7 +46,7 @@ export default function RheaScreen() {
             {thinking ? s.typing : s.knowsDay(day)}
           </Text>
         </View>
-        <IconButton glass icon="more" label={s.chatOptions} />
+        <IconButton glass icon="waveform" label={s.speakingMode} onPress={() => router.push('/talk')} />
       </View>
 
       <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: margin.screen, paddingVertical: spacer.sp8, gap: spacer.sp12 }}>

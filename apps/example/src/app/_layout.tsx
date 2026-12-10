@@ -18,6 +18,7 @@ function ThemedStack() {
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
         <Stack.Screen name="phases" options={{ presentation: 'modal' }} />
         <Stack.Screen name="login" options={{ gestureEnabled: false, animation: 'fade' }} />
+        <Stack.Screen name="talk" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
       </Stack>
       <StatusBar style="light" />
     </ThemeProvider>

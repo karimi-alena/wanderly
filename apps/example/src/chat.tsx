@@ -21,6 +21,8 @@ type ChatState = {
   /** Sends a recorded voice note: transcribed by the API, then Rhea answers what was said.
    * Without the API (demo mode) it uses a scripted transcript. */
   sendVoice: (note: VoiceNote) => void;
+  /** Speaking mode: adds what was said (already transcribed) and returns Rhea's reply to read aloud. */
+  talk: (transcript: string, seconds: number) => Promise<string>;
   /** Empties the conversation (after "Delete my data"). */
   clear: () => void;
 };
@@ -86,6 +88,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       }
       setMessages((m) => [...(m ?? []), ...out]);
       setThinking(false);
+      return out.filter((m) => m.from === 'rhea' && m.text).map((m) => m.text).join(' ');
     },
     [profile, demoAnswer, lang, s, formatShort],
   );
@@ -101,6 +104,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         const mine: Message = { id: id(), from: 'me', text: trimmed };
         setMessages((m) => [...(m ?? []), mine]);
         answer(trimmed, [...(messages ?? []), mine]);
+      },
+      talk: (transcript, seconds) => {
+        const mine: Message = { id: id(), from: 'me', voice: { duration: formatSeconds(seconds), transcript } };
+        setMessages((m) => [...(m ?? []), mine]);
+        return answer(transcript, [...(messages ?? []), mine]);
       },
       sendVoice: async (note) => {
         const duration = formatSeconds(note.seconds);

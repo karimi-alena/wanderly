@@ -7,6 +7,9 @@
     },
     "api/transcribe.ts": {
       "maxDuration": 30
+    },
+    "api/speak.ts": {
+      "maxDuration": 30
     }
   }
 }
