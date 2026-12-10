@@ -35,11 +35,11 @@ export default function TodayScreen() {
   // Answering Rhea's question sends it to the chat, where she replies.
   const answer = (message: string) => {
     chat.send(message);
-    router.push('/rhea');
+    router.navigate('/rhea');
   };
   const replies = [
     ...s.feelings.map((f) => ({ label: f.label, onPress: () => answer(f.message) })),
-    { label: s.other, onPress: () => router.push('/rhea') },
+    { label: s.other, onPress: () => router.navigate('/rhea') },
   ];
 
   // What's next: the peak days while they're ahead, then the next period.

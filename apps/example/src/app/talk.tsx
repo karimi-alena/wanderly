@@ -79,7 +79,6 @@ function Rings({ state, level, color }: { state: SpeakingState; level: number; c
 }
 
 export default function TalkScreen() {
-  console.warn('[speaking] screen rendered');
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const router = useRouter();

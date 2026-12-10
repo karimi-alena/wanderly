@@ -6,6 +6,8 @@ import { useTheme } from '../theme';
 export type GlassProps = ViewProps & {
   /** Kept for buttons; the frosted glass looks the same pressed or not. */
   interactive?: boolean;
+  /** Blur what's behind. Off for small controls, where a native blur view can swallow taps. */
+  blur?: boolean;
 };
 
 /**
@@ -20,7 +22,7 @@ export type GlassProps = ViewProps & {
  * Glass needs something colourful behind it (aura, photo, gradient); on a flat background it
  * reads as a soft frosted panel.
  */
-export function Glass({ style, interactive: _interactive, children, ...rest }: GlassProps) {
+export function Glass({ style, interactive: _interactive, blur = true, children, ...rest }: GlassProps) {
   const t = useTheme();
   const { fill, sheen, frost } = t.color.surface.glass;
   const { edge } = t.color.border.glass;
@@ -35,11 +37,11 @@ export function Glass({ style, interactive: _interactive, children, ...rest }: G
     ].join(', '),
   };
   // The web preview blurs with CSS; phones use a native blur view.
-  const webBlur = Platform.OS === 'web' ? ({ backdropFilter: 'blur(28px) saturate(170%)' } as ViewStyle) : null;
+  const webBlur = blur && Platform.OS === 'web' ? ({ backdropFilter: 'blur(28px) saturate(170%)' } as ViewStyle) : null;
 
   return (
     <View style={[surface, webBlur, style]} {...rest}>
-      {Platform.OS !== 'web' && (
+      {blur && Platform.OS !== 'web' && (
         <BlurView
           pointerEvents="none"
           intensity={40}

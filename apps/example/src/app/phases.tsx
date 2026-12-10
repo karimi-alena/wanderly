@@ -26,8 +26,12 @@ export default function PhasesScreen() {
   const days = phaseDays(cycle);
 
   const close = () => (router.canGoBack() ? router.back() : router.replace('/plan'));
-  const ask = (p: Phase) =>
-    router.push({ pathname: '/rhea', params: { first: s.askPhaseMessage(s.phase[p]) } });
+  // Close this sheet first, then switch to the chat tab. Pushing from here left the sheet open,
+  // invisible, over the chat, where it caught taps meant for the chat's header.
+  const ask = (p: Phase) => {
+    if (router.canDismiss()) router.dismissAll();
+    router.navigate({ pathname: '/rhea', params: { first: s.askPhaseMessage(s.phase[p]) } });
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: t.color.surface.neutral.muted }}>

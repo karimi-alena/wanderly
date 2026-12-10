@@ -42,7 +42,7 @@ export default function PlanScreen() {
     .filter((e) => isoDate(e.date) >= isoDate(today) && isoDate(e.date) !== isoDate(selected))
     .sort((a, b) => +a.date - +b.date);
   const hasEvent = (d: Date) => events.some((e) => isoDate(e.date) === isoDate(d));
-  const askRhea = (first: string) => router.push({ pathname: '/rhea', params: { first } });
+  const askRhea = (first: string) => router.navigate({ pathname: '/rhea', params: { first } });
   const openPhases = (p?: string) => router.push({ pathname: '/phases', params: p ? { phase: p } : {} });
   const card = (e: (typeof events)[number]) => {
     const p = eventPlan(s, formatShort, e, cycle);
