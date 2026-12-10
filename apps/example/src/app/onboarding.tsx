@@ -10,6 +10,7 @@ import {
   Input,
   RheaAvatar,
   Stepper,
+  ThemeProvider,
   useTheme,
   type CycleSettings,
 } from '@wanderly/ui';
@@ -106,7 +107,10 @@ export default function OnboardingScreen() {
         {/* Language first, so the rest of onboarding reads right. */}
         <View style={{ flexDirection: 'row', gap: spacer.sp8 }}>
           {languages.map((l) => (
-            <Chip key={l.lang} label={l.name} selected={lang === l.lang} onPress={() => setLang(l.lang)} />
+            // Each language's name in a font that has its letters, whatever the app's language.
+            <ThemeProvider key={l.lang} brand={t.brand} cyrillic={l.lang === 'ru'}>
+              <Chip label={l.name} selected={lang === l.lang} onPress={() => setLang(l.lang)} />
+            </ThemeProvider>
           ))}
         </View>
       </View>

@@ -1,4 +1,4 @@
-import { MenuItem, useTheme } from '@wanderly/ui';
+import { MenuItem, ThemeProvider, useTheme } from '@wanderly/ui';
 import { useRouter } from 'expo-router';
 import { ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -20,7 +20,10 @@ export default function LanguageScreen() {
       <ScreenHeader title={s.language} backLabel={s.back} onBack={() => router.back()} />
       <ListGroup>
         {languages.map((l) => (
-          <MenuItem key={l.lang} label={l.name} trailing={null} checked={lang === l.lang} onPress={() => setLang(l.lang)} />
+          // Each language's name in a font that has its letters, whatever the app's language.
+          <ThemeProvider key={l.lang} brand={t.brand} cyrillic={l.lang === 'ru'}>
+            <MenuItem label={l.name} trailing={null} checked={lang === l.lang} onPress={() => setLang(l.lang)} />
+          </ThemeProvider>
         ))}
       </ListGroup>
     </ScrollView>
