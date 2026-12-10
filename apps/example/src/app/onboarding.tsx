@@ -189,8 +189,9 @@ export default function OnboardingScreen() {
         )}
         <Input label={s.whatsHappening} value={eventTitle} onChangeText={setEventTitle} placeholder={s.weddingPlaceholder} />
         <CalendarMonth selected={eventDate} onSelect={setEventDate} minDate={today} band={phaseBand(t, cycle)} />
+        {/* The main action here until something is added; then Continue takes over. */}
         <Button
-          variant="secondary"
+          variant={events.length ? 'secondary' : 'primary'}
           fullWidth
           label={eventDate ? s.addFor(formatShort(eventDate)) : s.pickADay}
           disabled={!eventTitle.trim() || !eventDate}
@@ -265,6 +266,7 @@ export default function OnboardingScreen() {
         <Button
           size="large"
           fullWidth
+          variant={step === 'coming-up' && !events.length ? 'secondary' : 'primary'}
           label={step === 'welcome' ? s.letsBegin : step === 'privacy' ? s.startWithRhea : step === 'coming-up' && !events.length ? s.skipForNow : s.continue}
           disabled={!canContinue}
           onPress={next}
