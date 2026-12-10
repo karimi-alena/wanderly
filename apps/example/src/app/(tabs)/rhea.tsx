@@ -1,4 +1,4 @@
-import { ChatBubble, Chip, Composer, cycleDay, IconButton, MemoryPill, RheaAvatar, useTheme } from '@wanderly/ui';
+import { ChatBubble, Chip, Composer, cycleDay, MemoryPill, RheaAvatar, useTheme } from '@wanderly/ui';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View, type ScrollViewInstance } from 'react-native';
@@ -46,7 +46,6 @@ export default function RheaScreen() {
             {thinking ? s.typing : s.knowsDay(day)}
           </Text>
         </View>
-        <IconButton glass icon="waveform" label={s.speakingMode} onPress={() => router.push('/talk')} />
       </View>
 
       <ScrollView ref={scroll} style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: margin.screen, paddingVertical: spacer.sp8, gap: spacer.sp12 }}>
@@ -85,6 +84,8 @@ export default function RheaScreen() {
             const note = await voice.stop();
             if (note) sendVoice(note);
           }}
+          onSpeak={() => router.push('/talk')}
+          speakLabel={s.speakingMode}
         />
       </View>
     </KeyboardAvoidingView>
