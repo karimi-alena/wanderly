@@ -5,6 +5,7 @@ import { File } from 'expo-file-system';
 import { Platform } from 'react-native';
 import type { Lang } from './i18n';
 import { isoDate, type Profile } from './profile';
+import type { RussianVoice } from './rhea-voice';
 
 export const apiUrl = process.env.EXPO_PUBLIC_RHEA_API_URL;
 const appKey = process.env.EXPO_PUBLIC_RHEA_APP_KEY;
@@ -82,8 +83,9 @@ export function withTimeout<T>(p: Promise<T>, ms: number, message: string): Prom
   });
 }
 
-/** Where the phone's player streams Rhea's spoken reply from (MP3), with the headers it needs. */
-export function speechSource(text: string, language: Lang): { uri: string; headers?: Record<string, string> } {
-  const q = new URLSearchParams({ lang: language, text });
+/** Where the phone's player streams Rhea's spoken reply from (MP3), with the headers it needs.
+ * `voice` is her Russian voice; English has one. */
+export function speechSource(text: string, language: Lang, voice: RussianVoice): { uri: string; headers?: Record<string, string> } {
+  const q = new URLSearchParams({ lang: language, ...(language === 'ru' ? { voice } : {}), text });
   return { uri: `${apiUrl}/api/speak?${q}`, headers: appKey ? { 'X-Rhea-App': appKey } : undefined };
 }

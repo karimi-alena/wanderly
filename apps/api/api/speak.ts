@@ -1,10 +1,9 @@
-// GET /api/speak?lang=en|ru&text=… — Rhea's reply as speech (MP3), for the app's speaking mode.
+// GET /api/speak?lang=en|ru&voice=…&text=… — Rhea's reply as speech (MP3), for the app's speaking mode.
 // GET so the phone's audio player can stream it straight from the URL. Deepgram Flux TTS does the
 // voice; the key lives only here, as DEEPGRAM_API_KEY on Vercel.
 import { CORS, json, knownApp, preflight } from '../lib/http.js';
+import { speechModel } from '../lib/voices.js';
 
-// Rhea's voice in each language (see developers.deepgram.com/docs/flux-tts/voices).
-const VOICES: Record<string, string> = { en: 'flux-hannah-en', ru: 'flux-natalia-ru' };
 // Keeps one reply from running up the bill; Rhea's replies are a few sentences.
 const MAX_CHARS = 1500;
 
@@ -20,7 +19,7 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const text = (url.searchParams.get('text') ?? '').trim().slice(0, MAX_CHARS);
   if (!text) return json(400, { error: 'No text.' });
-  const model = VOICES[url.searchParams.get('lang') ?? 'en'] ?? VOICES.en;
+  const model = speechModel(url.searchParams.get('lang'), url.searchParams.get('voice'));
 
   let res: Response;
   try {

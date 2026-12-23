@@ -7,6 +7,7 @@ import { BrandStateProvider, useBrandState } from '../brand';
 import { ChatProvider } from '../chat';
 import { I18nProvider, useI18n } from '../i18n';
 import { ProfileProvider } from '../profile';
+import { RheaVoiceProvider } from '../rhea-voice';
 
 function ThemedStack() {
   const { brand } = useBrandState();
@@ -35,7 +36,9 @@ export default function RootLayout() {
           <AuthProvider>
             <ProfileProvider>
               <ChatProvider>
-                <ThemedStack />
+                <RheaVoiceProvider>
+                  <ThemedStack />
+                </RheaVoiceProvider>
               </ChatProvider>
             </ProfileProvider>
           </AuthProvider>

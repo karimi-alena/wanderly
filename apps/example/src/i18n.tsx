@@ -3,6 +3,7 @@
 // ("ты" in Russian).
 import { uiStrings, UiLocaleProvider, type Phase } from '@wanderly/ui';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import type { RussianVoice } from './rhea-voice';
 import { load, save } from './storage';
 
 export type Lang = 'en' | 'ru';
@@ -217,6 +218,12 @@ const en = {
   lastPeriod: 'Last period',
   settings: 'Settings',
   language: 'Language',
+  rheaVoice: "Rhea's voice",
+  rheaVoiceBody: 'How Rhea sounds when you talk to her in Russian. Tap play to hear each voice.',
+  voiceNames: { natalia: 'Natalia', olga: 'Olga', polina: 'Polina' } as Record<RussianVoice, string>,
+  playVoice: (name: string) => `Play ${name}`,
+  stopVoice: (name: string) => `Stop ${name}`,
+  voicePreviewFailed: "Couldn't play that voice. Check your connection and try again.",
   account: 'Account',
   accountSettings: 'Account settings',
   logOut: 'Log out',
@@ -433,6 +440,12 @@ const ru: Strings = {
   lastPeriod: 'Последние месячные',
   settings: 'Настройки',
   language: 'Язык',
+  rheaVoice: 'Голос Rhea',
+  rheaVoiceBody: 'Этим голосом Rhea говорит с тобой по-русски. Нажми на кнопку рядом с именем, чтобы послушать.',
+  voiceNames: { natalia: 'Наталья', olga: 'Ольга', polina: 'Полина' },
+  playVoice: (name) => `Послушать: ${name}`,
+  stopVoice: (name) => `Остановить: ${name}`,
+  voicePreviewFailed: 'Не получилось включить голос. Проверь интернет и попробуй ещё раз.',
   account: 'Аккаунт',
   accountSettings: 'Настройки аккаунта',
   logOut: 'Выйти',
