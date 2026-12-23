@@ -110,4 +110,5 @@ quick replies and new memories. The Anthropic key stays on the server.
   Optional: `RHEA_APP_KEY` (any string) to block other callers; set the same value as
   `EXPO_PUBLIC_RHEA_APP_KEY` in the app.
 - **App**: `apps/example/.env` sets `EXPO_PUBLIC_RHEA_API_URL`. Without it the app uses demo replies.
-- **Tests**: `npm test -w @wanderly/api` (no network, uses a stand-in for Claude).
+- **Tests**: `npm test -w @wanderly/api` (no network, uses a stand-in for Claude). `npm test -w example`
+  checks when speaking mode decides you've stopped talking, in simulated quiet and noisy rooms.
