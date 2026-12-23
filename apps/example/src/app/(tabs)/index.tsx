@@ -60,12 +60,13 @@ export default function TodayScreen() {
       <ScrollView
         contentContainerStyle={{ flexGrow: 1, paddingTop: insets.top + spacer.sp12, paddingHorizontal: margin.screen, paddingBottom: spacer.sp24, gap: spacer.sp16 }}
       >
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <View style={{ gap: spacer.sp2 }}>
+        {/* The bell leads the row: in Expo Go on iPhone, taps in the top-right corner don't reach the app. */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacer.sp12 }}>
+          <IconButton glass icon="notifications" label={s.reminders} />
+          <View style={{ flex: 1, gap: spacer.sp2 }}>
             <Text style={[t.typography.body.sm, { color: t.color.text.neutral.subtext }]}>{formatDay(today)}</Text>
             <Text style={[t.typography.heading.sm, { color: t.color.text.neutral.body }]}>{s.hi(name)}</Text>
           </View>
-          <IconButton glass icon="notifications" label={s.reminders} />
         </View>
 
         {/* Big day and phase on the sky. Opens the phases guide. */}
