@@ -4,15 +4,12 @@ import { createAudioPlayer, RecordingPresets, requestRecordingPermissionsAsync, 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiUrl, speechSource, transcribeVoice, withTimeout } from './api';
 import { useChat } from './chat';
+import { hear, startTurn } from './endOfTurn';
 import { useI18n } from './i18n';
 import { useRheaVoice } from './rhea-voice';
 
 export type SpeakingState = 'starting' | 'listening' | 'thinking' | 'speaking' | 'muted' | 'denied' | 'unavailable';
 
-// Louder than this (dBFS) counts as talking; quieter, as silence.
-const SPEECH_DB = -38;
-// This much quiet after you've spoken ends your turn.
-const END_OF_TURN_MS = 1400;
 // A turn never runs longer than this.
 const MAX_TURN_MS = 60_000;
 const TICK_MS = 100;
@@ -42,7 +39,7 @@ export function useSpeakingMode() {
   const manualRef = useRef(manual);
   manualRef.current = manual;
   const player = useRef<AudioPlayer | null>(null);
-  const turn = useRef({ startedAt: 0, spoke: false, lastLoud: 0 });
+  const turn = useRef(startTurn(0));
 
   const clearTimer = () => {
     if (timer.current) clearInterval(timer.current);
@@ -66,7 +63,7 @@ export function useSpeakingMode() {
       console.warn('Speaking mode: could not listen', e);
       return setState('denied');
     }
-    turn.current = { startedAt: Date.now(), spoke: false, lastLoud: Date.now() };
+    turn.current = startTurn(Date.now());
     console.log('[speaking] listening');
     setState('listening');
     clearTimer();
@@ -79,12 +76,8 @@ export function useSpeakingMode() {
         return;
       }
       setLevel(Math.max(0, Math.min(1, (metering + 60) / 45)));
-      if (metering > SPEECH_DB) {
-        turn.current.spoke = true;
-        turn.current.lastLoud = now;
-      }
-      const done = turn.current.spoke && now - turn.current.lastLoud > END_OF_TURN_MS;
-      if (done || now - turn.current.startedAt > MAX_TURN_MS) finishRef.current();
+      turn.current = hear(turn.current, { at: now, db: metering });
+      if (turn.current.done || now - turn.current.startedAt > MAX_TURN_MS) finishRef.current();
     }, TICK_MS);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recorder]);
@@ -127,7 +120,9 @@ export function useSpeakingMode() {
   const finishTurn = useCallback(async () => {
     clearTimer();
     setLevel(0);
-    const seconds = (Date.now() - turn.current.startedAt) / 1000;
+    const { startedAt, lastVoiceAt, noise, threshold } = turn.current;
+    const seconds = (Date.now() - startedAt) / 1000;
+    const quiet = lastVoiceAt === null ? '?' : ((Date.now() - lastVoiceAt) / 1000).toFixed(1);
     try {
       await recorder.stop();
     } catch {
@@ -135,9 +130,9 @@ export function useSpeakingMode() {
     }
     if (!alive.current || stateRef.current !== 'listening') return;
     const uri = recorder.uri;
-    if (!uri || (!turn.current.spoke && !manualRef.current)) return listen();
+    if (!uri || (lastVoiceAt === null && !manualRef.current)) return listen();
     setState('thinking');
-    console.log('[speaking] turn ended after', seconds.toFixed(1), 's, transcribing');
+    console.log(`[speaking] turn ended after ${seconds.toFixed(1)} s, ${quiet} s after your voice (room ${noise.toFixed(0)} dB, voice above ${threshold.toFixed(0)} dB), transcribing`);
     let said = '';
     try {
       said = (await transcribeVoice(uri, lang)).trim();
@@ -178,7 +173,6 @@ export function useSpeakingMode() {
       stopPlayer();
       listen();
     } else if (stateRef.current === 'listening' && manual) {
-      turn.current.spoke = true;
       finishTurn();
     }
   }, [listen, finishTurn, manual]);
