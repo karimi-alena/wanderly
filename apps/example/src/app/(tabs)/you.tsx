@@ -8,6 +8,7 @@ import { useAuth } from '../../auth';
 import { Caption, FormError, ListGroup } from '../../components/layout';
 import { languages, useI18n } from '../../i18n';
 import { useProfile } from '../../profile';
+import { useRheaVoice } from '../../rhea-voice';
 
 /** You: your cycle settings, app settings, account, log out and the app version. */
 export default function YouScreen() {
@@ -17,6 +18,7 @@ export default function YouScreen() {
   const { name, cycle } = useProfile();
   const auth = useAuth();
   const { s, lang, formatShort } = useI18n();
+  const { voice } = useRheaVoice();
   const [logoutHint, setLogoutHint] = useState<string | null>(null);
   const { spacer, margin } = t.dimension;
   const section = (title: string) => (
@@ -56,6 +58,8 @@ export default function YouScreen() {
       {section(s.settings)}
       <ListGroup>
         <MenuItem icon="explore" label={s.language} trailing={languages.find((l) => l.lang === lang)?.name} onPress={() => router.push('/language')} />
+        {/* Only Russian has voices to choose from. */}
+        {lang === 'ru' && <MenuItem icon="waveform" label={s.rheaVoice} trailing={s.voiceNames[voice]} onPress={() => router.push('/voice')} />}
       </ListGroup>
 
       {section(s.account)}

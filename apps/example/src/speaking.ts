@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiUrl, speechSource, transcribeVoice, withTimeout } from './api';
 import { useChat } from './chat';
 import { useI18n } from './i18n';
+import { useRheaVoice } from './rhea-voice';
 
 export type SpeakingState = 'starting' | 'listening' | 'thinking' | 'speaking' | 'muted' | 'denied' | 'unavailable';
 
@@ -19,6 +20,7 @@ const TICK_MS = 100;
 export function useSpeakingMode() {
   const { lang } = useI18n();
   const { talk } = useChat();
+  const { voice } = useRheaVoice();
   const recorder = useAudioRecorder({ ...RecordingPresets.HIGH_QUALITY, isMeteringEnabled: true });
   const [state, setState] = useState<SpeakingState>(apiUrl ? 'starting' : 'unavailable');
   // 0–1, how loud you are right now (drives the rings while listening).
@@ -96,7 +98,7 @@ export function useSpeakingMode() {
       try {
         // Recording mode would play through the quiet earpiece on iPhone.
         await setAudioModeAsync({ allowsRecording: false, playsInSilentMode: true });
-        const p = createAudioPlayer(speechSource(text, lang));
+        const p = createAudioPlayer(speechSource(text, lang, voice));
         player.current = p;
         p.addListener('playbackStatusUpdate', (st) => {
           if (st.didJustFinish && player.current === p) {
@@ -119,7 +121,7 @@ export function useSpeakingMode() {
         listen();
       }
     },
-    [lang, listen],
+    [lang, voice, listen],
   );
 
   const finishTurn = useCallback(async () => {
