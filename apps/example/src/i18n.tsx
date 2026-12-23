@@ -44,7 +44,6 @@ const en = {
 
   // Today
   hi: (name: string) => `Hi, ${name}`,
-  reminders: 'Reminders',
   peakIn: (n: number) => `peak in ${n} ${n === 1 ? 'day' : 'days'}`,
   peakNow: 'peak days now',
   nextPeriodIn: (n: number) => `next period in ${n} ${n === 1 ? 'day' : 'days'}`,
@@ -266,7 +265,6 @@ const ru: Strings = {
   tabs: { today: 'Сегодня', rhea: 'Rhea', plan: 'План', you: 'Ты' },
 
   hi: (name) => `Привет, ${name}`,
-  reminders: 'Напоминания',
   peakIn: (n) => `пик через ${n} ${ru3(n, 'день', 'дня', 'дней')}`,
   peakNow: 'сейчас пиковые дни',
   nextPeriodIn: (n) => `месячные через ${n} ${ru3(n, 'день', 'дня', 'дней')}`,
